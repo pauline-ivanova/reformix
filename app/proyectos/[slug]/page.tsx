@@ -5,6 +5,7 @@ import FAQTwoColumn from '@/app/components/blocks/FAQTwoColumn';
 import ProjectFicha from '@/app/components/blocks/ProjectFicha';
 import ProjectGallery from '@/app/components/blocks/ProjectGallery';
 import ProjectNarrative from '@/app/components/blocks/ProjectNarrative';
+import ProjectsTeaser from '@/app/components/blocks/ProjectsTeaser';
 import JsonLd from '@/app/components/common/JsonLd';
 import { generateFAQSchema } from '@/app/components/common/JsonLd';
 import { Metadata } from 'next';
@@ -92,23 +93,13 @@ export default async function ProyectoPage({ params }: PageProps) {
       )}
 
       {siblings.length > 0 && (
-        <section className="py-12 bg-white">
-          <div className="container mx-auto px-4 max-w-5xl text-center">
-            <h2 className="text-2xl font-bold text-brand-text-heading mb-4">Más proyectos</h2>
-            <ul className="space-y-2">
-              {siblings.map((p) => (
-                <li key={p.slug}>
-                  <a
-                    href={`/proyectos/${p.slug}`}
-                    className="text-brand-primary font-medium underline underline-offset-2"
-                  >
-                    {p.title}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
+        <ProjectsTeaser
+          projects={siblings}
+          title="Más proyectos"
+          subtitle="Otras obras documentadas de Reformix en Barcelona y alrededores."
+          ctaText="Ver todos los proyectos"
+          ctaHref="/proyectos"
+        />
       )}
 
       <CTA

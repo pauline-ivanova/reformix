@@ -4,6 +4,7 @@
 
 import type { Metadata } from 'next';
 import { getSiteUrl } from '@/lib/site-url';
+import { resolveServiceShareImage } from '@/lib/zonas/pillar-heroes';
 
 /**
  * Truncates text to a maximum length, ensuring it ends at a word boundary.
@@ -48,12 +49,23 @@ export function truncateDescription(description: string, maxLength: number = 150
  * Note: Title should be 45-55 characters (including spaces), Description should be up to 150 characters (including spaces).
  * Use truncateTitle() and truncateDescription() helpers if needed.
  */
+export interface PageGeoMeta {
+  /** ISO region, e.g. ES-CT */
+  region?: string;
+  /** Human placename, e.g. "Sabadell, Vallès Occidental" */
+  placename?: string;
+  /** `lat;lng` — omit when city coords are unknown (do not inherit Barcelona) */
+  position?: string;
+  /** `lat, lng` ICBM — omit with position */
+  icbm?: string;
+}
+
 export interface StandardMetadataOptions {
   description: string; // Recommended: up to 150 characters (including spaces)
   url: string;
   pagePath?: string;
   title?: string; // Optional title for Open Graph (if different from page title). Recommended: 45-55 characters (including spaces)
-  image?: string; // Optional image URL for Open Graph (defaults to hero-bg.webp)
+  image?: string; // Optional image URL for Open Graph (defaults to reformas-barcelona-salon-hero.webp)
   robots?: {
     index?: boolean;
     follow?: boolean;
@@ -63,6 +75,8 @@ export interface StandardMetadataOptions {
   };
   keywords?: string[];
   language?: string;
+  /** Override default Barcelona/Vallès geo meta (use on /zonas/** pages). */
+  geo?: PageGeoMeta;
 }
 
 export function generateStandardMetadata(options: StandardMetadataOptions): Partial<Metadata> {
@@ -75,15 +89,18 @@ export function generateStandardMetadata(options: StandardMetadataOptions): Part
     robots = { index: true, follow: true },
     keywords = [],
     language = 'es-ES',
+    geo,
   } = options;
 
   const keywordsString = keywords.length > 0 ? keywords.join(', ') : '';
   const baseUrl = getSiteUrl();
-  
-  // Default OG image - use hero-bg.webp as fallback
-  const ogImage = image || `${baseUrl}/images/hero-bg.webp`;
-  // Ensure absolute URL for OG image
-  const ogImageUrl = ogImage.startsWith('http') ? ogImage : `${baseUrl}${ogImage.startsWith('/') ? '' : '/'}${ogImage}`;
+
+  // Explicit image → leaf pillar/geo hero from pagePath → brand default
+  const resolvedImage =
+    image || resolveServiceShareImage(pagePath) || '/images/reformas-barcelona-salon-hero.webp';
+  const ogImageUrl = resolvedImage.startsWith('http')
+    ? resolvedImage
+    : `${baseUrl}${resolvedImage.startsWith('/') ? '' : '/'}${resolvedImage}`;
 
   // Build robots string
   const robotsParts: string[] = [];
@@ -101,17 +118,26 @@ export function generateStandardMetadata(options: StandardMetadataOptions): Part
   if (robots.nosnippet) robotsParts.push('nosnippet');
   if (robots.noimageindex) robotsParts.push('noimageindex');
 
+  const geoRegion = geo?.region ?? 'ES-CT';
+  const geoPlacename = geo?.placename ?? 'Barcelona, Vallès Occidental';
+  const geoOther: Record<string, string> = {
+    keywords: keywordsString,
+    publisher: 'Reformix Barcelona',
+    'geo.region': geoRegion,
+    'geo.placename': geoPlacename,
+  };
+  // Lat/lng only when explicitly provided (homepage / BCN+SAB zonas).
+  // Do not invent a site-wide Barcelona pin — Next merges layout `other` into
+  // child pages, so a layout pin would leak onto every municipio hub.
+  if (geo?.position) {
+    geoOther['geo.position'] = geo.position;
+    geoOther.ICBM = geo.icbm ?? geo.position.replace(';', ', ');
+  }
+
   const metadata: Partial<Metadata> = {
     description,
     robots: robotsParts.join(', '),
-    other: {
-      'keywords': keywordsString,
-      'publisher': 'Reformix Barcelona',
-      'geo.region': 'ES-CT',
-      'geo.placename': 'Barcelona, Vallès Occidental',
-      'geo.position': '41.3851;2.1734',
-      'ICBM': '41.3851, 2.1734',
-    },
+    other: geoOther,
     alternates: {
       canonical: url,
       languages: {

@@ -3,7 +3,7 @@ import FeatureGrid from "@/app/components/blocks/FeatureGrid";
 import AboutSection from "@/app/components/blocks/AboutSection";
 import TestimonialsCarousel from "@/app/components/blocks/TestimonialsCarousel";
 import FAQTwoColumn from "@/app/components/blocks/FAQTwoColumn";
-import ServiceAreas from "@/app/components/blocks/ServiceAreas";
+import ServiceGeoFooter from '@/app/components/blocks/ServiceGeoFooter';
 import CTA from "@/app/components/blocks/CTA";
 import JsonLd from "@/app/components/common/JsonLd";
 import { generateFAQSchema, generateServiceSchema, generateBreadcrumbSchema } from "@/app/components/common/JsonLd";
@@ -128,7 +128,7 @@ export default async function GimnasiosCentrosDeportivosPage() {
         columns={4}
       />
       <AboutSection
-        logoPath="/images/reformix-logo-vertical-white.png"
+        logoPath="/images/reformix-logo-vertical-white.webp"
         text="En Reformix Barcelona realizamos reformas de gimnasios y centros deportivos en Barcelona y el Vallès Occidental. Entendemos los requisitos únicos del sector deportivo: desde la necesidad de materiales resistentes al uso intensivo hasta la importancia de sistemas de ventilación adecuados. Nuestro equipo coordina todas las disciplinas necesarias para crear instalaciones que no solo cumplen con la normativa, sino que también mejoran la experiencia del usuario y reducen los costes de mantenimiento."
       />
       <FeatureGrid
@@ -213,52 +213,7 @@ export default async function GimnasiosCentrosDeportivosPage() {
           </>
         );
       })()}
-      <ServiceAreas
-        areas={[
-          {
-            title: "Barcelona y Área Metropolitana",
-            cities: [
-              "Barcelona",
-              "L'Hospitalet de Llobregat",
-              "Badalona",
-              "Santa Coloma de Gramenet",
-              "Cornellà de Llobregat",
-              "Esplugues de Llobregat",
-              "Sant Just Desvern",
-              "Sant Joan Despí",
-              "Sant Boi de Llobregat",
-              "El Prat de Llobregat",
-              "Viladecans",
-              "Castelldefels",
-              "Gavà",
-              "Sant Adrià de Besòs",
-              "Montcada i Reixac"
-            ]
-          },
-          {
-            title: "Vallès Occidental",
-            cities: [
-              "Sabadell",
-              "Terrassa",
-              "Sant Cugat del Vallès",
-              "Cerdanyola del Vallès",
-              "Ripollet",
-              "Barberà del Vallès",
-              "Sant Quirze del Vallès",
-              "Badia del Vallès",
-              "Castellar del Vallès",
-              "Sentmenat",
-              "Santa Perpètua de Mogoda",
-              "Polinyà",
-              "Palau-solità i Plegamans",
-              "Rellinars",
-              "Ullastrell",
-              "Matadepera",
-              "Gallifa"
-            ]
-          }
-        ]}
-      />
+      <ServiceGeoFooter leafServiceSlug="gimnasios-centros-deportivos" />
       <CTA
         title="Transforma tu Gimnasio o Centro Deportivo"
         description="Tanto si abres un nuevo centro, renuevas uno existente o necesitas optimizar tus instalaciones, estamos aquí para ayudarte. Contáctanos para una consulta inicial sin compromiso y recibirás un presupuesto detallado adaptado a las necesidades específicas de tu centro deportivo."

@@ -29,7 +29,7 @@ Manifiesto ALT/EXIF: `content/proyectos/IMG/PR1-seo-manifest.json`.
 | Proceso | `proceso-01`…`proceso-09` (lijado, reparación lateral, salida de humos, andamio, alisado, enfoscado, protección entrada, peldaños, pintura) |
 | Después | `despues-01-entrada-acabada-puerta.webp` (hero), `despues-02-entrada-piedra-y-ladrillo.webp`, `despues-03-fachada-lateral-blanca.webp`, `despues-04-vista-general-casa.webp` |
 
-Cada WebP lleva EXIF: Copyright Reformix, ImageDescription, XPTitle, XPComment, XPKeywords, XPSubject (ALT). GPS del original no se copia.
+Cada WebP lleva EXIF/XMP de marca Reformix y watermark visual `REFORMIX / BARCELONA` (logo SVG) abajo a la izquierda. GPS del original no se copia.
 
 ## Privacidad
 

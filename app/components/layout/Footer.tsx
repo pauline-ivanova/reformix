@@ -32,6 +32,9 @@ const Cog6ToothIcon = ({ className }: { className?: string }) => (
   </svg>
 )
 
+/** Once per module load (not per render) — auto year without hydration churn. */
+const COPYRIGHT_YEAR = new Date().getFullYear()
+
 const navigation = {
   reformasIntegrales: {
     title: 'Reformas Integrales',
@@ -110,9 +113,9 @@ export default function Footer() {
           Footer
         </div>
         <div className="mx-auto max-w-7xl px-6 pb-12 pt-16 sm:pt-20 lg:px-8 lg:pt-24">
-          <div className="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-5 gap-8">
-            {/* Brand Section - Wider Column */}
-            <div className="space-y-6 md:col-span-2 lg:col-span-2">
+          <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-[1.35fr_1fr_0.95fr_1.15fr] lg:gap-x-10 lg:gap-y-8">
+            {/* Brand — column 1 */}
+            <div className="space-y-5">
               <Link href="/" className="flex items-center group">
                 <Image
                   src="/reformix-logo.svg"
@@ -122,12 +125,12 @@ export default function Footer() {
                   className="h-12 w-auto brightness-0 invert transition-transform duration-300 group-hover:scale-105"
                 />
               </Link>
-              <p className="text-sm leading-relaxed text-gray-200 max-w-sm">
+              <p className="text-sm leading-relaxed text-gray-200 max-w-xs">
                 Especialistas en reformas integrales y rehabilitación. Trato directo, sin intermediarios, con equipo propio. Tu reforma, nuestra responsabilidad.
               </p>
 
               {/* Social Links */}
-              <div className="flex items-center space-x-4 pt-2">
+              <div className="flex items-center space-x-4 pt-1">
                 <a 
                   href="#" 
                   className="text-gray-300 hover:text-white transition-all duration-300 hover:scale-110"
@@ -151,180 +154,141 @@ export default function Footer() {
               </div>
             </div>
 
-            {/* Servicios Column 1 */}
-            <div className="mt-12 md:mt-0">
+            {/* Servicios — column 2 (all service groups) */}
+            <div className="md:mt-0">
               <div className="text-base font-bold leading-6 text-white mb-4">Servicios</div>
-              
-              {/* Reformas Integrales - Collapsible */}
-              <div className="mb-6">
-                <button
-                  onClick={() => setOpenServices({ ...openServices, reformasIntegrales: !openServices.reformasIntegrales })}
-                  className="w-full text-left flex items-center justify-between text-sm font-semibold leading-6 text-white mb-2 group"
-                  aria-expanded={openServices.reformasIntegrales}
-                >
-                  <Link 
-                    href={navigation.reformasIntegrales.main.href} 
-                    className="hover:text-brand-accent transition-colors"
-                    onClick={(e) => e.stopPropagation()}
-                  >
-                    {navigation.reformasIntegrales.title}
-                  </Link>
-                  <ChevronDownIcon
-                    className={`w-4 h-4 flex-shrink-0 transition-transform duration-200 ml-2 ${
-                      openServices.reformasIntegrales ? 'transform rotate-180' : ''
-                    }`}
-                  />
-                </button>
-                <div
-                  className={`overflow-hidden transition-all duration-300 ease-in-out ${
-                    openServices.reformasIntegrales ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
-                  }`}
-                >
-                  <ul role="list" className="space-y-2 pl-4 pt-1">
-                    {navigation.reformasIntegrales.subservices.map((item) => (
-                      <li key={item.name}>
-                        <Link 
-                          href={item.href} 
-                          className="text-sm leading-6 text-gray-300 hover:text-white transition-colors duration-200 inline-block hover:translate-x-1"
+              <div className="space-y-3">
+                {(
+                  [
+                    ['reformasIntegrales', navigation.reformasIntegrales],
+                    ['reformasEstancia', navigation.reformasEstancia],
+                    ['serviciosTecnicos', navigation.serviciosTecnicos],
+                    ['reformasComerciales', navigation.reformasComerciales],
+                  ] as const
+                ).map(([key, group]) => {
+                  const isOpen = openServices[key]
+                  return (
+                    <div key={key}>
+                      {/* Link + toggle as siblings — never nest <a> inside <button> (hydration / a11y). */}
+                      <div className="inline-flex items-center gap-2 text-sm font-semibold leading-6 text-white">
+                        <Link
+                          href={group.main.href}
+                          className="hover:text-brand-accent transition-colors"
                         >
-                          {item.name}
+                          {group.title}
                         </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setOpenServices({ ...openServices, [key]: !isOpen })
+                          }
+                          className="inline-flex items-center justify-center rounded p-0.5 text-white hover:text-brand-accent transition-colors"
+                          aria-expanded={isOpen}
+                          aria-label={`${isOpen ? 'Ocultar' : 'Mostrar'} ${group.title}`}
+                        >
+                          <ChevronDownIcon
+                            className={`w-4 h-4 flex-shrink-0 transition-transform duration-200 ${
+                              isOpen ? 'transform rotate-180' : ''
+                            }`}
+                          />
+                        </button>
+                      </div>
+                      <div
+                        className={`overflow-hidden transition-all duration-300 ease-in-out ${
+                          isOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
+                        }`}
+                      >
+                        <ul role="list" className="space-y-2 pl-4 pt-2">
+                          {group.subservices.map((item) => (
+                            <li key={item.name}>
+                              <Link
+                                href={item.href}
+                                className="text-sm leading-6 text-gray-300 hover:text-white transition-colors duration-200 inline-block hover:translate-x-1"
+                              >
+                                {item.name}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  )
+                })}
               </div>
+            </div>
 
-              {/* Reformas por Estancia - Collapsible */}
-              <div className="mb-6">
-                <button
-                  onClick={() => setOpenServices({ ...openServices, reformasEstancia: !openServices.reformasEstancia })}
-                  className="w-full text-left flex items-center justify-between text-sm font-semibold leading-6 text-white mb-2 group"
-                  aria-expanded={openServices.reformasEstancia}
+            {/* Site links + Legal — column 3 */}
+            <div className="md:mt-0">
+              <div className="text-base font-bold leading-6 text-white mb-4">Empresa</div>
+              <div className="space-y-3">
+                <Link
+                  href="/proyectos"
+                  className="block text-sm font-semibold leading-6 text-white hover:text-brand-accent transition-colors"
                 >
-                  <Link 
-                    href={navigation.reformasEstancia.main.href} 
-                    className="hover:text-brand-accent transition-colors"
-                    onClick={(e) => e.stopPropagation()}
+                  Proyectos realizados
+                </Link>
+                <Link
+                  href="/alcance-proyecto"
+                  className="block text-sm font-semibold leading-6 text-white hover:text-brand-accent transition-colors"
+                >
+                  Cuestionarios de obra
+                </Link>
+                <Link
+                  href="/zonas"
+                  className="block text-sm font-semibold leading-6 text-white hover:text-brand-accent transition-colors"
+                >
+                  Zonas de servicio
+                </Link>
+
+                {/* Legal Section - Collapsible */}
+                <div>
+                  <button
+                    onClick={() => setIsLegalOpen(!isLegalOpen)}
+                    className="inline-flex items-center gap-2 text-sm font-semibold leading-6 text-white group"
+                    aria-expanded={isLegalOpen}
                   >
-                    {navigation.reformasEstancia.title}
-                  </Link>
-                  <ChevronDownIcon
-                    className={`w-4 h-4 flex-shrink-0 transition-transform duration-200 ml-2 ${
-                      openServices.reformasEstancia ? 'transform rotate-180' : ''
+                    <span>Legal</span>
+                    <ChevronDownIcon
+                      className={`w-4 h-4 flex-shrink-0 transition-transform duration-200 ${
+                        isLegalOpen ? 'transform rotate-180' : ''
+                      }`}
+                    />
+                  </button>
+                  <div
+                    className={`overflow-hidden transition-all duration-300 ease-in-out ${
+                      isLegalOpen ? 'max-h-80 opacity-100' : 'max-h-0 opacity-0'
                     }`}
-                  />
-                </button>
-                <div
-                  className={`overflow-hidden transition-all duration-300 ease-in-out ${
-                    openServices.reformasEstancia ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
-                  }`}
-                >
-                  <ul role="list" className="space-y-2 pl-4 pt-1">
-                    {navigation.reformasEstancia.subservices.map((item) => (
-                      <li key={item.name}>
-                        <Link 
-                          href={item.href} 
-                          className="text-sm leading-6 text-gray-300 hover:text-white transition-colors duration-200 inline-block hover:translate-x-1"
+                  >
+                    <ul role="list" className="space-y-2 pl-4 pt-2">
+                      {navigation.legal.map((item) => (
+                        <li key={item.name}>
+                          <Link 
+                            href={item.href} 
+                            className="text-sm leading-6 text-gray-300 hover:text-white transition-colors duration-200 inline-block hover:translate-x-1"
+                          >
+                            {item.name}
+                          </Link>
+                        </li>
+                      ))}
+                      <li>
+                        <button
+                          onClick={openCookieSettings}
+                          className="flex items-center gap-2 text-sm leading-6 text-gray-300 hover:text-white transition-colors duration-200 hover:translate-x-1"
                         >
-                          {item.name}
-                        </Link>
+                          <Cog6ToothIcon className="w-4 h-4" />
+                          <span>Gestionar Cookies</span>
+                        </button>
                       </li>
-                    ))}
-                  </ul>
+                    </ul>
+                  </div>
                 </div>
               </div>
             </div>
 
-            {/* Servicios Column 2 */}
-            <div className="mt-12 md:mt-0">
-              <div className="text-base font-bold leading-6 text-white mb-4 opacity-0 pointer-events-none">Servicios</div>
-              
-              {/* Servicios Técnicos - Collapsible */}
-              <div className="mb-6">
-                <button
-                  onClick={() => setOpenServices({ ...openServices, serviciosTecnicos: !openServices.serviciosTecnicos })}
-                  className="w-full text-left flex items-center justify-between text-sm font-semibold leading-6 text-white mb-2 group"
-                  aria-expanded={openServices.serviciosTecnicos}
-                >
-                  <Link 
-                    href={navigation.serviciosTecnicos.main.href} 
-                    className="hover:text-brand-accent transition-colors"
-                    onClick={(e) => e.stopPropagation()}
-                  >
-                    {navigation.serviciosTecnicos.title}
-                  </Link>
-                  <ChevronDownIcon
-                    className={`w-4 h-4 flex-shrink-0 transition-transform duration-200 ml-2 ${
-                      openServices.serviciosTecnicos ? 'transform rotate-180' : ''
-                    }`}
-                  />
-                </button>
-                <div
-                  className={`overflow-hidden transition-all duration-300 ease-in-out ${
-                    openServices.serviciosTecnicos ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
-                  }`}
-                >
-                  <ul role="list" className="space-y-2 pl-4 pt-1">
-                    {navigation.serviciosTecnicos.subservices.map((item) => (
-                      <li key={item.name}>
-                        <Link 
-                          href={item.href} 
-                          className="text-sm leading-6 text-gray-300 hover:text-white transition-colors duration-200 inline-block hover:translate-x-1"
-                        >
-                          {item.name}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-
-              {/* Reformas Comerciales - Collapsible */}
-              <div className="mb-6">
-                <button
-                  onClick={() => setOpenServices({ ...openServices, reformasComerciales: !openServices.reformasComerciales })}
-                  className="w-full text-left flex items-center justify-between text-sm font-semibold leading-6 text-white mb-2 group"
-                  aria-expanded={openServices.reformasComerciales}
-                >
-                  <Link 
-                    href={navigation.reformasComerciales.main.href} 
-                    className="hover:text-brand-accent transition-colors"
-                    onClick={(e) => e.stopPropagation()}
-                  >
-                    {navigation.reformasComerciales.title}
-                  </Link>
-                  <ChevronDownIcon
-                    className={`w-4 h-4 flex-shrink-0 transition-transform duration-200 ml-2 ${
-                      openServices.reformasComerciales ? 'transform rotate-180' : ''
-                    }`}
-                  />
-                </button>
-                <div
-                  className={`overflow-hidden transition-all duration-300 ease-in-out ${
-                    openServices.reformasComerciales ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
-                  }`}
-                >
-                  <ul role="list" className="space-y-2 pl-4 pt-1">
-                    {navigation.reformasComerciales.subservices.map((item) => (
-                      <li key={item.name}>
-                        <Link 
-                          href={item.href} 
-                          className="text-sm leading-6 text-gray-300 hover:text-white transition-colors duration-200 inline-block hover:translate-x-1"
-                        >
-                          {item.name}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            {/* Contact Section with Legal */}
-            <div className="mt-12 md:mt-0">
+            {/* Contacto — column 4 */}
+            <div className="md:mt-0">
               <div className="text-base font-bold leading-6 text-white mb-4">Contacto</div>
-              <ul role="list" className="space-y-4">
+              <ul role="list" className="space-y-3">
                 <li>
                   <a 
                     href="tel:+34642029572" 
@@ -335,65 +299,12 @@ export default function Footer() {
                   </a>
                 </li>
                 <li>
-                  <BrandEmail className="flex items-start gap-3 text-xs leading-6 text-gray-300 hover:text-white transition-colors duration-200 group">
+                  <BrandEmail className="flex items-start gap-3 text-sm leading-6 text-gray-300 hover:text-white transition-colors duration-200 group">
                     <EnvelopeIcon className="h-5 w-5 flex-shrink-0 mt-0.5 text-white group-hover:scale-110 transition-transform" />
                     <span className="break-all">reformix.barcelona@gmail.com</span>
                   </BrandEmail>
                 </li>
               </ul>
-
-              {/* Proyectos — section-level link, same weight as Legal */}
-              <div className="mt-8">
-                <Link
-                  href="/proyectos"
-                  className="text-base font-bold leading-6 text-white hover:text-brand-accent transition-colors"
-                >
-                  Proyectos realizados
-                </Link>
-              </div>
-
-              {/* Legal Section - Collapsible */}
-              <div className="mt-8">
-                <button
-                  onClick={() => setIsLegalOpen(!isLegalOpen)}
-                  className="w-full text-left flex items-center justify-between text-base font-bold leading-6 text-white mb-4 group"
-                  aria-expanded={isLegalOpen}
-                >
-                  <span>Legal</span>
-                  <ChevronDownIcon
-                    className={`w-5 h-5 flex-shrink-0 transition-transform duration-200 ${
-                      isLegalOpen ? 'transform rotate-180' : ''
-                    }`}
-                  />
-                </button>
-                <div
-                  className={`overflow-hidden transition-all duration-300 ease-in-out ${
-                    isLegalOpen ? 'max-h-80 opacity-100' : 'max-h-0 opacity-0'
-                  }`}
-                >
-                  <ul role="list" className="space-y-3 pt-1">
-                    {navigation.legal.map((item) => (
-                      <li key={item.name}>
-                        <Link 
-                          href={item.href} 
-                          className="text-sm leading-6 text-gray-300 hover:text-white transition-colors duration-200 inline-block hover:translate-x-1"
-                        >
-                          {item.name}
-                        </Link>
-                      </li>
-                    ))}
-                    <li>
-                      <button
-                        onClick={openCookieSettings}
-                        className="flex items-center gap-2 text-sm leading-6 text-gray-300 hover:text-white transition-colors duration-200 hover:translate-x-1"
-                      >
-                        <Cog6ToothIcon className="w-4 h-4" />
-                        <span>Gestionar Cookies</span>
-                      </button>
-                    </li>
-                  </ul>
-                </div>
-              </div>
             </div>
           </div>
 
@@ -404,7 +315,7 @@ export default function Footer() {
               <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
                 <div className="flex flex-col gap-2 text-center sm:text-left">
                   <p className="text-sm text-gray-300">
-                    &copy; {new Date().getFullYear()} Reformix Barcelona. Todos los derechos reservados.
+                    &copy; {COPYRIGHT_YEAR} Reformix Barcelona. Todos los derechos reservados.
                   </p>
                   <p className="text-sm text-gray-300">
                     Reformas en Barcelona y Vallès Occidental desde 2014

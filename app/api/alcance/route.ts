@@ -1,28 +1,30 @@
 import * as Sentry from '@sentry/nextjs';
 import { NextRequest, NextResponse } from 'next/server';
-import { Resend } from 'resend';
+import { dispatchAlcanceBody } from '@/lib/alcance-body-dispatch';
 import {
-  alcanceFullName,
-  alcanceVCardFilename,
-  buildAlcanceEmailSubject,
-  buildAlcanceSummaryHtml,
-  buildAlcanceSummaryTelegramHtml,
-  buildAlcanceVCard,
+  sendAlcanceAdminEmail,
+  sendAlcanceTelegramDocument,
+  sendAlcanceTelegramText,
+} from '@/lib/alcance-notify';
+import {
+  isAlcanceBodyImplemented,
   isAlcanceMimeAllowed,
-  isValidCodigoPostalES,
   MAX_ALCANCE_FILE_BYTES,
   MAX_ALCANCE_FILES,
-  type AlcanceMontajePayload,
+  resolveAlcanceServiceMeta,
+} from '@/lib/alcance-shared';
+import {
+  alcanceVCardFilename,
+  buildAlcanceEmailSubject,
 } from '@/lib/alcance-summary';
+import {
+  escapeHtml,
+  formatVisitTrailHtml,
+  formatVisitTrailText,
+  normalizeVisitTrail,
+} from '@/lib/visit-trail';
 
 export const runtime = 'nodejs';
-
-const resend = process.env.RESEND_API_KEY
-  ? new Resend(process.env.RESEND_API_KEY)
-  : null;
-
-const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
-const TELEGRAM_CHAT_ID = process.env.TELEGRAM_CHAT_ID;
 
 async function verifyTurnstile(
   token: string | undefined,
@@ -90,179 +92,6 @@ async function verifyTurnstile(
   }
 }
 
-function validatePayload(
-  data: AlcanceMontajePayload,
-): string | null {
-  if (!data.nombre?.trim() || data.nombre.trim().length < 2 || data.nombre.length > 80) {
-    return 'El nombre debe tener entre 2 y 80 caracteres.';
-  }
-  if (
-    !data.apellidos?.trim() ||
-    data.apellidos.trim().length < 2 ||
-    data.apellidos.length > 120
-  ) {
-    return 'Los apellidos deben tener entre 2 y 120 caracteres.';
-  }
-  if (!data.phone?.trim()) {
-    return 'El teléfono es obligatorio.';
-  }
-  const cleanedPhone = data.phone.replace(/[\s\-()]/g, '');
-  if (cleanedPhone.startsWith('+')) {
-    if (cleanedPhone.length < 8 || cleanedPhone.length > 18) {
-      return 'Por favor, introduce un número de teléfono válido.';
-    }
-    if (!/^\d{7,15}$/.test(cleanedPhone.slice(1))) {
-      return 'Por favor, introduce un número de teléfono válido.';
-    }
-  } else if (!/^\d{7,15}$/.test(cleanedPhone)) {
-    return 'Por favor, introduce un número de teléfono válido.';
-  }
-
-  if (!data.email?.trim()) {
-    return 'El email es obligatorio.';
-  }
-  if (data.email.length > 255 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
-    return 'Por favor, introduce un email válido.';
-  }
-
-  if (!Array.isArray(data.tipos) || data.tipos.length === 0) {
-    return 'Selecciona al menos un tipo de montaje.';
-  }
-  if (!data.marca || !data.sistema || !data.materialEstado) {
-    return 'Completa marca, sistema y estado del material.';
-  }
-  if (!data.desmontar || !data.retiradaResiduos || !data.retiradaEmbalajes) {
-    return 'Completa desmontaje y retiradas.';
-  }
-  if (!data.direccion?.trim() || data.direccion.trim().length < 5) {
-    return 'Indica la dirección de la obra (calle y número).';
-  }
-  if (!isValidCodigoPostalES(data.codigoPostal || '')) {
-    return 'Introduce un código postal válido (5 dígitos).';
-  }
-  if (!data.municipio?.trim()) {
-    return 'El municipio es obligatorio.';
-  }
-  if (!data.urgencia || !data.horario || !data.habitada || !data.medidasModo) {
-    return 'Completa urgencia, horario, ocupación y medidas.';
-  }
-  if (data.medidasModo === 'approx' && !data.medidasValor?.trim()) {
-    return 'Indica la medida aproximada.';
-  }
-  if (!data.privacyConsent) {
-    return 'Debes aceptar el tratamiento de datos para continuar.';
-  }
-
-  if (data.tipos.includes('cocina')) {
-    if (
-      !data.tipoMontaje ||
-      !data.distribucion ||
-      !data.encimera ||
-      !data.cortes ||
-      !data.tomas ||
-      !data.fregadero ||
-      !data.electrodomesticos ||
-      !data.campana
-    ) {
-      return 'Completa los detalles técnicos de la cocina.';
-    }
-  }
-
-  return null;
-}
-
-function chunkTelegramHtml(html: string, maxLen = 3900): string[] {
-  if (html.length <= maxLen) return [html];
-  const chunks: string[] = [];
-  const blocks = html.split('\n\n');
-  let current = '';
-  for (const block of blocks) {
-    const next = current ? `${current}\n\n${block}` : block;
-    if (next.length > maxLen && current) {
-      chunks.push(current);
-      current = block.length > maxLen ? block.slice(0, maxLen) : block;
-    } else if (block.length > maxLen) {
-      if (current) chunks.push(current);
-      for (let i = 0; i < block.length; i += maxLen) {
-        chunks.push(block.slice(i, i + maxLen));
-      }
-      current = '';
-    } else {
-      current = next;
-    }
-  }
-  if (current) chunks.push(current);
-  return chunks;
-}
-
-async function sendTelegramText(
-  html: string,
-  parseMode: 'HTML' | undefined = 'HTML',
-): Promise<void> {
-  if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID) {
-    console.warn('Telegram credentials not configured.');
-    return;
-  }
-
-  const chunks = chunkTelegramHtml(html);
-
-  for (const chunk of chunks) {
-    const response = await fetch(
-      `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          chat_id: TELEGRAM_CHAT_ID,
-          text: chunk,
-          ...(parseMode ? { parse_mode: parseMode } : {}),
-          disable_web_page_preview: true,
-        }),
-      },
-    );
-    if (!response.ok) {
-      const body = await response.text();
-      console.error('Telegram sendMessage error:', response.status, body);
-    }
-  }
-}
-
-async function sendTelegramDocument(
-  file: { filename: string; content: Buffer; contentType: string },
-  caption?: string,
-): Promise<{ ok: boolean; error?: string }> {
-  if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID) {
-    return { ok: false, error: 'Telegram not configured' };
-  }
-
-  try {
-    const form = new FormData();
-    form.append('chat_id', TELEGRAM_CHAT_ID);
-    form.append(
-      'document',
-      new Blob([new Uint8Array(file.content)], { type: file.contentType }),
-      file.filename,
-    );
-    form.append('caption', caption || `Alcance · ${file.filename}`);
-
-    const response = await fetch(
-      `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendDocument`,
-      { method: 'POST', body: form },
-    );
-
-    if (!response.ok) {
-      const body = await response.text();
-      console.error('Telegram sendDocument error:', response.status, body);
-      return { ok: false, error: body };
-    }
-    return { ok: true };
-  } catch (error: unknown) {
-    const message = error instanceof Error ? error.message : String(error);
-    console.error('Telegram sendDocument exception:', message);
-    return { ok: false, error: message };
-  }
-}
-
 export async function POST(request: NextRequest) {
   try {
     const formData = await request.formData();
@@ -276,12 +105,38 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    let payload: AlcanceMontajePayload;
+    let payload: Record<string, unknown>;
+    let serviceSlug: string | undefined;
+    let visitTrail = normalizeVisitTrail(undefined);
     try {
-      payload = JSON.parse(payloadRaw) as AlcanceMontajePayload;
+      const parsed = JSON.parse(payloadRaw) as Record<string, unknown> & {
+        service?: string;
+        visitTrail?: unknown;
+      };
+      visitTrail = normalizeVisitTrail(parsed.visitTrail);
+      serviceSlug =
+        typeof parsed.service === 'string' ? parsed.service : undefined;
+      const { visitTrail: _ignored, service: _service, ...rest } = parsed;
+      payload = rest;
     } catch {
       return NextResponse.json(
         { error: 'No se pudieron leer los datos del cuestionario.' },
+        { status: 400 },
+      );
+    }
+
+    const resolved = resolveAlcanceServiceMeta(serviceSlug);
+    if (!resolved.ok) {
+      return NextResponse.json({ error: resolved.error }, { status: 400 });
+    }
+    const serviceMeta = resolved.meta;
+
+    if (!isAlcanceBodyImplemented(serviceMeta.slug)) {
+      return NextResponse.json(
+        {
+          error:
+            'Este cuestionario aún no está disponible. Usa el enlace de la solicitud o WhatsApp.',
+        },
         { status: 400 },
       );
     }
@@ -291,11 +146,6 @@ export async function POST(request: NextRequest) {
       request,
     );
     if (!turnstile.ok) return turnstile.response;
-
-    const validationError = validatePayload(payload);
-    if (validationError) {
-      return NextResponse.json({ error: validationError }, { status: 400 });
-    }
 
     const files: { filename: string; content: Buffer; contentType: string }[] =
       [];
@@ -335,33 +185,50 @@ export async function POST(request: NextRequest) {
     }
 
     const fileNames = files.map((f) => f.filename);
-    const summaryTelegramHtml = buildAlcanceSummaryTelegramHtml(
+    const built = dispatchAlcanceBody(
+      serviceMeta.slug,
       payload,
       fileNames,
+      serviceMeta,
     );
-    const summaryHtml = buildAlcanceSummaryHtml(payload, fileNames);
-    const fullName = alcanceFullName(payload);
-    const subject = buildAlcanceEmailSubject(fullName);
-    const vcardContent = buildAlcanceVCard(payload);
+    if (!built.ok) {
+      return NextResponse.json({ error: built.error }, { status: 400 });
+    }
+
+    const trailText = formatVisitTrailText(visitTrail);
+    const summaryTelegramHtml = [
+      built.summary.telegramHtml,
+      '',
+      '<b>Ruta visita</b>',
+      escapeHtml(trailText),
+    ].join('\n');
+    const summaryHtml = `${built.summary.emailHtml}
+      <div style="margin-top:16px;padding:12px;background:#f3f4f6;border-radius:8px;font-size:12px;color:#6b7280;">
+        <strong>Ruta visita:</strong><br />${formatVisitTrailHtml(visitTrail)}
+      </div>`;
+    const subject = buildAlcanceEmailSubject(
+      built.summary.fullName,
+      serviceMeta.label,
+    );
     const vcardFilename = alcanceVCardFilename(
-      payload.nombre,
-      payload.apellidos,
+      built.summary.nombre,
+      built.summary.apellidos,
     );
     const vcardAttachment = {
       filename: vcardFilename,
-      content: Buffer.from(vcardContent, 'utf8'),
+      content: Buffer.from(built.summary.vcard, 'utf8'),
       contentType: 'text/vcard',
     };
 
     const fileErrors: string[] = [];
 
     try {
-      await sendTelegramText(summaryTelegramHtml, 'HTML');
+      await sendAlcanceTelegramText(summaryTelegramHtml, 'HTML');
     } catch (error) {
       console.error('Failed to send Telegram summary:', error);
     }
 
-    const vcardTg = await sendTelegramDocument(
+    const vcardTg = await sendAlcanceTelegramDocument(
       {
         ...vcardAttachment,
         contentType: 'text/vcard;charset=utf-8',
@@ -373,41 +240,17 @@ export async function POST(request: NextRequest) {
     }
 
     for (const file of files) {
-      const result = await sendTelegramDocument(file);
+      const result = await sendAlcanceTelegramDocument(file);
       if (!result.ok) {
         fileErrors.push(file.filename);
       }
     }
 
-    const recipients = ['reformix.barcelona@gmail.com'];
-    if (resend) {
-      try {
-        const fromEmail =
-          process.env.RESEND_FROM_EMAIL || 'onboarding@resend.dev';
-        await resend.emails.send({
-          from: fromEmail,
-          to: recipients,
-          subject,
-          html: summaryHtml,
-          // No replyTo — avoid opening a second client thread
-          attachments: [
-            {
-              filename: vcardAttachment.filename,
-              content: vcardAttachment.content,
-              contentType: vcardAttachment.contentType,
-            },
-            ...files.map((f) => ({
-              filename: f.filename,
-              content: f.content,
-            })),
-          ],
-        });
-      } catch (emailError) {
-        console.error('Error sending alcance admin email:', emailError);
-      }
-    } else {
-      console.warn('RESEND_API_KEY not configured. Alcance email not sent.');
-    }
+    await sendAlcanceAdminEmail({
+      subject,
+      html: summaryHtml,
+      attachments: [vcardAttachment, ...files],
+    });
 
     return NextResponse.json({
       success: true,

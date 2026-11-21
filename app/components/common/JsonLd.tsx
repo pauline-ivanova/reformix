@@ -1,10 +1,21 @@
 import {
+  areaServedCities,
+  areaServedDefaultSpoke,
+} from '@/lib/schema/area-served';
+import {
   absoluteSchemaUrl,
   providerLocalBusinessRef,
   schemaLocalBusinessId,
   schemaOrgId,
   schemaWebsiteId,
 } from '@/lib/schema/ids';
+
+/** Stable LocalBusiness aliases — never mutate per geo URL. */
+export const LOCAL_BUSINESS_ALTERNATE_NAMES = [
+  'Empresa de reformas en Barcelona',
+  'Empresa de reformas en Sabadell',
+  'Reformix',
+] as const;
 
 interface JsonLdProps {
   data: object | object[];
@@ -171,14 +182,14 @@ export function generateLocalBusinessSchema({
   postalCode?: string;
 }) {
   const logoUrl = logo ? absoluteSchemaUrl(logo) : absoluteSchemaUrl('/reformix-logo.svg');
-  const imageUrl = image ? absoluteSchemaUrl(image) : absoluteSchemaUrl('/images/hero-bg.webp');
+  const imageUrl = image ? absoluteSchemaUrl(image) : absoluteSchemaUrl('/images/reformas-barcelona-salon-hero.webp');
 
   return {
     '@context': 'https://schema.org',
     '@type': ['LocalBusiness', 'HomeAndConstructionBusiness'],
     '@id': schemaLocalBusinessId(),
     name,
-    alternateName: 'Empresa de reformas en Sabadell',
+    alternateName: [...LOCAL_BUSINESS_ALTERNATE_NAMES],
     url,
     description,
     telephone: telephone || '+34 642 029 572',
@@ -302,38 +313,11 @@ export function generateServiceSchema({
   serviceType?: string;
   url?: string;
 }) {
-  // Обязательные города: Barcelona и Sabadell (всегда должны быть первыми)
-  const requiredCities = [
-    {
-      '@type': 'City',
-      name: 'Barcelona',
-    },
-    {
-      '@type': 'City',
-      name: 'Sabadell',
-    },
-  ];
-
-  // Если передан areaServed, объединяем с обязательными городами
-  let finalAreaServed: Array<{ '@type': string; name: string }>;
-  if (areaServed && areaServed.length > 0) {
-    // Фильтруем переданные города, исключая Barcelona и Sabadell (они будут добавлены первыми)
-    const otherCities = areaServed.filter(
-      city => city.name !== 'Barcelona' && city.name !== 'Sabadell'
-    );
-    
-    // Обязательные города всегда первыми, затем остальные
-    finalAreaServed = [...requiredCities, ...otherCities];
-  } else {
-    // Если areaServed не передан, используем обязательные города + Vallès Occidental
-    finalAreaServed = [
-      ...requiredCities,
-      {
-        '@type': 'AdministrativeArea',
-        name: 'Vallès Occidental',
-      },
-    ];
-  }
+  // Primary markets first; extras from caller (or Vallès default for spoke)
+  const finalAreaServed =
+    areaServed && areaServed.length > 0
+      ? areaServedCities(...areaServed.map((city) => city.name))
+      : areaServedDefaultSpoke();
   
   const schema: Record<string, unknown> = {
     '@context': 'https://schema.org',

@@ -10,11 +10,15 @@ const DRAFT_TTL_MS = 14 * 24 * 60 * 60 * 1000;
 type StoredDraft = {
   draftId: string;
   savedAt: number;
-  answers: AlcanceDraftAnswers;
+  answers: Record<string, unknown>;
 };
 
-function storageKey(draftId: string): string {
-  return `alcance:${ALCANCE_SLUG}:${draftId}`;
+function storageKey(slug: string, draftId: string): string {
+  return `alcance:${slug}:${draftId}`;
+}
+
+function latestKey(slug: string): string {
+  return `alcance:${slug}:latest`;
 }
 
 export function createDraftId(): string {
@@ -38,52 +42,67 @@ export function toDraftAnswers(
   return rest;
 }
 
-export function saveAlcanceDraft(
+/** Persist body answers (no contact PII) keyed by service slug. */
+export function saveAlcanceDraftAnswers(
   draftId: string,
-  data: AlcanceMontajePayload,
+  answers: Record<string, unknown>,
+  slug: string,
 ): void {
   if (typeof window === 'undefined') return;
   const payload: StoredDraft = {
     draftId,
     savedAt: Date.now(),
-    answers: toDraftAnswers(data),
+    answers,
   };
   try {
-    localStorage.setItem(storageKey(draftId), JSON.stringify(payload));
-    localStorage.setItem(`alcance:${ALCANCE_SLUG}:latest`, draftId);
+    localStorage.setItem(storageKey(slug, draftId), JSON.stringify(payload));
+    localStorage.setItem(latestKey(slug), draftId);
   } catch {
     // quota / private mode
   }
 }
 
-export function loadLatestAlcanceDraft(): {
+export function saveAlcanceDraft(
+  draftId: string,
+  data: AlcanceMontajePayload,
+  slug: string = ALCANCE_SLUG,
+): void {
+  saveAlcanceDraftAnswers(draftId, toDraftAnswers(data), slug);
+}
+
+export function loadLatestAlcanceDraft(
+  slug: string = ALCANCE_SLUG,
+): {
   draftId: string;
-  answers: AlcanceDraftAnswers;
+  answers: Record<string, unknown>;
 } | null {
   if (typeof window === 'undefined') return null;
   try {
-    const latest = localStorage.getItem(`alcance:${ALCANCE_SLUG}:latest`);
+    const latest = localStorage.getItem(latestKey(slug));
     if (!latest) return null;
-    const raw = localStorage.getItem(storageKey(latest));
+    const raw = localStorage.getItem(storageKey(slug, latest));
     if (!raw) return null;
     const parsed = JSON.parse(raw) as StoredDraft;
     if (!parsed?.savedAt || Date.now() - parsed.savedAt > DRAFT_TTL_MS) {
-      localStorage.removeItem(storageKey(latest));
+      localStorage.removeItem(storageKey(slug, latest));
       return null;
     }
-    return { draftId: parsed.draftId, answers: parsed.answers };
+    return { draftId: parsed.draftId, answers: parsed.answers ?? {} };
   } catch {
     return null;
   }
 }
 
-export function clearAlcanceDraft(draftId: string): void {
+export function clearAlcanceDraft(
+  draftId: string,
+  slug: string = ALCANCE_SLUG,
+): void {
   if (typeof window === 'undefined') return;
   try {
-    localStorage.removeItem(storageKey(draftId));
-    const latest = localStorage.getItem(`alcance:${ALCANCE_SLUG}:latest`);
+    localStorage.removeItem(storageKey(slug, draftId));
+    const latest = localStorage.getItem(latestKey(slug));
     if (latest === draftId) {
-      localStorage.removeItem(`alcance:${ALCANCE_SLUG}:latest`);
+      localStorage.removeItem(latestKey(slug));
     }
   } catch {
     // ignore
@@ -91,11 +110,11 @@ export function clearAlcanceDraft(draftId: string): void {
 }
 
 export function mergeDraftAnswers(
-  answers: AlcanceDraftAnswers,
+  answers: Record<string, unknown>,
 ): AlcanceMontajePayload {
   return {
     ...EMPTY_ALCANCE_PAYLOAD,
-    ...answers,
+    ...(answers as AlcanceDraftAnswers),
     nombre: '',
     apellidos: '',
     phone: '',

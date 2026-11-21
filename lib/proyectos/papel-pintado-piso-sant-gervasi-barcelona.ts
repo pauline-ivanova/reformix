@@ -22,6 +22,14 @@ export const project: Project = {
     text: 'WhatsApp',
     href: 'https://wa.me/34642029572',
   },
+  municipioSlug: 'barcelona',
+  barrio: 'Sarrià-Sant Gervasi',
+  serviceSlugs: [
+    'instalacion-papel-pintado',
+    'pladur',
+    'reformas-habitaciones',
+    'reformas-salones',
+  ],
   keywords: [
     'empapelado Sant Gervasi',
     'empapelador Sant Gervasi Barcelona',

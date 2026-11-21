@@ -3,7 +3,7 @@ import FeatureGrid from "@/app/components/blocks/FeatureGrid";
 import AboutSection from "@/app/components/blocks/AboutSection";
 import TestimonialsCarousel from "@/app/components/blocks/TestimonialsCarousel";
 import FAQTwoColumn from "@/app/components/blocks/FAQTwoColumn";
-import ServiceAreas from "@/app/components/blocks/ServiceAreas";
+import ServiceGeoFooter from '@/app/components/blocks/ServiceGeoFooter';
 import CTA from "@/app/components/blocks/CTA";
 import JsonLd from "@/app/components/common/JsonLd";
 import { generateFAQSchema, generateServiceSchema, generateBreadcrumbSchema } from "@/app/components/common/JsonLd";
@@ -158,7 +158,7 @@ export default async function ReformasTerrazasBalconesPage() {
         columns={4}
       />
       <AboutSection
-        logoPath="/images/reformix-logo-vertical-white.png"
+        logoPath="/images/reformix-logo-vertical-white.webp"
         text="En Reformix, con sede en Sabadell, abordamos la reforma de terrazas y balcones en Barcelona y el Vallès Occidental desde un punto de vista técnico y estético. Nuestro equipo propio se encarga de todo: desde asegurar una correcta impermeabilización hasta la elección de materiales que soporten las inclemencias del tiempo, garantizando un espacio exterior tan bonito como funcional."
       />
       <FeatureGrid
@@ -251,7 +251,7 @@ export default async function ReformasTerrazasBalconesPage() {
             description: "Visitamos tu terraza o balcón para evaluar su estado (especialmente pendientes y desagües) y te damos un presupuesto detallado.",
             icon: (
               <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-brand-primary/10 text-brand-primary">
-                <Image src="/images/1.webp" alt="Paso 1" width={64} height={64} className="w-16 h-16 object-contain" />
+                <Image src="/images/proceso-paso-01.webp" alt="" width={64} height={64} className="w-16 h-16 object-contain" />
               </div>
             ),
           },
@@ -260,7 +260,7 @@ export default async function ReformasTerrazasBalconesPage() {
             description: "Te proponemos una distribución y te asesoramos en la elección de materiales de exterior que se adapten al clima y a tu estilo.",
             icon: (
               <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-brand-primary/10 text-brand-primary">
-                <Image src="/images/2.webp" alt="Paso 2" width={64} height={64} className="w-16 h-16 object-contain" />
+                <Image src="/images/proceso-paso-02.webp" alt="" width={64} height={64} className="w-16 h-16 object-contain" />
               </div>
             ),
           },
@@ -269,7 +269,7 @@ export default async function ReformasTerrazasBalconesPage() {
             description: "Si la obra lo requiere (por ejemplo, para cambiar barandillas o instalar cerramientos), gestionamos los permisos necesarios.",
             icon: (
               <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-brand-primary/10 text-brand-primary">
-                <Image src="/images/3.webp" alt="Paso 3" width={64} height={64} className="w-16 h-16 object-contain" />
+                <Image src="/images/proceso-paso-03.webp" alt="" width={64} height={64} className="w-16 h-16 object-contain" />
               </div>
             ),
           },
@@ -278,7 +278,7 @@ export default async function ReformasTerrazasBalconesPage() {
             description: "Retiramos el pavimento existente, reparamos la base, creamos las pendientes correctas y aplicamos el sistema de impermeabilización.",
             icon: (
               <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-brand-primary/10 text-brand-primary">
-                <Image src="/images/4.webp" alt="Paso 4" width={64} height={64} className="w-16 h-16 object-contain" />
+                <Image src="/images/proceso-paso-04.webp" alt="" width={64} height={64} className="w-16 h-16 object-contain" />
               </div>
             ),
           },
@@ -287,7 +287,7 @@ export default async function ReformasTerrazasBalconesPage() {
             description: "Colocamos el nuevo suelo, instalamos barandillas, puntos de luz, tomas de agua y otros elementos de albañilería o carpintería.",
             icon: (
               <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-brand-primary/10 text-brand-primary">
-                <Image src="/images/5.webp" alt="Paso 5" width={64} height={64} className="w-16 h-16 object-contain" />
+                <Image src="/images/proceso-paso-05.webp" alt="" width={64} height={64} className="w-16 h-16 object-contain" />
               </div>
             ),
           },
@@ -296,7 +296,7 @@ export default async function ReformasTerrazasBalconesPage() {
             description: "Dejamos el espacio completamente limpio y listo para que empieces a disfrutarlo, con la garantía de un trabajo bien hecho.",
             icon: (
               <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-brand-primary/10 text-brand-primary">
-                <Image src="/images/6.webp" alt="Paso 6" width={64} height={64} className="w-16 h-16 object-contain" />
+                <Image src="/images/proceso-paso-06.webp" alt="" width={64} height={64} className="w-16 h-16 object-contain" />
               </div>
             ),
           },
@@ -407,52 +407,7 @@ export default async function ReformasTerrazasBalconesPage() {
           </>
         );
       })()}
-      <ServiceAreas
-        areas={[
-          {
-            title: "Barcelona y Área Metropolitana",
-            cities: [
-              "Barcelona",
-              "L'Hospitalet de Llobregat",
-              "Badalona",
-              "Santa Coloma de Gramenet",
-              "Cornellà de Llobregat",
-              "Esplugues de Llobregat",
-              "Sant Just Desvern",
-              "Sant Joan Despí",
-              "Sant Boi de Llobregat",
-              "El Prat de Llobregat",
-              "Viladecans",
-              "Castelldefels",
-              "Gavà",
-              "Sant Adrià de Besòs",
-              "Montcada i Reixac"
-            ]
-          },
-          {
-            title: "Vallès Occidental",
-            cities: [
-              "Sabadell",
-              "Terrassa",
-              "Sant Cugat del Vallès",
-              "Cerdanyola del Vallès",
-              "Ripollet",
-              "Barberà del Vallès",
-              "Sant Quirze del Vallès",
-              "Badia del Vallès",
-              "Castellar del Vallès",
-              "Sentmenat",
-              "Santa Perpètua de Mogoda",
-              "Polinyà",
-              "Palau-solità i Plegamans",
-              "Rellinars",
-              "Ullastrell",
-              "Matadepera",
-              "Gallifa"
-            ]
-          }
-        ]}
-      />
+      <ServiceGeoFooter leafServiceSlug="reformas-terrazas-balcones" />
       <CTA
         title={
           <>

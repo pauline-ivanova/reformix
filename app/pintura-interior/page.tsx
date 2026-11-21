@@ -3,7 +3,7 @@ import FeatureGrid from "@/app/components/blocks/FeatureGrid";
 import AboutSection from "@/app/components/blocks/AboutSection";
 import TestimonialsCarousel from "@/app/components/blocks/TestimonialsCarousel";
 import FAQTwoColumn from "@/app/components/blocks/FAQTwoColumn";
-import ServiceAreas from "@/app/components/blocks/ServiceAreas";
+import ServiceGeoFooter from '@/app/components/blocks/ServiceGeoFooter';
 import CTA from "@/app/components/blocks/CTA";
 import JsonLd from "@/app/components/common/JsonLd";
 import { generateFAQSchema, generateServiceSchema, generateBreadcrumbSchema } from "@/app/components/common/JsonLd";
@@ -155,7 +155,7 @@ export default async function PinturaInteriorPage() {
         columns={4}
       />
       <AboutSection
-        logoPath="/images/reformix-logo-vertical-white.png"
+        logoPath="/images/reformix-logo-vertical-white.webp"
         text="En Reformix Barcelona, nuestro equipo de pintores profesionales se encarga del acabado final de tu reforma en Barcelona y el Vallès Occidental. Trabajamos con pinturas de primera calidad, protegemos todos tus muebles y elementos decorativos, y dejamos tu hogar completamente limpio tras la obra. La pintura es el toque final que unifica y da vida a toda tu reforma."
       />
       <FeatureGrid
@@ -329,52 +329,7 @@ export default async function PinturaInteriorPage() {
           </>
         );
       })()}
-      <ServiceAreas
-        areas={[
-          {
-            title: "Barcelona y Área Metropolitana",
-            cities: [
-              "Barcelona",
-              "L'Hospitalet de Llobregat",
-              "Badalona",
-              "Santa Coloma de Gramenet",
-              "Cornellà de Llobregat",
-              "Esplugues de Llobregat",
-              "Sant Just Desvern",
-              "Sant Joan Despí",
-              "Sant Boi de Llobregat",
-              "El Prat de Llobregat",
-              "Viladecans",
-              "Castelldefels",
-              "Gavà",
-              "Sant Adrià de Besòs",
-              "Montcada i Reixac"
-            ]
-          },
-          {
-            title: "Vallès Occidental",
-            cities: [
-              "Sabadell",
-              "Terrassa",
-              "Sant Cugat del Vallès",
-              "Cerdanyola del Vallès",
-              "Ripollet",
-              "Barberà del Vallès",
-              "Sant Quirze del Vallès",
-              "Badia del Vallès",
-              "Castellar del Vallès",
-              "Sentmenat",
-              "Santa Perpètua de Mogoda",
-              "Polinyà",
-              "Palau-solità i Plegamans",
-              "Rellinars",
-              "Ullastrell",
-              "Matadepera",
-              "Gallifa"
-            ]
-          }
-        ]}
-      />
+      <ServiceGeoFooter leafServiceSlug="pintura-interior" />
       <CTA
         title="¿Listo para el Toque Final de tu Reforma?"
         description="Contacta con nosotros para un presupuesto detallado de pintura interior. Garantizamos acabados perfectos, protección total de tus muebles y una limpieza exhaustiva tras la obra."

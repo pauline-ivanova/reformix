@@ -10,6 +10,7 @@ import {
 } from '@/lib/alcance-draft';
 import {
   ALCANCE_SERVICE_LABEL,
+  ALCANCE_SLUG,
   EMPTY_ALCANCE_PAYLOAD,
   MAX_ALCANCE_FILE_BYTES,
   MAX_ALCANCE_FILES,
@@ -24,6 +25,7 @@ import {
   type AlcanceTipo,
 } from '@/lib/alcance-summary';
 import { trackFormError, trackFormStart, trackFormSubmit } from '@/lib/ga4';
+import { readVisitTrail, trackPageVisit } from '@/lib/visit-trail';
 
 const STEPS = [
   'Qué montar',
@@ -144,7 +146,8 @@ export default function AlcanceMontajeForm() {
   const serviceDim = 'alcance-montaje';
 
   useEffect(() => {
-    const existing = loadLatestAlcanceDraft();
+    trackPageVisit();
+    const existing = loadLatestAlcanceDraft(ALCANCE_SLUG);
     if (existing) {
       setDraftId(existing.draftId);
       setData(mergeDraftAnswers(existing.answers));
@@ -156,7 +159,7 @@ export default function AlcanceMontajeForm() {
 
   useEffect(() => {
     if (!draftId) return;
-    saveAlcanceDraft(draftId, { ...data, privacyConsent: false });
+    saveAlcanceDraft(draftId, { ...data, privacyConsent: false }, ALCANCE_SLUG);
   }, [data, draftId]);
 
   const markStarted = () => {
@@ -419,7 +422,12 @@ export default function AlcanceMontajeForm() {
       const body = new FormData();
       body.append(
         'payload',
-        JSON.stringify({ ...data, privacyConsent: true }),
+        JSON.stringify({
+          ...data,
+          service: ALCANCE_SLUG,
+          privacyConsent: true,
+          visitTrail: readVisitTrail(),
+        }),
       );
       if (turnstileToken) body.append('turnstileToken', turnstileToken);
       for (const file of files) body.append('files', file);
@@ -429,7 +437,7 @@ export default function AlcanceMontajeForm() {
 
       if (response.ok) {
         trackFormSubmit({ service: serviceDim });
-        clearAlcanceDraft(draftId);
+        clearAlcanceDraft(draftId, ALCANCE_SLUG);
         setSubmitStatus({
           type: 'success',
           message:

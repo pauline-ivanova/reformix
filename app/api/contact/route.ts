@@ -11,6 +11,12 @@ import {
   shouldAttachMontajeNotify,
 } from '@/lib/contact-montaje-notify';
 import { normalizeContactService } from '@/lib/contact-services';
+import {
+  formatVisitTrailHtml,
+  formatVisitTrailText,
+  normalizeVisitTrail,
+  type VisitTrail,
+} from '@/lib/visit-trail';
 
 // Initialize Resend only if API key is provided
 const resend = process.env.RESEND_API_KEY 
@@ -30,6 +36,7 @@ async function sendTelegramNotification(data: {
   phone: string;
   service?: string;
   message: string;
+  visitTrail: VisitTrail;
 }) {
   if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID) {
     console.warn('Telegram credentials not configured. Telegram notification not sent.');
@@ -48,6 +55,9 @@ ${serviceLabel ? `🔧 Servicio: ${serviceLabel}` : ''}
 
 💬 Mensaje:
 ${data.message}
+
+🛤 Ruta visita:
+${formatVisitTrailText(data.visitTrail)}
 
 ⏰ Fecha: ${new Date().toLocaleString('es-ES', { timeZone: 'Europe/Madrid' })}
     `.trim();
@@ -104,7 +114,9 @@ ${data.message}
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
-    const { name, email, phone, message, service, turnstileToken } = body;
+    const { name, email, phone, message, service, turnstileToken, visitTrail: rawVisitTrail } =
+      body;
+    const visitTrail = normalizeVisitTrail(rawVisitTrail);
 
     // Verify Cloudflare Turnstile token if configured
     const turnstileSecretKey = process.env.TURNSTILE_SECRET_KEY;
@@ -241,6 +253,7 @@ export async function POST(request: NextRequest) {
       phone,
       service,
       message,
+      visitTrail,
       timestamp: new Date().toISOString(),
     });
 
@@ -254,6 +267,7 @@ export async function POST(request: NextRequest) {
         phone,
         service: normalizedService,
         message,
+        visitTrail,
       });
     } catch (error) {
       console.error('Failed to send Telegram notification:', error);
@@ -264,6 +278,7 @@ export async function POST(request: NextRequest) {
     const montajeBlock = shouldAttachMontajeNotify(normalizedService)
       ? buildMontajeContactEmailBlock({ name, phone })
       : '';
+    const trailHtml = formatVisitTrailHtml(visitTrail);
     const emailHtml = `
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
         <h2 style="color: #1a1a1a; border-bottom: 2px solid #d97706; padding-bottom: 10px;">
@@ -281,6 +296,7 @@ export async function POST(request: NextRequest) {
         </div>
         ${montajeBlock}
         <div style="margin-top: 20px; padding: 15px; background-color: #f3f4f6; border-radius: 8px; font-size: 12px; color: #6b7280;">
+          <p style="margin: 0 0 8px;"><strong>Ruta visita:</strong><br />${trailHtml}</p>
           <p style="margin: 0;">Fecha: ${new Date().toLocaleString('es-ES', { timeZone: 'Europe/Madrid' })}</p>
         </div>
       </div>

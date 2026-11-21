@@ -27,17 +27,17 @@ export const reformasOficinasPageData = {
 };
 
 export const localesComercialesRetailPageData = {
-  image: "/images/retail.webp",
+  image: "/images/locales-comerciales-retail-en-barcelona.webp",
   imageAlt: "Local comercial reformado en Barcelona",
 };
 
 export const restaurantesBaresPageData = {
-  image: "/images/bar.webp",
+  image: "/images/restaurantes-bares-en-barcelona.webp",
   imageAlt: "Reforma de restaurante en Barcelona",
 };
 
 export const clinicasCentrosSanitariosPageData = {
-  image: "/images/clinica.webp",
+  image: "/images/clinicas-centros-sanitarios-en-barcelona.webp",
   imageAlt: "Reforma de clínica en Barcelona",
 };
 
@@ -47,7 +47,7 @@ export const gimnasiosCentrosDeportivosPageData = {
 };
 
 export const hotelesAlojamientosPageData = {
-  image: "/images/hotel.webp",
+  image: "/images/hoteles-alojamientos-en-barcelona.webp",
   imageAlt: "Reforma de hotel en Barcelona",
 };
 

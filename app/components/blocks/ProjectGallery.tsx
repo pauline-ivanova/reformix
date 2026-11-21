@@ -177,13 +177,14 @@ export default function ProjectGallery({
 
                   {active && activeIndex !== null && (
                     <figure className="overflow-hidden rounded-xl bg-black">
-                      <div className="relative aspect-[4/3] w-full md:aspect-[16/10]">
+                      <div className="relative flex min-h-[50vh] w-full items-center justify-center bg-black md:min-h-[70vh]">
                         <Image
                           key={active.src}
                           src={active.src}
                           alt={active.alt}
-                          fill
-                          className="object-contain"
+                          width={1920}
+                          height={2560}
+                          className="max-h-[78vh] w-auto max-w-full object-contain"
                           sizes="(max-width: 1024px) 100vw, 1024px"
                           priority
                         />

@@ -3,7 +3,7 @@ import FeatureGrid from "@/app/components/blocks/FeatureGrid";
 import AboutSection from "@/app/components/blocks/AboutSection";
 import TestimonialsCarousel from "@/app/components/blocks/TestimonialsCarousel";
 import FAQTwoColumn from "@/app/components/blocks/FAQTwoColumn";
-import ServiceAreas from "@/app/components/blocks/ServiceAreas";
+import ServiceGeoFooter from '@/app/components/blocks/ServiceGeoFooter';
 import CTA from "@/app/components/blocks/CTA";
 import JsonLd from "@/app/components/common/JsonLd";
 import { generateFAQSchema, generateServiceSchema, generateBreadcrumbSchema } from "@/app/components/common/JsonLd";
@@ -206,7 +206,7 @@ export default async function FontaneriaPage() {
           text: "Solicitar Presupuesto",
           href: "/contacto"
         }}
-        backgroundImage="/images/fontaneria.webp"
+        backgroundImage="/images/fontaneria-en-barcelona.webp"
         imageAlt="Instalación de fontanería profesional en baño o cocina"
       />
       <FeatureGrid
@@ -216,7 +216,7 @@ export default async function FontaneriaPage() {
         columns={4}
       />
       <AboutSection
-        logoPath="/images/reformix-logo-vertical-white.png"
+        logoPath="/images/reformix-logo-vertical-white.webp"
         text="En Reformix Barcelona, nuestro equipo incluye fontaneros-calefactores propios. Esto elimina problemas de coordinación y retrasos, asegurando que la instalación de tuberías, desagües y radiadores se ejecute en el momento exacto de la obra. Nos hacemos responsables de cada junta y cada conexión, garantizando una integración perfecta con la albañilería y los acabados en tu vivienda de Barcelona o el Vallès Occidental."
       />
       <FeatureGrid
@@ -353,7 +353,7 @@ export default async function FontaneriaPage() {
             description: "Analizamos tus necesidades (número de baños, tipo de grifería, calefacción) y diseñamos sobre plano la distribución óptima de las tuberías y desagües.",
             icon: (
               <div className="inline-flex items-center justify-center w-24 h-24 rounded-lg overflow-hidden">
-                <Image src="/images/fontaneria-paso-1.webp" alt="Paso 1" width={96} height={96} className="w-full h-full object-cover" />
+                <Image src="/images/proceso-paso-01.webp" alt="" width={96} height={96} className="w-full h-full object-cover" />
               </div>
             ),
           },
@@ -362,7 +362,7 @@ export default async function FontaneriaPage() {
             description: "Retiramos con cuidado toda la instalación existente, desde las tuberías de plomo o hierro hasta los sanitarios y radiadores viejos, gestionando los residuos.",
             icon: (
               <div className="inline-flex items-center justify-center w-24 h-24 rounded-lg overflow-hidden">
-                <Image src="/images/fontaneria-paso-2.webp" alt="Paso 2" width={96} height={96} className="w-full h-full object-cover" />
+                <Image src="/images/proceso-paso-02.webp" alt="" width={96} height={96} className="w-full h-full object-cover" />
               </div>
             ),
           },
@@ -371,7 +371,7 @@ export default async function FontaneriaPage() {
             description: "Realizamos las rozas (regatas) necesarias con precisión y montamos toda la nueva red de tuberías de agua y desagües, así como los circuitos de calefacción.",
             icon: (
               <div className="inline-flex items-center justify-center w-24 h-24 rounded-lg overflow-hidden">
-                <Image src="/images/fontaneria-paso-3.webp" alt="Paso 3" width={96} height={96} className="w-full h-full object-cover" />
+                <Image src="/images/proceso-paso-03.webp" alt="" width={96} height={96} className="w-full h-full object-cover" />
               </div>
             ),
           },
@@ -380,7 +380,7 @@ export default async function FontaneriaPage() {
             description: "Antes de cerrar las paredes, llenamos el circuito de agua a una presión superior a la normal durante 24 horas. Es nuestra garantía de que no hay ni una sola fuga.",
             icon: (
               <div className="inline-flex items-center justify-center w-24 h-24 rounded-lg overflow-hidden">
-                <Image src="/images/fontaneria-paso-4.webp" alt="Paso 4" width={96} height={96} className="w-full h-full object-cover" />
+                <Image src="/images/proceso-paso-04.webp" alt="" width={96} height={96} className="w-full h-full object-cover" />
               </div>
             ),
           },
@@ -389,7 +389,7 @@ export default async function FontaneriaPage() {
             description: "Una vez superada la prueba, nuestros albañiles tapan las rozas y preparan las paredes y suelos para los acabados finales (alicatado, pintura).",
             icon: (
               <div className="inline-flex items-center justify-center w-24 h-24 rounded-lg overflow-hidden">
-                <Image src="/images/fontaneria-paso-5.webp" alt="Paso 5" width={96} height={96} className="w-full h-full object-cover" />
+                <Image src="/images/proceso-paso-05.webp" alt="" width={96} height={96} className="w-full h-full object-cover" />
               </div>
             ),
           },
@@ -398,7 +398,7 @@ export default async function FontaneriaPage() {
             description: "Con los acabados listos, procedemos al montaje final de todos los sanitarios, platos de ducha, muebles de baño, radiadores y griferías, realizando las últimas comprobaciones.",
             icon: (
               <div className="inline-flex items-center justify-center w-24 h-24 rounded-lg overflow-hidden">
-                <Image src="/images/fontaneria-paso-6.webp" alt="Paso 6" width={96} height={96} className="w-full h-full object-cover" />
+                <Image src="/images/proceso-paso-06.webp" alt="" width={96} height={96} className="w-full h-full object-cover" />
               </div>
             ),
           },
@@ -459,52 +459,7 @@ export default async function FontaneriaPage() {
           </>
         );
       })()}
-      <ServiceAreas
-        areas={[
-          {
-            title: "Barcelona y Área Metropolitana",
-            cities: [
-              "Barcelona",
-              "L'Hospitalet de Llobregat",
-              "Badalona",
-              "Santa Coloma de Gramenet",
-              "Cornellà de Llobregat",
-              "Esplugues de Llobregat",
-              "Sant Just Desvern",
-              "Sant Joan Despí",
-              "Sant Boi de Llobregat",
-              "El Prat de Llobregat",
-              "Viladecans",
-              "Castelldefels",
-              "Gavà",
-              "Sant Adrià de Besòs",
-              "Montcada i Reixac"
-            ]
-          },
-          {
-            title: "Vallès Occidental",
-            cities: [
-              "Sabadell",
-              "Terrassa",
-              "Sant Cugat del Vallès",
-              "Cerdanyola del Vallès",
-              "Ripollet",
-              "Barberà del Vallès",
-              "Sant Quirze del Vallès",
-              "Badia del Vallès",
-              "Castellar del Vallès",
-              "Sentmenat",
-              "Santa Perpètua de Mogoda",
-              "Polinyà",
-              "Palau-solità i Plegamans",
-              "Rellinars",
-              "Ullastrell",
-              "Matadepera",
-              "Gallifa"
-            ]
-          }
-        ]}
-      />
+      <ServiceGeoFooter leafServiceSlug="fontaneria" />
       <CTA
         title="¿Listo para Ganar en Tranquilidad y Confort?"
         description="Da el paso definitivo para asegurar el futuro de tu hogar. Solicita ahora un presupuesto detallado para la renovación de la fontanería de tu reforma. Analizaremos tu caso para ofrecerte una solución a medida, duradera y con todas las garantías."

@@ -4,7 +4,7 @@ import AboutSection from "@/app/components/blocks/AboutSection";
 import ServicesSection from "@/app/components/blocks/ServicesSection";
 import TestimonialsCarousel from "@/app/components/blocks/TestimonialsCarousel";
 import FAQTwoColumn from "@/app/components/blocks/FAQTwoColumn";
-import ServiceAreas from "@/app/components/blocks/ServiceAreas";
+import ServiceGeoFooter from '@/app/components/blocks/ServiceGeoFooter';
 import CTA from "@/app/components/blocks/CTA";
 import JsonLd from "@/app/components/common/JsonLd";
 import { generateFAQSchema } from "@/app/components/common/JsonLd";
@@ -83,7 +83,7 @@ export default async function ServiciosTecnicosPage() {
       subtitle: "",
       description: "Servicio de alicatado y colocación de suelos en Barcelona. Expertos en cerámica, porcelánico y piedra. Acabados nivelados y duraderos.",
       services: [],
-      image: "/images/alicatado-y-solados.png",
+      image: "/images/alicatado-y-solados.webp",
       imageAlt: "Alicatado y Solados en Barcelona",
       ctaText: "Ver Servicio",
       ctaHref: "/alicatado"
@@ -93,7 +93,7 @@ export default async function ServiciosTecnicosPage() {
       subtitle: "",
       description: "Creamos distribuciones y soluciones decorativas con acabados de alta calidad.",
       services: [],
-      image: "/images/pladur.webp",
+      image: "/images/pladur-en-barcelona.webp",
       imageAlt: "Pladur y falsos techos",
       ctaText: "Ver Servicio",
       ctaHref: "/pladur"
@@ -103,7 +103,7 @@ export default async function ServiciosTecnicosPage() {
       subtitle: "",
       description: "Instalación de ventanas de aluminio y PVC. Mejora el aislamiento térmico y acústico de tu hogar con soluciones eficientes.",
       services: [],
-      image: "/images/ventanas-aluminio.png",
+      image: "/images/ventanas-aluminio.webp",
       imageAlt: "Ventanas y Aluminio en Barcelona",
       ctaText: "Ver Servicio",
       ctaHref: "/ventanas"
@@ -145,7 +145,7 @@ export default async function ServiciosTecnicosPage() {
       subtitle: "",
       description: "Renovamos por completo las redes de agua y saneamiento con garantía.",
       services: [],
-      image: "/images/fontaneria.webp",
+      image: "/images/fontaneria-en-barcelona.webp",
       imageAlt: "Servicio de fontanería",
       ctaText: "Ver Servicio",
       ctaHref: "/fontaneria"
@@ -165,7 +165,7 @@ export default async function ServiciosTecnicosPage() {
       subtitle: "",
       description: "Instalamos sistemas eficientes de climatización para tu confort todo el año.",
       services: [],
-      image: "/images/calefaccion.webp",
+      image: "/images/calefaccion-en-barcelona.webp",
       imageAlt: "Servicio de calefacción y climatización",
       ctaText: "Ver Servicio",
       ctaHref: "/calefaccion-climatizacion"
@@ -185,7 +185,7 @@ export default async function ServiciosTecnicosPage() {
       subtitle: "",
       description: "Realizamos revestimientos, solados y pequeñas obras con acabados de calidad.",
       services: [],
-      image: "/images/albanileria.webp",
+      image: "/images/albanileria-en-barcelona.webp",
       imageAlt: "Servicio de albañilería",
       ctaText: "Ver Servicio",
       ctaHref: "/albanileria"
@@ -195,7 +195,7 @@ export default async function ServiciosTecnicosPage() {
       subtitle: "",
       description: "Aplicamos soluciones técnicas contra humedades en terrazas, cubiertas y baños.",
       services: [],
-      image: "/images/impermeabilizaciones.webp",
+      image: "/images/impermeabilizaciones-en-barcelona.webp",
       imageAlt: "Servicio de impermeabilizaciones",
       ctaText: "Ver Servicio",
       ctaHref: "/impermeabilizaciones"
@@ -205,7 +205,7 @@ export default async function ServiciosTecnicosPage() {
       subtitle: "",
       description: "Servicio profesional de montaje de cocinas y muebles (Ikea, Leroy Merlin, Obramat). Instalación rápida y a medida.",
       services: [],
-      image: "/images/montaje-muebles-cocinas.png",
+      image: "/images/montaje-muebles-cocinas.webp",
       imageAlt: "Montaje de Muebles y Cocinas",
       ctaText: "Ver Servicio",
       ctaHref: "/montaje-muebles-cocinas"
@@ -237,7 +237,7 @@ export default async function ServiciosTecnicosPage() {
         columns={4}
       />
       <AboutSection
-        logoPath="/images/reformix-logo-vertical-white.png"
+        logoPath="/images/reformix-logo-vertical-white.webp"
         text="Desde Sabadell coordinamos todas las disciplinas técnicas de reforma en Barcelona y el Vallès Occidental. Centralizamos la dirección de obra y la comunicación, evitando retrasos, sobrecostes y acabados irregulares. Nuestro método integra planificación, ejecución y control de calidad para un resultado predecible y de alto nivel."
       />
       <ServicesSection
@@ -335,8 +335,8 @@ export default async function ServiciosTecnicosPage() {
             icon: (
               <div className="inline-flex items-center justify-center w-16 h-16">
                 <Image
-                  src="/images/1.webp"
-                  alt="Diagnóstico Técnico"
+                  src="/images/proceso-paso-01.webp"
+                  alt=""
                   width={64}
                   height={64}
                   className="object-contain"
@@ -350,8 +350,8 @@ export default async function ServiciosTecnicosPage() {
             icon: (
               <div className="inline-flex items-center justify-center w-16 h-16">
                 <Image
-                  src="/images/2.webp"
-                  alt="Presupuesto Cerrado"
+                  src="/images/proceso-paso-02.webp"
+                  alt=""
                   width={64}
                   height={64}
                   className="object-contain"
@@ -365,8 +365,8 @@ export default async function ServiciosTecnicosPage() {
             icon: (
               <div className="inline-flex items-center justify-center w-16 h-16">
                 <Image
-                  src="/images/3.webp"
-                  alt="Planificación"
+                  src="/images/proceso-paso-03.webp"
+                  alt=""
                   width={64}
                   height={64}
                   className="object-contain"
@@ -380,8 +380,8 @@ export default async function ServiciosTecnicosPage() {
             icon: (
               <div className="inline-flex items-center justify-center w-16 h-16">
                 <Image
-                  src="/images/4.webp"
-                  alt="Ejecución Coordinada"
+                  src="/images/proceso-paso-04.webp"
+                  alt=""
                   width={64}
                   height={64}
                   className="object-contain"
@@ -395,8 +395,8 @@ export default async function ServiciosTecnicosPage() {
             icon: (
               <div className="inline-flex items-center justify-center w-16 h-16">
                 <Image
-                  src="/images/5.webp"
-                  alt="Acabados Finales"
+                  src="/images/proceso-paso-05.webp"
+                  alt=""
                   width={64}
                   height={64}
                   className="object-contain"
@@ -410,8 +410,8 @@ export default async function ServiciosTecnicosPage() {
             icon: (
               <div className="inline-flex items-center justify-center w-16 h-16">
                 <Image
-                  src="/images/6.webp"
-                  alt="Entrega del Proyecto"
+                  src="/images/proceso-paso-06.webp"
+                  alt=""
                   width={64}
                   height={64}
                   className="object-contain"
@@ -467,52 +467,7 @@ export default async function ServiciosTecnicosPage() {
           </>
         );
       })()}
-      <ServiceAreas
-        areas={[
-          {
-            title: "Barcelona y Área Metropolitana",
-            cities: [
-              "Barcelona",
-              "L'Hospitalet de Llobregat",
-              "Badalona",
-              "Santa Coloma de Gramenet",
-              "Cornellà de Llobregat",
-              "Esplugues de Llobregat",
-              "Sant Just Desvern",
-              "Sant Joan Despí",
-              "Sant Boi de Llobregat",
-              "El Prat de Llobregat",
-              "Viladecans",
-              "Castelldefels",
-              "Gavà",
-              "Sant Adrià de Besòs",
-              "Montcada i Reixac"
-            ]
-          },
-          {
-            title: "Vallès Occidental",
-            cities: [
-              "Sabadell",
-              "Terrassa",
-              "Sant Cugat del Vallès",
-              "Cerdanyola del Vallès",
-              "Ripollet",
-              "Barberà del Vallès",
-              "Sant Quirze del Vallès",
-              "Badia del Vallès",
-              "Castellar del Vallès",
-              "Sentmenat",
-              "Santa Perpètua de Mogoda",
-              "Polinyà",
-              "Palau-solità i Plegamans",
-              "Rellinars",
-              "Ullastrell",
-              "Matadepera",
-              "Gallifa"
-            ]
-          }
-        ]}
-      />
+      <ServiceGeoFooter />
       <CTA
         title="Pide Presupuesto para tu Reforma"
         description="Tanto si necesitas un único especialista como la coordinación completa de varios oficios, estamos aquí para ayudarte. Explícanos tu caso y te daremos una valoración detallada y sin compromiso."

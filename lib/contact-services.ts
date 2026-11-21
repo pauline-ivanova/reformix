@@ -1,7 +1,11 @@
 /** Contact form service catalog (optgroups) + landing → service donor map. */
 
-export const ALCANCE_MONTAJE_URL =
-  'https://www.reformix.barcelona/alcance-proyecto/montaje-muebles-cocinas';
+import {
+  ALCANCE_MONTAJE_URL,
+  getLiveAlcanceEntry,
+} from './alcance-registry';
+
+export { ALCANCE_MONTAJE_URL, getLiveAlcanceEntry };
 
 export const MONTAJE_SERVICE = 'montaje-muebles-cocinas' as const;
 
@@ -143,6 +147,13 @@ export function isMontajeService(service?: string | null): boolean {
   return normalizeContactService(service) === MONTAJE_SERVICE;
 }
 
+/** True when this leaf already has a live alcance questionnaire CTA. */
+export function hasLiveAlcanceQuestionnaire(
+  service?: string | null,
+): boolean {
+  return getLiveAlcanceEntry(normalizeContactService(service)) != null;
+}
+
 /** First token for «Hola Juliana». */
 export function firstNameFromFullName(fullName: string): string {
   const first = fullName.trim().split(/\s+/)[0] || '';
@@ -155,9 +166,14 @@ export function firstNameFromFullName(fullName: string): string {
  */
 export function serviceFromPathname(pathname: string): string {
   const clean = pathname.split('?')[0]?.split('#')[0] ?? '';
-  const slug = clean.replace(/\/+$/, '').replace(/^\//, '').split('/')[0] ?? '';
-  if (!slug || slug === 'contacto' || slug === 'proyectos') return '';
-  if (LABEL_BY_VALUE[slug]) return slug;
+  const parts = clean.replace(/\/+$/, '').replace(/^\//, '').split('/');
+  const root = parts[0] ?? '';
+  if (!root || root === 'contacto' || root === 'proyectos') return '';
+  // Geo-service: /zonas/{city}/{service-slug}
+  if (root === 'zonas' && parts[2] && LABEL_BY_VALUE[parts[2]]) {
+    return parts[2];
+  }
+  if (LABEL_BY_VALUE[root]) return root;
   return '';
 }
 

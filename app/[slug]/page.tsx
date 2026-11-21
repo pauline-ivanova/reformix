@@ -53,7 +53,7 @@ export async function generateMetadata({ params }: any): Promise<Metadata> {
     description,
     url: pageUrl,
     pagePath: `/${params.slug}`,
-    image: contentFile.metadata.image || '/images/hero-bg.webp', // Use page-specific image if available
+    image: contentFile.metadata.image || '/images/reformas-barcelona-salon-hero.webp', // Use page-specific image if available
     keywords: contentFile.metadata.keywords || [],
   });
 

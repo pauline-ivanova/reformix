@@ -62,7 +62,7 @@ export default function ContactPage() {
                   </svg>
                   <div>
                     <h3 className="font-semibold text-brand-text-heading mb-1">WhatsApp</h3>
-                    <a href="https://wa.me/34642029572" target="_blank" rel="noopener noreferrer" className="text-brand-text-body hover:text-brand-accent" aria-label="Contactar por WhatsApp: +34 642 029 572">
+                    <a href="https://wa.me/34642029572" target="_blank" rel="nofollow noopener noreferrer" className="text-brand-text-body hover:text-brand-accent" aria-label="Contactar por WhatsApp: +34 642 029 572">
                       +34 642 029 572
                     </a>
                   </div>
@@ -81,7 +81,7 @@ export default function ContactPage() {
                     <a 
                       href="https://www.google.com/maps/place/Reformas+IriSmile/@41.52645,2.12016,15z/data=!4m6!3m5!1s0x12a4957449e543b3:0xaf29167c9c57be09!8m2!3d41.52645!4d2.12016"
                       target="_blank"
-                      rel="noopener noreferrer"
+                      rel="nofollow noopener noreferrer"
                       className="text-brand-text-body hover:text-brand-accent"
                     >
                       Carrer de Concepción Arenal, 100<br />

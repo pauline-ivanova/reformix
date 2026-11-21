@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     description: "Reformas integrales y por estancia en Barcelona y Vallès Occidental. Presupuestos cerrados y garantía por escrito. ¡Pide presupuesto gratis!",
     url: baseUrl,
     pagePath: '/',
-    image: '/images/hero-bg.webp', // Hero image for social sharing
+    image: '/images/reformas-barcelona-salon-hero.webp', // Hero image for social sharing
     keywords: [
       'reformas Barcelona',
       'reformas integrales',
@@ -36,6 +36,12 @@ export const metadata: Metadata = {
       'presupuesto cerrado',
       'garantía por escrito'
     ],
+    geo: {
+      region: 'ES-CT',
+      placename: 'Barcelona, Vallès Occidental',
+      position: '41.3851;2.1734',
+      icbm: '41.3851, 2.1734',
+    },
   }),
 };
 
@@ -164,7 +170,7 @@ export default async function HomePage() {
           text: "SOLICITA TU PRESUPUESTO SIN COMPROMISO",
           href: "/contacto"
         }}
-        backgroundImage="/images/hero-bg.webp"
+        backgroundImage="/images/reformas-barcelona-salon-hero.webp"
         imageAlt="Reforma integral de vivienda en Barcelona con acabados de alta calidad"
       />
       <FeatureGrid
@@ -172,7 +178,7 @@ export default async function HomePage() {
         columns={4}
       />
       <AboutSection
-        logoPath="/images/reformix-logo-vertical-white.png"
+        logoPath="/images/reformix-logo-vertical-white.webp"
         text="Con sede en Sabadell, Reformix Barcelona es una empresa de reformas que sirve a toda el área de Barcelona y el Vallès Occidental. Contamos con equipo propio de profesionales para la rehabilitación completa de pisos, asegurando siempre la coordinación de gremios y el cumplimiento de plazos."
       />
       <ServicesSection
@@ -297,52 +303,7 @@ export default async function HomePage() {
           </>
         );
       })()}
-      <ServiceAreas
-        areas={[
-          {
-            title: "Barcelona y Área Metropolitana",
-            cities: [
-              "Barcelona",
-              "L'Hospitalet de Llobregat",
-              "Badalona",
-              "Santa Coloma de Gramenet",
-              "Cornellà de Llobregat",
-              "Esplugues de Llobregat",
-              "Sant Just Desvern",
-              "Sant Joan Despí",
-              "Sant Boi de Llobregat",
-              "El Prat de Llobregat",
-              "Viladecans",
-              "Castelldefels",
-              "Gavà",
-              "Sant Adrià de Besòs",
-              "Montcada i Reixac"
-            ]
-          },
-          {
-            title: "Vallès Occidental",
-            cities: [
-              "Sabadell",
-              "Terrassa",
-              "Sant Cugat del Vallès",
-              "Cerdanyola del Vallès",
-              "Ripollet",
-              "Barberà del Vallès",
-              "Sant Quirze del Vallès",
-              "Badia del Vallès",
-              "Castellar del Vallès",
-              "Sentmenat",
-              "Santa Perpètua de Mogoda",
-              "Polinyà",
-              "Palau-solità i Plegamans",
-              "Rellinars",
-              "Ullastrell",
-              "Matadepera",
-              "Gallifa"
-            ]
-          }
-        ]}
-      />
+      <ServiceAreas />
       <ContactSection />
     </>
   );

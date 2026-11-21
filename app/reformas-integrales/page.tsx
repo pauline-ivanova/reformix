@@ -5,7 +5,7 @@ import ServicesSection from "@/app/components/blocks/ServicesSection";
 import WhyChooseUs from "@/app/components/blocks/WhyChooseUs";
 import TestimonialsCarousel from "@/app/components/blocks/TestimonialsCarousel";
 import FAQTwoColumn from "@/app/components/blocks/FAQTwoColumn";
-import ServiceAreas from "@/app/components/blocks/ServiceAreas";
+import ServiceGeoFooter from '@/app/components/blocks/ServiceGeoFooter';
 import CTA from "@/app/components/blocks/CTA";
 import JsonLd from "@/app/components/common/JsonLd";
 import { generateFAQSchema } from "@/app/components/common/JsonLd";
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     description: "Reformas Integrales en Barcelona y Vallès Occidental. Proyectos llave en mano con garantía y presupuesto cerrado. ¡Pide tu presupuesto!",
     url: "https://www.reformix.barcelona/reformas-integrales",
     pagePath: "/reformas-integrales",
-    image: "/images/reformas-integrales.webp", // Page-specific image if available, falls back to hero-bg.webp
+    image: "/images/reformas-integrales.webp", // Page-specific image if available, falls back to reformas-barcelona-salon-hero.webp
     keywords: ["reformas integrales", "reforma integral Barcelona", "reforma integral llave en mano", "rehabilitación casas", "reforma integral pisos"],
   }),
 };
@@ -147,7 +147,7 @@ export default async function ReformasIntegralesPage() {
         disableFeatureHeadings
       />
       <AboutSection
-        logoPath="/images/reformix-logo-vertical-white.png"
+        logoPath="/images/reformix-logo-vertical-white.webp"
         text="Somos una empresa de reformas con sede en Sabadell y damos servicio a toda el área de Barcelona y el Vallès Occidental. ¿Nuestra clave? Un equipo propio y coordinado. Esto nos permite gestionar la rehabilitación completa de tu piso de principio a fin, garantizando una perfecta coordinación de gremios y el cumplimiento estricto de los plazos. Sin intermediarios y con un único responsable para tu total tranquilidad."
       />
       <ServicesSection
@@ -278,52 +278,7 @@ export default async function ReformasIntegralesPage() {
           </>
         );
       })()}
-      <ServiceAreas
-        areas={[
-          {
-            title: "Barcelona y Área Metropolitana",
-            cities: [
-              "Barcelona",
-              "L'Hospitalet de Llobregat",
-              "Badalona",
-              "Santa Coloma de Gramenet",
-              "Cornellà de Llobregat",
-              "Esplugues de Llobregat",
-              "Sant Just Desvern",
-              "Sant Joan Despí",
-              "Sant Boi de Llobregat",
-              "El Prat de Llobregat",
-              "Viladecans",
-              "Castelldefels",
-              "Gavà",
-              "Sant Adrià de Besòs",
-              "Montcada i Reixac"
-            ]
-          },
-          {
-            title: "Vallès Occidental",
-            cities: [
-              "Sabadell",
-              "Terrassa",
-              "Sant Cugat del Vallès",
-              "Cerdanyola del Vallès",
-              "Ripollet",
-              "Barberà del Vallès",
-              "Sant Quirze del Vallès",
-              "Badia del Vallès",
-              "Castellar del Vallès",
-              "Sentmenat",
-              "Santa Perpètua de Mogoda",
-              "Polinyà",
-              "Palau-solità i Plegamans",
-              "Rellinars",
-              "Ullastrell",
-              "Matadepera",
-              "Gallifa"
-            ]
-          }
-        ]}
-      />
+      <ServiceGeoFooter />
       <CTA
         title="¿Listo para Dar el Primer Paso hacia la Casa de tus Sueños?"
         description="Hablemos de tu proyecto. Contacta con nosotros para una primera visita y un presupuesto detallado sin compromiso. Descubre por qué nuestros clientes nos recomiendan."

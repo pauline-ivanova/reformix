@@ -5,7 +5,7 @@ import ServicesSection from "@/app/components/blocks/ServicesSection";
 import ProcessSection from "@/app/components/blocks/ProcessSection";
 import TestimonialsCarousel from "@/app/components/blocks/TestimonialsCarousel";
 import FAQTwoColumn from "@/app/components/blocks/FAQTwoColumn";
-import ServiceAreas from "@/app/components/blocks/ServiceAreas";
+import ServiceGeoFooter from '@/app/components/blocks/ServiceGeoFooter';
 import CTA from "@/app/components/blocks/CTA";
 import JsonLd from "@/app/components/common/JsonLd";
 import { generateFAQSchema } from "@/app/components/common/JsonLd";
@@ -163,7 +163,7 @@ export default async function ReformasPorEstanciaPage() {
         disableFeatureHeadings
       />
       <AboutSection
-        logoPath="/images/reformix-logo-vertical-white.png"
+        logoPath="/images/reformix-logo-vertical-white.webp"
         text="Somos una empresa de reformas con equipo propio que trabaja en Barcelona, Sabadell y Vallès Occidental. Nos especializamos en intervenciones por estancia, planificando para minimizar molestias en casa, proteger el resto de la vivienda y coordinar oficios para acabados coherentes con el estilo de tu hogar."
       />
       <ServicesSection
@@ -298,52 +298,7 @@ export default async function ReformasPorEstanciaPage() {
           </>
         );
       })()}
-      <ServiceAreas
-        areas={[
-          {
-            title: "Barcelona y Área Metropolitana",
-            cities: [
-              "Barcelona",
-              "L'Hospitalet de Llobregat",
-              "Badalona",
-              "Santa Coloma de Gramenet",
-              "Cornellà de Llobregat",
-              "Esplugues de Llobregat",
-              "Sant Just Desvern",
-              "Sant Joan Despí",
-              "Sant Boi de Llobregat",
-              "El Prat de Llobregat",
-              "Viladecans",
-              "Castelldefels",
-              "Gavà",
-              "Sant Adrià de Besòs",
-              "Montcada i Reixac"
-            ]
-          },
-          {
-            title: "Vallès Occidental",
-            cities: [
-              "Sabadell",
-              "Terrassa",
-              "Sant Cugat del Vallès",
-              "Cerdanyola del Vallès",
-              "Ripollet",
-              "Barberà del Vallès",
-              "Sant Quirze del Vallès",
-              "Badia del Vallès",
-              "Castellar del Vallès",
-              "Sentmenat",
-              "Santa Perpètua de Mogoda",
-              "Polinyà",
-              "Palau-solità i Plegamans",
-              "Rellinars",
-              "Ullastrell",
-              "Matadepera",
-              "Gallifa"
-            ]
-          }
-        ]}
-      />
+      <ServiceGeoFooter />
       <CTA
         title="¿Empezamos a dar forma a tu idea?"
         description="Contacta con nosotros para agendar una visita sin compromiso. Medimos el espacio, escuchamos tus necesidades y en 48-72 horas te entregamos un presupuesto cerrado y detallado."

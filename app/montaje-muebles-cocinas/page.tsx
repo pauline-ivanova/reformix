@@ -4,7 +4,7 @@ import AboutSection from "@/app/components/blocks/AboutSection";
 import ServicesSection from "@/app/components/blocks/ServicesSection";
 import TestimonialsCarousel from "@/app/components/blocks/TestimonialsCarousel";
 import FAQTwoColumn from "@/app/components/blocks/FAQTwoColumn";
-import ServiceAreas from "@/app/components/blocks/ServiceAreas";
+import ServiceGeoFooter from '@/app/components/blocks/ServiceGeoFooter';
 import CTA from "@/app/components/blocks/CTA";
 import JsonLd from "@/app/components/common/JsonLd";
 import { generateFAQSchema, generateServiceSchema, generateBreadcrumbSchema } from "@/app/components/common/JsonLd";
@@ -152,7 +152,7 @@ export default async function MontajeMueblesCocinasPage() {
           text: "Pide tu Presupuesto de Montaje",
           href: "/contacto"
         }}
-        backgroundImage="/images/montaje-muebles-cocinas.png"
+        backgroundImage="/images/montaje-muebles-cocinas.webp"
         imageAlt="Montaje profesional de muebles de cocina y armarios"
         overlayOpacity="strong"
       />
@@ -163,7 +163,7 @@ export default async function MontajeMueblesCocinasPage() {
         columns={4}
       />
       <AboutSection
-        logoPath="/images/reformix-logo-vertical-white.png"
+        logoPath="/images/reformix-logo-vertical-white.webp"
         text="No importa el mueble ni la marca, nosotros nos encargamos de que quede perfecto. Desde el montaje de una cocina completa de Ikea hasta el armario de tu dormitorio, ofrecemos un servicio profesional, rápido y limpio para que disfrutes de tu hogar sin estrés."
       />
       <FeatureGrid
@@ -319,52 +319,7 @@ export default async function MontajeMueblesCocinasPage() {
         );
       })()}
       
-      <ServiceAreas
-        areas={[
-          {
-            title: "Barcelona y Área Metropolitana",
-            cities: [
-              "Barcelona",
-              "L'Hospitalet de Llobregat",
-              "Badalona",
-              "Santa Coloma de Gramenet",
-              "Cornellà de Llobregat",
-              "Esplugues de Llobregat",
-              "Sant Just Desvern",
-              "Sant Joan Despí",
-              "Sant Boi de Llobregat",
-              "El Prat de Llobregat",
-              "Viladecans",
-              "Castelldefels",
-              "Gavà",
-              "Sant Adrià de Besòs",
-              "Montcada i Reixac"
-            ]
-          },
-          {
-            title: "Vallès Occidental",
-            cities: [
-              "Sabadell",
-              "Terrassa",
-              "Sant Cugat del Vallès",
-              "Cerdanyola del Vallès",
-              "Ripollet",
-              "Barberà del Vallès",
-              "Sant Quirze del Vallès",
-              "Badia del Vallès",
-              "Castellar del Vallès",
-              "Sentmenat",
-              "Santa Perpètua de Mogoda",
-              "Polinyà",
-              "Palau-solità i Plegamans",
-              "Rellinars",
-              "Ullastrell",
-              "Matadepera",
-              "Gallifa"
-            ]
-          }
-        ]}
-      />
+      <ServiceGeoFooter leafServiceSlug="montaje-muebles-cocinas" />
       <CTA
         title="Disfruta de tus Muebles sin Esfuerzo"
         description="Olvídate de las instrucciones y las herramientas. Nosotros nos ocupamos de todo para que tú solo tengas que estrenar."

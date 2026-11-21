@@ -16,9 +16,9 @@
 
 ## Alcance (опросник после заявки)
 
-Шаринг-ссылка для уточнения montaje перед presupuesto:
+Обсуждения и спеки опросников — в [`docs/alcance-proyecto/`](../alcance-proyecto/README.md).
 
-→ [`alcance-proyecto-montaje.md`](alcance-proyecto-montaje.md) · URL `/alcance-proyecto/montaje-muebles-cocinas`
+Montaje: [`montaje-muebles-cocinas.md`](../alcance-proyecto/montaje-muebles-cocinas.md) · URL `/alcance-proyecto/montaje-muebles-cocinas`
 
 ## Precios (внутренняя модель)
 

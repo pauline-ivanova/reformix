@@ -4,7 +4,7 @@ import FeatureGrid from "@/app/components/blocks/FeatureGrid";
 import AboutSection from "@/app/components/blocks/AboutSection";
 import TestimonialsCarousel from "@/app/components/blocks/TestimonialsCarousel";
 import FAQTwoColumn from "@/app/components/blocks/FAQTwoColumn";
-import ServiceAreas from "@/app/components/blocks/ServiceAreas";
+import ServiceGeoFooter from '@/app/components/blocks/ServiceGeoFooter';
 import CTA from "@/app/components/blocks/CTA";
 import JsonLd from "@/app/components/common/JsonLd";
 import { generateFAQSchema, generateServiceSchema, generateBreadcrumbSchema } from "@/app/components/common/JsonLd";
@@ -198,17 +198,6 @@ export default async function ReformasCocinasPage() {
     { question: "¿Qué incluye exactamente el presupuesto?", answer: "Nuestro presupuesto cerrado desglosa todo: demolición, retirada de escombros, mano de obra de todos los oficios (albañil, fontanero, electricista, montador), materiales de construcción y mobiliario si lo contratas con nosotros." },
   ];
 
-  const serviceAreas = [
-    {
-      title: "Barcelona y Área Metropolitana",
-      cities: ["Barcelona", "L'Hospitalet de Llobregat", "Badalona", "Santa Coloma de Gramenet", "Cornellà de Llobregat", "Esplugues de Llobregat", "Sant Just Desvern", "Sant Joan Despí", "Sant Boi de Llobregat", "El Prat de Llobregat", "Viladecans", "Castelldefels", "Gavà", "Sant Adrià de Besòs", "Montcada i Reixac"],
-    },
-    {
-      title: "Vallès Occidental",
-      cities: ["Sabadell", "Terrassa", "Sant Cugat del Vallès", "Cerdanyola del Vallès", "Ripollet", "Barberà del Vallès", "Sant Quirze del Vallès", "Badia del Vallès", "Castellar del Vallès", "Sentmenat", "Santa Perpètua de Mogoda", "Polinyà", "Palau-solità i Plegamans", "Rellinars", "Ullastrell", "Matadepera", "Gallifa"],
-    },
-  ];
-
   return (
     <>
       <Hero
@@ -239,7 +228,7 @@ export default async function ReformasCocinasPage() {
         columns={4}
       />
       <AboutSection
-        logoPath="/images/reformix-logo-vertical-white.png"
+        logoPath="/images/reformix-logo-vertical-white.webp"
         text="Con más de 10 años de experiencia, en Reformix Barcelona nos dedicamos a crear cocinas a medida en Barcelona y el Vallès Occidental. Contamos con un equipo propio de instaladores, montadores y diseñadores para garantizar un control total sobre la calidad y los plazos de tu proyecto."
       />
       <FeatureGrid
@@ -348,7 +337,7 @@ export default async function ReformasCocinasPage() {
           </>
         );
       })()}
-      <ServiceAreas areas={serviceAreas} />
+      <ServiceGeoFooter leafServiceSlug="reformas-cocinas" />
       <CTA
         title="¿Hablamos de tu Nueva Cocina?"
         description="Da el primer paso para conseguir la cocina que siempre has querido. Contacta con nosotros, agenda una visita sin compromiso y recibe una propuesta detallada y un presupuesto cerrado para tu proyecto en Barcelona o el Vallès Occidental."

@@ -10,6 +10,7 @@
 import type { Project } from './types';
 import { project as rehabilitacionFachadaCastelldefels } from './rehabilitacion-fachada-castelldefels-casa-familiar';
 import { project as papelPintadoSantGervasi } from './papel-pintado-piso-sant-gervasi-barcelona';
+import { project as montajeCocinaIkeaHortaGuinardo } from './montaje-cocina-ikea-horta-guinardo-barcelona';
 
 export type {
   Project,
@@ -27,6 +28,7 @@ export type {
 export const proyectos: Project[] = [
   rehabilitacionFachadaCastelldefels,
   papelPintadoSantGervasi,
+  montajeCocinaIkeaHortaGuinardo,
 ];
 
 export function getAllProyectos(): Project[] {

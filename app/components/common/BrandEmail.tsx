@@ -20,9 +20,14 @@ export function BrandEmail({
 }: BrandEmailProps) {
   const label = children ?? BRAND_EMAIL
 
+  // CF email_off comments can differ SSR vs browser comment nodes — suppress
+  // hydration on the markers only; the mailto/text stay normal React nodes.
   return (
     <>
-      <span dangerouslySetInnerHTML={{ __html: '<!--email_off-->' }} />
+      <span
+        suppressHydrationWarning
+        dangerouslySetInnerHTML={{ __html: '<!--email_off-->' }}
+      />
       {asLink ? (
         <a href={`mailto:${BRAND_EMAIL}`} className={className}>
           {label}
@@ -30,7 +35,10 @@ export function BrandEmail({
       ) : (
         <span className={className}>{label}</span>
       )}
-      <span dangerouslySetInnerHTML={{ __html: '<!--email_on-->' }} />
+      <span
+        suppressHydrationWarning
+        dangerouslySetInnerHTML={{ __html: '<!--email_on-->' }}
+      />
     </>
   )
 }

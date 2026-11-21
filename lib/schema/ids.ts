@@ -69,10 +69,12 @@ export function publisherOrgRef(): Record<string, unknown> {
 }
 
 export function buildBreadcrumbList(
-  items: Array<{ name: string; url: string }>
+  items: Array<{ name: string; url: string }>,
+  options?: { id?: string },
 ): Record<string, unknown> {
   return {
     '@type': 'BreadcrumbList',
+    ...(options?.id ? { '@id': options.id } : {}),
     itemListElement: items.map((item, index) => ({
       '@type': 'ListItem',
       position: index + 1,

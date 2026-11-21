@@ -4,7 +4,7 @@ import AboutSection from "@/app/components/blocks/AboutSection";
 import WhyChooseUs from "@/app/components/blocks/WhyChooseUs";
 import TestimonialsCarousel from "@/app/components/blocks/TestimonialsCarousel";
 import FAQTwoColumn from "@/app/components/blocks/FAQTwoColumn";
-import ServiceAreas from "@/app/components/blocks/ServiceAreas";
+import ServiceGeoFooter from '@/app/components/blocks/ServiceGeoFooter';
 import CTA from "@/app/components/blocks/CTA";
 import JsonLd from "@/app/components/common/JsonLd";
 import { generateFAQSchema, generateServiceSchema, generateBreadcrumbSchema } from "@/app/components/common/JsonLd";
@@ -150,7 +150,7 @@ export default async function ReformasBanosPage() {
       description: "Nos llamas, agendamos una visita a tu casa para medir y entender tus necesidades.",
       icon: (
         <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-brand-primary/10 text-brand-primary">
-          <Image src="/images/1.webp" alt="Paso 1" width={64} height={64} className="w-16 h-16 object-contain" />
+          <Image src="/images/proceso-paso-01.webp" alt="" width={64} height={64} className="w-16 h-16 object-contain" />
         </div>
       ),
     },
@@ -159,7 +159,7 @@ export default async function ReformasBanosPage() {
       description: "Te presentamos una propuesta de diseño junto a un presupuesto cerrado, con todas las partidas especificadas.",
       icon: (
         <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-brand-primary/10 text-brand-primary">
-          <Image src="/images/2.webp" alt="Paso 2" width={64} height={64} className="w-16 h-16 object-contain" />
+          <Image src="/images/proceso-paso-02.webp" alt="" width={64} height={64} className="w-16 h-16 object-contain" />
         </div>
       ),
     },
@@ -168,7 +168,7 @@ export default async function ReformasBanosPage() {
       description: "Te asesoramos en la selección de azulejos, sanitarios, grifería y muebles, buscando el equilibrio entre estética y durabilidad.",
       icon: (
         <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-brand-primary/10 text-brand-primary">
-          <Image src="/images/3.webp" alt="Paso 3" width={64} height={64} className="w-16 h-16 object-contain" />
+          <Image src="/images/proceso-paso-03.webp" alt="" width={64} height={64} className="w-16 h-16 object-contain" />
         </div>
       ),
     },
@@ -177,7 +177,7 @@ export default async function ReformasBanosPage() {
       description: "Definimos el calendario de obra y coordinamos a nuestro equipo propio de fontaneros, electricistas y albañiles.",
       icon: (
         <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-brand-primary/10 text-brand-primary">
-          <Image src="/images/4.webp" alt="Paso 4" width={64} height={64} className="w-16 h-16 object-contain" />
+          <Image src="/images/proceso-paso-04.webp" alt="" width={64} height={64} className="w-16 h-16 object-contain" />
         </div>
       ),
     },
@@ -186,7 +186,7 @@ export default async function ReformasBanosPage() {
       description: "Llevamos a cabo la reforma, protegiendo el resto de tu vivienda y con supervisión diaria para garantizar la calidad.",
       icon: (
         <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-brand-primary/10 text-brand-primary">
-          <Image src="/images/5.webp" alt="Paso 5" width={64} height={64} className="w-16 h-16 object-contain" />
+          <Image src="/images/proceso-paso-05.webp" alt="" width={64} height={64} className="w-16 h-16 object-contain" />
         </div>
       ),
     },
@@ -195,7 +195,7 @@ export default async function ReformasBanosPage() {
       description: "Realizamos la limpieza final, te entregamos tu nuevo baño listo para usar y activamos la garantía por escrito.",
       icon: (
         <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-brand-primary/10 text-brand-primary">
-          <Image src="/images/6.webp" alt="Paso 6" width={64} height={64} className="w-16 h-16 object-contain" />
+          <Image src="/images/proceso-paso-06.webp" alt="" width={64} height={64} className="w-16 h-16 object-contain" />
         </div>
       ),
     },
@@ -231,7 +231,7 @@ export default async function ReformasBanosPage() {
         columns={4}
       />
       <AboutSection
-        logoPath="/images/reformix-logo-vertical-white.png"
+        logoPath="/images/reformix-logo-vertical-white.webp"
         text="Desde Sabadell, ejecutamos reformas de baños en Barcelona y el Vallès Occidental con equipo propio y coordinación integral. Nuestro método combina diseño funcional, elección de materiales apropiados para zonas húmedas y una planificación que minimiza molestias en casa. Cumplimos plazos y presupuesto, entregando acabados cuidados y garantía por escrito."
       />
       <FeatureGrid
@@ -351,52 +351,7 @@ export default async function ReformasBanosPage() {
           </>
         );
       })()}
-      <ServiceAreas
-        areas={[
-          {
-            title: "Barcelona y Área Metropolitana",
-            cities: [
-              "Barcelona",
-              "L'Hospitalet de Llobregat",
-              "Badalona",
-              "Santa Coloma de Gramenet",
-              "Cornellà de Llobregat",
-              "Esplugues de Llobregat",
-              "Sant Just Desvern",
-              "Sant Joan Despí",
-              "Sant Boi de Llobregat",
-              "El Prat de Llobregat",
-              "Viladecans",
-              "Castelldefels",
-              "Gavà",
-              "Sant Adrià de Besòs",
-              "Montcada i Reixac"
-            ]
-          },
-          {
-            title: "Vallès Occidental",
-            cities: [
-              "Sabadell",
-              "Terrassa",
-              "Sant Cugat del Vallès",
-              "Cerdanyola del Vallès",
-              "Ripollet",
-              "Barberà del Vallès",
-              "Sant Quirze del Vallès",
-              "Badia del Vallès",
-              "Castellar del Vallès",
-              "Sentmenat",
-              "Santa Perpètua de Mogoda",
-              "Polinyà",
-              "Palau-solità i Plegamans",
-              "Rellinars",
-              "Ullastrell",
-              "Matadepera",
-              "Gallifa"
-            ]
-          }
-        ]}
-      />
+      <ServiceGeoFooter leafServiceSlug="reformas-banos" />
       <CTA
         title="¿Listo para dar el paso y renovar tu baño?"
         description="Contacta con nosotros. Te daremos un presupuesto detallado y sin compromiso para tu reforma en Barcelona o el Vallès Occidental."

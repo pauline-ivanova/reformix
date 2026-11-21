@@ -78,7 +78,7 @@ export default function Hero({
       )}
       <div className="absolute bottom-12 md:bottom-8 left-1/2 w-full max-w-[1200px] pointer-events-none z-0 -translate-x-1/2">
         <Image
-          src="/images/REFORMIX-2.png"
+          src="/images/reformix-wordmark-horizontal.webp"
           alt="Reformix"
           width={800}
           height={200}

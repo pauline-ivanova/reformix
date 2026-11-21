@@ -6,10 +6,12 @@ import { generateStandardMetadata } from "@/lib/metadata-utils";
 import { getSiteUrl } from "@/lib/site-url";
 import Header from "@/app/components/layout/Header";
 import JsonLd, { generateOrganizationSchema, generateWebSiteSchema, generateLocalBusinessSchema } from "@/app/components/common/JsonLd";
+import { organizationKnowsAbout } from "@/lib/schema/knows-about";
 import GlobalActivityIndicator from "@/app/components/common/GlobalActivityIndicator";
 import DeferredComponents from "@/app/components/layout/DeferredComponents";
 import CloudflareWebAnalytics from "@/app/components/analytics/CloudflareWebAnalytics";
 import GaPageViews from "@/app/components/analytics/GaPageViews";
+import VisitTrailTracker from "@/app/components/analytics/VisitTrailTracker";
 
 // Dynamic imports for non-critical components - defer JS loading
 import dynamic from 'next/dynamic';
@@ -38,7 +40,7 @@ const standardMetadata = generateStandardMetadata({
   description: "Reformas integrales en Barcelona y Vallès Occidental. Presupuestos cerrados y garantía por escrito. Pide tu presupuesto sin compromiso.",
   url: baseUrl,
   pagePath: '/',
-  image: '/images/hero-bg.webp', // Default OG image for all pages
+  image: '/images/reformas-barcelona-salon-hero.webp', // Default OG image for all pages
   keywords: [
     'reformas Barcelona',
     'reformas integrales',
@@ -49,6 +51,11 @@ const standardMetadata = generateStandardMetadata({
     'presupuesto cerrado',
     'garantía por escrito'
   ],
+  // Placename only — no lat/lng here (would leak via metadata merge onto /zonas/**).
+  geo: {
+    region: 'ES-CT',
+    placename: 'Barcelona, Vallès Occidental',
+  },
 });
 
 export const metadata: Metadata = {
@@ -84,23 +91,7 @@ export default function RootLayout({
       email: 'reformix.barcelona@gmail.com',
     },
     slogan: 'Reformas con confianza, resultados con garantía',
-    knowsAbout: [
-      'Reformas integrales',
-      'Reformas por estancia',
-      'Rehabilitación de viviendas',
-      'Reformas comerciales',
-      'Fontanería',
-      'Electricidad',
-      'Carpintería',
-      'Aislamiento térmico',
-      'Aislamiento acústico',
-      'Pintura interior',
-      'Pladur',
-      'Albañilería',
-      'Calefacción',
-      'Climatización',
-      'Impermeabilizaciones',
-    ],
+    knowsAbout: organizationKnowsAbout(),
   });
 
   const webSiteSchema = generateWebSiteSchema({
@@ -117,7 +108,7 @@ export default function RootLayout({
     email: 'reformix.barcelona@gmail.com',
     priceRange: '€€',
     logo: '/reformix-logo.svg',
-    image: '/images/hero-bg.webp',
+    image: '/images/reformas-barcelona-salon-hero.webp',
     openingHours: 'Mo-Sa 08:00-20:00',
     streetAddress: 'Carrer de Concepción Arenal, 100',
     postalCode: '08204',
@@ -135,6 +126,7 @@ export default function RootLayout({
         {/* Defer non-critical components to reduce TBT */}
         <DeferredComponents />
         <Suspense fallback={null}>
+          <VisitTrailTracker />
           <GaPageViews />
         </Suspense>
         <CloudflareWebAnalytics />

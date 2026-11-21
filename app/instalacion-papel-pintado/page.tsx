@@ -3,7 +3,7 @@ import FeatureGrid from '@/app/components/blocks/FeatureGrid';
 import AboutSection from '@/app/components/blocks/AboutSection';
 import TestimonialsCarousel from '@/app/components/blocks/TestimonialsCarousel';
 import FAQTwoColumn from '@/app/components/blocks/FAQTwoColumn';
-import ServiceAreas from '@/app/components/blocks/ServiceAreas';
+import ServiceGeoFooter from '@/app/components/blocks/ServiceGeoFooter';
 import CTA from '@/app/components/blocks/CTA';
 import JsonLd from '@/app/components/common/JsonLd';
 import {
@@ -271,7 +271,7 @@ export default async function InstalacionPapelPintadoPage() {
       />
 
       <AboutSection
-        logoPath="/images/reformix-logo-vertical-white.png"
+        logoPath="/images/reformix-logo-vertical-white.webp"
         text="En Reformix Barcelona empapelamos pisos con criterio de obra: medir bien, no forzar un papel sobre una base dudosa y cerrar habitación a habitación si vives en casa. Coordinamos el ritmo con pladur o pintura cuando formamos parte de una reforma más amplia."
       />
 
@@ -424,54 +424,7 @@ export default async function InstalacionPapelPintadoPage() {
         items={faqs}
       />
 
-      <ServiceAreas
-        title="Dónde instalamos papel pintado"
-        intro="Trabajamos desde el Vallès Occidental y en Barcelona y su área metropolitana. Cuéntanos la zona al pedir presupuesto."
-        areas={[
-          {
-            title: 'Barcelona y Área Metropolitana',
-            cities: [
-              'Barcelona',
-              "L'Hospitalet de Llobregat",
-              'Badalona',
-              'Santa Coloma de Gramenet',
-              'Cornellà de Llobregat',
-              'Esplugues de Llobregat',
-              'Sant Just Desvern',
-              'Sant Joan Despí',
-              'Sant Boi de Llobregat',
-              'El Prat de Llobregat',
-              'Viladecans',
-              'Castelldefels',
-              'Gavà',
-              'Sant Adrià de Besòs',
-              'Montcada i Reixac',
-            ],
-          },
-          {
-            title: 'Vallès Occidental',
-            cities: [
-              'Sabadell',
-              'Terrassa',
-              'Sant Cugat del Vallès',
-              'Cerdanyola del Vallès',
-              'Ripollet',
-              'Barberà del Vallès',
-              'Sant Quirze del Vallès',
-              'Badia del Vallès',
-              'Castellar del Vallès',
-              'Sentmenat',
-              'Santa Perpètua de Mogoda',
-              'Polinyà',
-              'Palau-solità i Plegamans',
-              'Rellinars',
-              'Ullastrell',
-              'Matadepera',
-              'Gallifa',
-            ],
-          },
-        ]}
-      />
+      <ServiceGeoFooter leafServiceSlug="instalacion-papel-pintado" />
 
       <CTA
         title="¿Vas a empapelar sobre pladur nuevo o a cambiar un papel viejo?"

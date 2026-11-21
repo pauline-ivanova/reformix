@@ -11,6 +11,7 @@ import {
   CONTACT_SERVICE_GROUPS,
   normalizeContactService,
 } from '@/lib/contact-services';
+import { readVisitTrail, trackPageVisit } from '@/lib/visit-trail';
 
 interface ContactFormProps {
   service?: string;
@@ -60,6 +61,10 @@ export default function ContactForm({ service }: ContactFormProps) {
       prev.service === donorService ? prev : { ...prev, service: donorService },
     );
   }, [donorService]);
+
+  useEffect(() => {
+    trackPageVisit();
+  }, []);
 
   const markFormStarted = () => {
     if (formStartedRef.current) return;
@@ -395,6 +400,7 @@ export default function ContactForm({ service }: ContactFormProps) {
     setSubmitStatus({ type: null, message: '' });
 
     try {
+      const visitTrail = readVisitTrail();
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: {
@@ -403,6 +409,7 @@ export default function ContactForm({ service }: ContactFormProps) {
         body: JSON.stringify({
           ...formData,
           turnstileToken,
+          visitTrail,
         }),
       });
 

@@ -18,7 +18,7 @@ for (const project of projects) {
   assert.ok(project.gallery.some((g) => g.phase === 'antes'));
   assert.ok(project.gallery.some((g) => g.phase === 'proceso'));
   assert.ok(project.gallery.some((g) => g.phase === 'despues'));
-  assert.ok(project.gallery.length >= 8, `${project.slug} gallery size`);
+  assert.ok(project.gallery.length >= 6, `${project.slug} gallery size`);
   assert.ok(
     project.gallery.every((g) => g.src.startsWith(`/images/proyectos/${project.slug}/`)),
     `${project.slug} gallery paths`,
@@ -50,6 +50,8 @@ for (const project of projects) {
 
 const pilot = getProyectoBySlug('rehabilitacion-fachada-castelldefels-casa-familiar');
 assert.ok(pilot, 'pilot proyecto exists');
+assert.equal(pilot.municipioSlug, 'castelldefels');
+assert.ok(pilot.serviceSlugs.includes('rehabilitacion-casas'));
 assert.match(pilot.metaTitle, /Castelldefels/);
 assert.match(pilot.h1, /Castelldefels/);
 assert.match(pilot.ficha.zona, /Castelldefels/);
@@ -65,6 +67,9 @@ assert.doesNotMatch(
 
 const wallpaper = getProyectoBySlug('papel-pintado-piso-sant-gervasi-barcelona');
 assert.ok(wallpaper, 'wallpaper proyecto exists');
+assert.equal(wallpaper.municipioSlug, 'barcelona');
+assert.equal(wallpaper.barrio, 'Sarrià-Sant Gervasi');
+assert.ok(wallpaper.serviceSlugs.includes('instalacion-papel-pintado'));
 assert.match(wallpaper.metaTitle, /Empapelado.*Sant Gervasi/i);
 assert.match(wallpaper.h1, /^Empapelado en un piso de Sant Gervasi$/);
 assert.match(wallpaper.metaDescription, /empapelado|Sant Gervasi|pladur/i);
@@ -86,6 +91,35 @@ assert.doesNotMatch(
   `${wallpaper.reto} ${wallpaper.solucion} ${wallpaper.resultado} ${wallpaper.cardSummary}`.toLowerCase(),
   /calle santaló|calle santalo|castelldefels/,
 );
+
+const ikeaHorta = getProyectoBySlug('montaje-cocina-ikea-horta-guinardo-barcelona');
+assert.ok(ikeaHorta, 'IKEA Horta proyecto exists');
+assert.equal(ikeaHorta.municipioSlug, 'barcelona');
+assert.equal(ikeaHorta.barrio, 'Horta-Guinardó');
+assert.ok(ikeaHorta.serviceSlugs.includes('montaje-muebles-cocinas'));
+assert.ok(ikeaHorta.serviceSlugs.includes('reformas-cocinas'));
+assert.match(ikeaHorta.metaTitle, /IKEA.*Horta-Guinardó|Horta-Guinardó.*IKEA/i);
+assert.match(ikeaHorta.h1, /IKEA.*Horta-Guinardó/i);
+assert.equal(ikeaHorta.ficha.plazo, '2 semanas');
+assert.ok(!ikeaHorta.ficha.year, 'do not invent year');
+assert.ok(!ikeaHorta.ficha.superficie, 'do not invent superficie');
+assert.ok(ikeaHorta.relatedServices.some((s) => s.href === '/montaje-muebles-cocinas'));
+assert.equal(ikeaHorta.relatedServices[0]?.href, '/montaje-muebles-cocinas');
+assert.match(ikeaHorta.closingCta.buttonText, /montaje/i);
+assert.ok(ikeaHorta.heroPrimaryCta?.href === '/contacto');
+assert.match(ikeaHorta.heroSecondaryCta?.href ?? '', /wa\.me/);
+assert.equal(ikeaHorta.gallery.length, 6);
+assert.match(
+  `${ikeaHorta.reto} ${ikeaHorta.solucion} ${ikeaHorta.resultado}`.toLowerCase(),
+  /ikea|horta|barcelona|montaje/,
+);
+assert.doesNotMatch(
+  `${ikeaHorta.reto} ${ikeaHorta.solucion} ${ikeaHorta.resultado} ${ikeaHorta.cardSummary} ${ikeaHorta.keywords.join(' ')}`.toLowerCase(),
+  /axstad|metod|vitro|calle |sant gervasi|castelldefels/,
+);
+assert.ok(ikeaHorta.relatedServices.some((s) => s.href === '/electricidad'));
+assert.doesNotMatch(ikeaHorta.headings.solucion, /^Solución:/i);
+assert.match(ikeaHorta.resultado, /IKEA|Barcelona/i);
 
 assert.equal(getProyectoBySlug('no-existe'), undefined);
 

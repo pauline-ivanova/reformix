@@ -67,6 +67,6 @@ fachada, grietas, imprimación, malla, emplaste exterior, pintura rugosa, Barcel
 ## Checklist antes de publicar
 
 - [ ] Geo real y consentido
-- [ ] 3+ fotos antes y 3+ después con nombre de archivo descriptivo y ALT
+- [ ] 3+ fotos antes y 3+ después (WebP), nombre descriptivo, ALT y XMP rights — [`image-assets-contract.md`](./image-assets-contract.md)
 - [ ] Enlace a servicio + contacto
 - [ ] Schema Article + Breadcrumb (lo genera la app)

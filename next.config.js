@@ -265,6 +265,152 @@ const nextConfig = {
         destination: '/interiorismo-colaboracion',
         permanent: true,
       },
+      // Legacy image asset paths (rename / WebP migration)
+      {
+        source: '/images/hero-bg.webp',
+        destination: '/images/reformas-barcelona-salon-hero.webp',
+        permanent: true,
+      },
+      {
+        source: '/images/hero-bg.jpg',
+        destination: '/images/reformas-barcelona-salon-hero.webp',
+        permanent: true,
+      },
+      {
+        source: '/images/REFORMIX-2.png',
+        destination: '/images/reformix-wordmark-horizontal.webp',
+        permanent: true,
+      },
+      {
+        source: '/images/reformix-logo-vertical-white.png',
+        destination: '/images/reformix-logo-vertical-white.webp',
+        permanent: true,
+      },
+      {
+        source: '/images/montaje-muebles-cocinas.png',
+        destination: '/images/montaje-muebles-cocinas.webp',
+        permanent: true,
+      },
+      {
+        source: '/images/alicatado-y-solados.png',
+        destination: '/images/alicatado-y-solados.webp',
+        permanent: true,
+      },
+      {
+        source: '/images/ventanas-aluminio.png',
+        destination: '/images/ventanas-aluminio.webp',
+        permanent: true,
+      },
+      {
+        source: '/images/og-alcance-montaje-muebles-cocinas.jpg',
+        destination: '/images/og-alcance-montaje-muebles-cocinas.webp',
+        permanent: true,
+      },
+      {
+        source: '/images/1.webp',
+        destination: '/images/proceso-paso-01.webp',
+        permanent: true,
+      },
+      {
+        source: '/images/2.webp',
+        destination: '/images/proceso-paso-02.webp',
+        permanent: true,
+      },
+      {
+        source: '/images/3.webp',
+        destination: '/images/proceso-paso-03.webp',
+        permanent: true,
+      },
+      {
+        source: '/images/4.webp',
+        destination: '/images/proceso-paso-04.webp',
+        permanent: true,
+      },
+      {
+        source: '/images/5.webp',
+        destination: '/images/proceso-paso-05.webp',
+        permanent: true,
+      },
+      {
+        source: '/images/6.webp',
+        destination: '/images/proceso-paso-06.webp',
+        permanent: true,
+      },
+      {
+        source: '/images/fontaneria-paso-1.webp',
+        destination: '/images/proceso-paso-01.webp',
+        permanent: true,
+      },
+      {
+        source: '/images/fontaneria-paso-2.webp',
+        destination: '/images/proceso-paso-02.webp',
+        permanent: true,
+      },
+      {
+        source: '/images/fontaneria-paso-3.webp',
+        destination: '/images/proceso-paso-03.webp',
+        permanent: true,
+      },
+      {
+        source: '/images/fontaneria-paso-4.webp',
+        destination: '/images/proceso-paso-04.webp',
+        permanent: true,
+      },
+      {
+        source: '/images/fontaneria-paso-5.webp',
+        destination: '/images/proceso-paso-05.webp',
+        permanent: true,
+      },
+      {
+        source: '/images/fontaneria-paso-6.webp',
+        destination: '/images/proceso-paso-06.webp',
+        permanent: true,
+      },
+      {
+        source: '/images/pladur.webp',
+        destination: '/images/pladur-en-barcelona.webp',
+        permanent: true,
+      },
+      {
+        source: '/images/fontaneria.webp',
+        destination: '/images/fontaneria-en-barcelona.webp',
+        permanent: true,
+      },
+      {
+        source: '/images/calefaccion.webp',
+        destination: '/images/calefaccion-en-barcelona.webp',
+        permanent: true,
+      },
+      {
+        source: '/images/albanileria.webp',
+        destination: '/images/albanileria-en-barcelona.webp',
+        permanent: true,
+      },
+      {
+        source: '/images/impermeabilizaciones.webp',
+        destination: '/images/impermeabilizaciones-en-barcelona.webp',
+        permanent: true,
+      },
+      {
+        source: '/images/retail.webp',
+        destination: '/images/locales-comerciales-retail-en-barcelona.webp',
+        permanent: true,
+      },
+      {
+        source: '/images/bar.webp',
+        destination: '/images/restaurantes-bares-en-barcelona.webp',
+        permanent: true,
+      },
+      {
+        source: '/images/clinica.webp',
+        destination: '/images/clinicas-centros-sanitarios-en-barcelona.webp',
+        permanent: true,
+      },
+      {
+        source: '/images/hotel.webp',
+        destination: '/images/hoteles-alojamientos-en-barcelona.webp',
+        permanent: true,
+      },
     ];
   },
   // Simplified webpack config - let Next.js handle optimizations by default

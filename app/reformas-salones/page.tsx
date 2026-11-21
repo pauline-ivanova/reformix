@@ -3,7 +3,7 @@ import FeatureGrid from "@/app/components/blocks/FeatureGrid";
 import AboutSection from "@/app/components/blocks/AboutSection";
 import TestimonialsCarousel from "@/app/components/blocks/TestimonialsCarousel";
 import FAQTwoColumn from "@/app/components/blocks/FAQTwoColumn";
-import ServiceAreas from "@/app/components/blocks/ServiceAreas";
+import ServiceGeoFooter from '@/app/components/blocks/ServiceGeoFooter';
 import CTA from "@/app/components/blocks/CTA";
 import JsonLd from "@/app/components/common/JsonLd";
 import { generateFAQSchema, generateServiceSchema, generateBreadcrumbSchema } from "@/app/components/common/JsonLd";
@@ -154,7 +154,7 @@ export default async function ReformasSalonesPage() {
       description: "Nos reunimos contigo para entender tus gustos y necesidades. Medimos el espacio y valoramos las posibilidades.",
       icon: (
         <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-brand-primary/10 text-brand-primary">
-          <Image src="/images/1.webp" alt="Paso 1" width={64} height={64} className="w-16 h-16 object-contain" />
+          <Image src="/images/proceso-paso-01.webp" alt="" width={64} height={64} className="w-16 h-16 object-contain" />
         </div>
       ),
     },
@@ -163,7 +163,7 @@ export default async function ReformasSalonesPage() {
       description: "Creamos una propuesta visual para que veas el resultado antes de empezar, junto con un presupuesto detallado y cerrado.",
       icon: (
         <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-brand-primary/10 text-brand-primary">
-          <Image src="/images/2.webp" alt="Paso 2" width={64} height={64} className="w-16 h-16 object-contain" />
+          <Image src="/images/proceso-paso-02.webp" alt="" width={64} height={64} className="w-16 h-16 object-contain" />
         </div>
       ),
     },
@@ -172,7 +172,7 @@ export default async function ReformasSalonesPage() {
       description: "Te asesoramos en la elección de pavimentos, pinturas, iluminación y mobiliario para crear un ambiente cohesivo, buscando el equilibrio entre estética y durabilidad.",
       icon: (
         <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-brand-primary/10 text-brand-primary">
-          <Image src="/images/3.webp" alt="Paso 3" width={64} height={64} className="w-16 h-16 object-contain" />
+          <Image src="/images/proceso-paso-03.webp" alt="" width={64} height={64} className="w-16 h-16 object-contain" />
         </div>
       ),
     },
@@ -181,7 +181,7 @@ export default async function ReformasSalonesPage() {
       description: "Definimos el calendario de obra y coordinamos a nuestro equipo propio de fontaneros, electricistas y albañiles.",
       icon: (
         <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-brand-primary/10 text-brand-primary">
-          <Image src="/images/4.webp" alt="Paso 4" width={64} height={64} className="w-16 h-16 object-contain" />
+          <Image src="/images/proceso-paso-04.webp" alt="" width={64} height={64} className="w-16 h-16 object-contain" />
         </div>
       ),
     },
@@ -190,7 +190,7 @@ export default async function ReformasSalonesPage() {
       description: "Llevamos a cabo la reforma con un seguimiento diario, asegurando la calidad de cada detalle y manteniendo la comunicación contigo.",
       icon: (
         <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-brand-primary/10 text-brand-primary">
-          <Image src="/images/5.webp" alt="Paso 5" width={64} height={64} className="w-16 h-16 object-contain" />
+          <Image src="/images/proceso-paso-05.webp" alt="" width={64} height={64} className="w-16 h-16 object-contain" />
         </div>
       ),
     },
@@ -199,7 +199,7 @@ export default async function ReformasSalonesPage() {
       description: "Realizamos una limpieza profesional, te entregamos tu nuevo salón listo para ser vivido y activamos la garantía del trabajo realizado.",
       icon: (
         <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-brand-primary/10 text-brand-primary">
-          <Image src="/images/6.webp" alt="Paso 6" width={64} height={64} className="w-16 h-16 object-contain" />
+          <Image src="/images/proceso-paso-06.webp" alt="" width={64} height={64} className="w-16 h-16 object-contain" />
         </div>
       ),
     },
@@ -265,7 +265,7 @@ export default async function ReformasSalonesPage() {
         columns={4}
       />
       <AboutSection
-        logoPath="/images/reformix-logo-vertical-white.png"
+        logoPath="/images/reformix-logo-vertical-white.webp"
         text="Con sede en Sabadell, nuestro equipo de interioristas y técnicos realiza reformas de salones en Barcelona y todo el Vallès Occidental. Nuestro enfoque se centra en entender tu estilo de vida para crear un espacio que sea un fiel reflejo de ti. Gestionamos cada detalle, desde la demolición hasta el último toque de decoración, asegurando un proceso fluido y resultados que superan tus expectativas."
       />
       <FeatureGrid
@@ -436,52 +436,7 @@ export default async function ReformasSalonesPage() {
           </>
         );
       })()}
-      <ServiceAreas
-        areas={[
-          {
-            title: "Barcelona y Área Metropolitana",
-            cities: [
-              "Barcelona",
-              "L'Hospitalet de Llobregat",
-              "Badalona",
-              "Santa Coloma de Gramenet",
-              "Cornellà de Llobregat",
-              "Esplugues de Llobregat",
-              "Sant Just Desvern",
-              "Sant Joan Despí",
-              "Sant Boi de Llobregat",
-              "El Prat de Llobregat",
-              "Viladecans",
-              "Castelldefels",
-              "Gavà",
-              "Sant Adrià de Besòs",
-              "Montcada i Reixac"
-            ]
-          },
-          {
-            title: "Vallès Occidental",
-            cities: [
-              "Sabadell",
-              "Terrassa",
-              "Sant Cugat del Vallès",
-              "Cerdanyola del Vallès",
-              "Ripollet",
-              "Barberà del Vallès",
-              "Sant Quirze del Vallès",
-              "Badia del Vallès",
-              "Castellar del Vallès",
-              "Sentmenat",
-              "Santa Perpètua de Mogoda",
-              "Polinyà",
-              "Palau-solità i Plegamans",
-              "Rellinars",
-              "Ullastrell",
-              "Matadepera",
-              "Gallifa"
-            ]
-          }
-        ]}
-      />
+      <ServiceGeoFooter leafServiceSlug="reformas-salones" />
       <CTA
         title="¿Imaginas ya tu nuevo salón? Hagámoslo realidad."
         description="Contacta con nosotros. Estudiamos tu espacio y te damos un presupuesto detallado para tu reforma en Barcelona o el Vallès Occidental."

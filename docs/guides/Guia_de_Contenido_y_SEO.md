@@ -48,6 +48,8 @@ Toda página de servicio (ej. "Reforma de Cocina") debe seguir esta estructura l
 9.  **FAQ (Específico):** 3-5 preguntas frecuentes relacionadas con este servicio (ej. "¿Cuánto tarda la reforma de una cocina?", "¿Qué materiales recomendáis para la encimera?").
 10. **CTA Final:** Un último y potente llamado a la acción para pedir presupuesto.
 
+**Páginas geo (`/zonas/{ciudad}/`, `/zonas/{ciudad}/{servicio}/`):** no usan esta estructura de pillar 1:1. Canon e intents → [`docs/local-landings/content-rules.md`](../local-landings/content-rules.md). Checklist operativo (referencias Barcelona hub + `reformas-integrales-pisos`) → [`docs/local-landings/playbook-geo.md`](../local-landings/playbook-geo.md).
+
 ---
 
 ### 5. Fórmulas para Metadatos (Title y Description)
@@ -66,7 +68,8 @@ Toda página de servicio (ej. "Reforma de Cocina") debe seguir esta estructura l
 
 Antes de publicar cualquier página, verificar:
 
-*   **[ ] Nombres de archivo de imagen:** Descriptivos y con guiones (ej. `reforma-cocina-moderna-barcelona-eixample.jpg`).
+*   **[ ] Nombres de archivo de imagen:** Descriptivos y con guiones (ej. `reforma-cocina-moderna-barcelona-eixample.webp`). Растр в `public/images` → **WebP**. Канон: [`image-assets-contract.md`](./image-assets-contract.md).
 *   **[ ] Texto ALT de imagen:** Describe la imagen e incluye la palabra clave principal y la geografía.
 *   **[ ] Подписи a las imágenes (Captions):** Visibles en las galerías, describiendo el proyecto y la ubicación.
+*   **[ ] Embedded XMP (rights):** strip GPS/junk + бренд-блок Reformix (не SEO-ключевики в файле) — см. контракт.
 *   **[ ] Textos de Enlaces (Anchors):** Los enlaces internos deben ser descriptivos (ej. `ver nuestros proyectos de cocinas` en lugar de `clic aquí`).

@@ -76,6 +76,15 @@ export type Project = {
   subtitle: string;
   heroImage: string;
   heroImageAlt: string;
+  /**
+   * Machine municipio slug from `lib/zonas` city registry.
+   * Used for hub / geo-service derived blocks (DoD sync).
+   */
+  municipioSlug: string;
+  /** Optional barrio / district within the municipio. */
+  barrio?: string;
+  /** Leaf service slugs from `lib/zonas` related to this project. */
+  serviceSlugs: string[];
   /** Optional overrides for the project hero CTAs. */
   heroPrimaryCta?: ProjectHeroCta;
   heroSecondaryCta?: ProjectHeroCta;

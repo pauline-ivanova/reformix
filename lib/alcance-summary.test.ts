@@ -22,6 +22,7 @@ import {
   MAX_ALCANCE_FILE_BYTES,
   MAX_ALCANCE_FILES,
   sistemasForMarca,
+  validateMontajeAlcancePayload,
   type AlcanceMontajePayload,
 } from './alcance-summary.ts';
 
@@ -262,10 +263,34 @@ describe('buildAlcanceVCard', () => {
     assert.match(vcf, /EMAIL;TYPE=INTERNET:juliana@example.com/);
     assert.match(vcf, /ADR;TYPE=WORK:/);
     assert.match(vcf, /Google Maps|Mapa:/);
+    assert.match(vcf, /alcance-proyecto\/montaje-muebles-cocinas/);
     assert.match(vcf, /END:VCARD/);
     assert.equal(
       alcanceVCardFilename('Juliana', 'Nastaro García'),
       'contacto-juliana-nastaro-garcia.vcf',
+    );
+  });
+});
+
+describe('validateMontajeAlcancePayload', () => {
+  it('accepts a complete montaje payload (no regression)', () => {
+    assert.equal(
+      validateMontajeAlcancePayload(
+        basePayload({ email: 'juliana@example.com' }),
+      ),
+      null,
+    );
+  });
+
+  it('still requires cocina technical fields when tipo includes cocina', () => {
+    assert.match(
+      validateMontajeAlcancePayload(
+        basePayload({
+          email: 'juliana@example.com',
+          encimera: '',
+        }),
+      ) || '',
+      /cocina/i,
     );
   });
 });

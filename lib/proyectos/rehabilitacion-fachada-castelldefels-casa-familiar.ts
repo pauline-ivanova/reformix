@@ -14,6 +14,8 @@ export const project: Project = {
     heroImage: `${IMG}/despues-01-entrada-acabada-puerta.webp`,
     heroImageAlt:
       'Entrada acabada de casa familiar en Castelldefels con puerta de madera, rejas y peldaños de gres',
+    municipioSlug: 'castelldefels',
+    serviceSlugs: ['rehabilitacion-casas', 'albanileria'],
     keywords: [
       'rehabilitación fachada Castelldefels',
       'pintura fachada casa familiar',

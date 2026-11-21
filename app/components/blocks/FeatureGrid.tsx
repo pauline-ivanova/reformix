@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { ReactNode } from 'react';
 
 interface Feature {
@@ -14,6 +15,10 @@ interface FeatureGridProps {
   backgroundClassName?: string;
   paddingClassName?: string;
   disableFeatureHeadings?: boolean;
+  /** Stretch cards to equal height within a row (helps uneven copy). */
+  equalCardHeights?: boolean;
+  /** Optional CTA under the grid (e.g. link to service pillar). */
+  footerCta?: { text: string; href: string };
 }
 
 export default function FeatureGrid({
@@ -24,6 +29,8 @@ export default function FeatureGrid({
   backgroundClassName = "bg-white",
   paddingClassName = "py-16",
   disableFeatureHeadings = false,
+  equalCardHeights = false,
+  footerCta,
 }: FeatureGridProps) {
   const gridCols = {
     2: 'md:grid-cols-2',
@@ -44,11 +51,11 @@ export default function FeatureGrid({
             {subtitle}
           </p>
         )}
-        <div className={`grid grid-cols-1 ${gridCols[columns]} gap-8`}>
+        <div className={`grid grid-cols-1 ${gridCols[columns]} gap-8 ${equalCardHeights ? 'items-stretch' : ''}`}>
           {features.map((feature, index) => (
             <div
               key={index}
-              className="text-center p-6 rounded-lg hover:shadow-md transition-shadow"
+              className={`text-center p-6 rounded-lg hover:shadow-md transition-shadow ${equalCardHeights ? 'h-full flex flex-col' : ''}`}
             >
               {feature.icon && (
                 <div className="mb-6 flex justify-center">
@@ -68,12 +75,22 @@ export default function FeatureGrid({
                   {feature.title}
                 </h2>
               )}
-              <p className="text-brand-text-body leading-relaxed">
+              <p className={`text-brand-text-body leading-relaxed ${equalCardHeights ? 'flex-1' : ''}`}>
                 {feature.description}
               </p>
             </div>
           ))}
         </div>
+        {footerCta && (
+          <div className="mt-10 md:mt-12 text-center">
+            <Link
+              href={footerCta.href}
+              className="inline-flex items-center justify-center rounded-lg border-2 border-brand-primary px-8 py-3 text-sm font-semibold text-brand-primary hover:bg-brand-primary hover:text-white transition-colors duration-200"
+            >
+              {footerCta.text}
+            </Link>
+          </div>
+        )}
       </div>
     </section>
   );

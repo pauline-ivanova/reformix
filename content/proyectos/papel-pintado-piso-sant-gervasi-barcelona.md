@@ -15,7 +15,7 @@ Registro: `lib/proyectos/index.ts`
 | Año | No publicar (evita sensación de caso desactualizado) |
 | Slug | `papel-pintado-piso-sant-gervasi-barcelona` |
 | URL | `/proyectos/papel-pintado-piso-sant-gervasi-barcelona` |
-| Servicio relacionado | `/instalacion-papel-pintado`, `/pladur`, `/reformas-habitaciones` |
+| Servicio relacionado | `/instalacion-papel-pintado`, `/pladur`, `/reformas-habitaciones`, `/reformas-salones` |
 
 ## Fotos (SEO)
 

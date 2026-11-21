@@ -3,7 +3,7 @@ import FeatureGrid from "@/app/components/blocks/FeatureGrid";
 import AboutSection from "@/app/components/blocks/AboutSection";
 import TestimonialsCarousel from "@/app/components/blocks/TestimonialsCarousel";
 import FAQTwoColumn from "@/app/components/blocks/FAQTwoColumn";
-import ServiceAreas from "@/app/components/blocks/ServiceAreas";
+import ServiceGeoFooter from '@/app/components/blocks/ServiceGeoFooter';
 import CTA from "@/app/components/blocks/CTA";
 import JsonLd from "@/app/components/common/JsonLd";
 import { generateFAQSchema, generateServiceSchema, generateBreadcrumbSchema } from "@/app/components/common/JsonLd";
@@ -145,7 +145,7 @@ export default async function AlicatadoPage() {
           text: "Calcular Presupuesto de Alicatado",
           href: "/contacto"
         }}
-        backgroundImage="/images/alicatado-y-solados.png"
+        backgroundImage="/images/alicatado-y-solados.webp"
         imageAlt="Colocación de alicatado y solados cerámicos de alta calidad"
         overlayOpacity="stronger"
       />
@@ -156,7 +156,7 @@ export default async function AlicatadoPage() {
         columns={4}
       />
       <AboutSection
-        logoPath="/images/reformix-logo-vertical-white.png"
+        logoPath="/images/reformix-logo-vertical-white.webp"
         text="En Reformix Barcelona, somos especialistas en la colocación de revestimientos y pavimentos. Desde el baño más pequeño hasta grandes superficies comerciales, nuestro equipo de alicatadores garantiza una instalación técnica y estética de primer nivel. Entendemos que el alicatado es la parte más visible de tu reforma y cuidamos cada detalle, desde el replanteo inicial hasta el rejuntado final."
       />
       <FeatureGrid
@@ -331,52 +331,7 @@ export default async function AlicatadoPage() {
           </>
         );
       })()}
-      <ServiceAreas
-        areas={[
-          {
-            title: "Barcelona y Área Metropolitana",
-            cities: [
-              "Barcelona",
-              "L'Hospitalet de Llobregat",
-              "Badalona",
-              "Santa Coloma de Gramenet",
-              "Cornellà de Llobregat",
-              "Esplugues de Llobregat",
-              "Sant Just Desvern",
-              "Sant Joan Despí",
-              "Sant Boi de Llobregat",
-              "El Prat de Llobregat",
-              "Viladecans",
-              "Castelldefels",
-              "Gavà",
-              "Sant Adrià de Besòs",
-              "Montcada i Reixac"
-            ]
-          },
-          {
-            title: "Vallès Occidental",
-            cities: [
-              "Sabadell",
-              "Terrassa",
-              "Sant Cugat del Vallès",
-              "Cerdanyola del Vallès",
-              "Ripollet",
-              "Barberà del Vallès",
-              "Sant Quirze del Vallès",
-              "Badia del Vallès",
-              "Castellar del Vallès",
-              "Sentmenat",
-              "Santa Perpètua de Mogoda",
-              "Polinyà",
-              "Palau-solità i Plegamans",
-              "Rellinars",
-              "Ullastrell",
-              "Matadepera",
-              "Gallifa"
-            ]
-          }
-        ]}
-      />
+      <ServiceGeoFooter leafServiceSlug="alicatado" />
       <CTA
         title="¿Listo para Renovar tus Suelos y Paredes?"
         description="Contacta con nosotros para un presupuesto detallado de alicatado. Garantizamos acabados perfectos, durabilidad y limpieza."

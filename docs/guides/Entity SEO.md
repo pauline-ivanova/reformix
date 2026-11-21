@@ -140,6 +140,7 @@
 # 6) ALT/имена файлов/подписи к фото (шаблоны)
 
 * **Имена файлов**: `reforma-cocina-sabadell-centro.webp`, `reforma-bano-terrassa-egara.webp`.
+* **Формат / XMP (rights)**: полный канон — [`image-assets-contract.md`](./image-assets-contract.md) (растр = WebP; embedded meta ≠ SEO-рычаг).
 * **ALT**: *“Reforma de cocina en Sabadell (Centro) — empresa de reformas”*, *“Reforma de baño en Terrassa — presupuesto cerrado”*.&#x20;
 * **Подписи в галерее** (видимые): *“Cocina abierta en Sabadell (Centre)”* и т.д.&#x20;
 

@@ -126,7 +126,7 @@ export default function CompanySection() {
               }}
             >
               <Image
-                src="/images/REFORMIX-2.png"
+                src="/images/reformix-wordmark-horizontal.webp"
                 alt="Reformix"
                 width={1200}
                 height={300}

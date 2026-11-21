@@ -29,14 +29,14 @@ describe('extractLandingMeta', () => {
 title: "Hello Title"
 description: "Hello desc for SEO page"
 slug: "hello"
-image: "/images/hero-bg.webp"
+image: "/images/reformas-barcelona-salon-hero.webp"
 ---
 ### Bloque 1: Hero
 `)
     assert.equal(meta.title, 'Hello Title')
     assert.equal(meta.description, 'Hello desc for SEO page')
     assert.equal(meta.slug, 'hello')
-    assert.equal(meta.image, '/images/hero-bg.webp')
+    assert.equal(meta.image, '/images/reformas-barcelona-salon-hero.webp')
     assert.equal(meta.hasYamlFrontmatter, true)
   })
 
@@ -66,14 +66,14 @@ image: "/images/hero-bg.webp"
 describe('extractImagePaths', () => {
   it('finds markdown and attribute image paths', () => {
     const paths = extractImagePaths(`
-backgroundImage="/images/hero-bg.webp"
+backgroundImage="/images/reformas-barcelona-salon-hero.webp"
 ![x](/images/foo.png)
 image: "/images/bar.jpg"
 `)
     assert.deepEqual(paths.sort(), [
       '/images/bar.jpg',
       '/images/foo.png',
-      '/images/hero-bg.webp',
+      '/images/reformas-barcelona-salon-hero.webp',
     ])
   })
 })

@@ -31,7 +31,11 @@ export default function ProjectsTeaser({
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
+        <div
+          className={`grid grid-cols-1 gap-6 md:gap-5 lg:gap-6 mb-10 ${
+            projects.length >= 3 ? 'md:grid-cols-3' : 'md:grid-cols-2'
+          }`}
+        >
           {projects.map((project) => (
             <ProjectCard key={project.slug} project={project} />
           ))}
