@@ -1,0 +1,44 @@
+[
+  {
+    "src": "/images/proyectos/reforma-bano-economica-vallcarca-barcelona/antes-01-demolicion-tuberias.webp",
+    "file": "antes-01-demolicion-tuberias.webp",
+    "phase": "antes",
+    "title": "antes 01 demolicion tuberias",
+    "source": "01 Vallcarca/IMG_20200615_143011.jpg"
+  },
+  {
+    "src": "/images/proyectos/reforma-bano-economica-vallcarca-barcelona/proceso-01-plato-ducha-enfoscado.webp",
+    "file": "proceso-01-plato-ducha-enfoscado.webp",
+    "phase": "proceso",
+    "title": "proceso 01 plato ducha enfoscado",
+    "source": "01 Vallcarca/IMG_20200618_200145.jpg"
+  },
+  {
+    "src": "/images/proyectos/reforma-bano-economica-vallcarca-barcelona/proceso-02-techo-pladur-spots.webp",
+    "file": "proceso-02-techo-pladur-spots.webp",
+    "phase": "proceso",
+    "title": "proceso 02 techo pladur spots",
+    "source": "01 Vallcarca/IMG_20200620_103041.jpg"
+  },
+  {
+    "src": "/images/proyectos/reforma-bano-economica-vallcarca-barcelona/despues-01-bano-completo.webp",
+    "file": "despues-01-bano-completo.webp",
+    "phase": "despues",
+    "title": "despues 01 bano completo",
+    "source": "01 Vallcarca/IMG_20200704_174250.jpg"
+  },
+  {
+    "src": "/images/proyectos/reforma-bano-economica-vallcarca-barcelona/despues-02-ducha-mampara.webp",
+    "file": "despues-02-ducha-mampara.webp",
+    "phase": "despues",
+    "title": "despues 02 ducha mampara",
+    "source": "01 Vallcarca/IMG_20200707_100934.jpg"
+  },
+  {
+    "src": "/images/proyectos/reforma-bano-economica-vallcarca-barcelona/despues-03-lavabo-espejo.webp",
+    "file": "despues-03-lavabo-espejo.webp",
+    "phase": "despues",
+    "title": "despues 03 lavabo espejo",
+    "source": "01 Vallcarca/IMG_20200707_101002.jpg"
+  }
+]

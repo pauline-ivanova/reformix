@@ -100,6 +100,7 @@ export default function Hero({
                     {titleLines.map((line, index) => (
                       <span key={index} className="block overflow-wrap-anywhere">
                         {processLine(line)}
+                        {index < titleLines.length - 1 ? ' ' : ''}
                       </span>
                     ))}
                   </span>

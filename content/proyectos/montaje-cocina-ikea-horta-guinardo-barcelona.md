@@ -19,7 +19,6 @@ Registro: `lib/proyectos/index.ts`
 
 ## Fotos (SEO)
 
-Origen bruto: `docs/proyectos-drafts/ikea-horta/`.  
 Publicadas en: `public/images/proyectos/montaje-cocina-ikea-horta-guinardo-barcelona/`.  
 Manifiesto: `content/proyectos/IMG/ikea-horta-seo-manifest.json`.
 

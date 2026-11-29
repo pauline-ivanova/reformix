@@ -58,10 +58,11 @@ export default function FAQTwoColumn({
   return (
     <section className="py-20 bg-white relative z-20">
       <div className="container mx-auto px-4 max-w-7xl">
-        <h2 className="text-3xl md:text-4xl font-bold text-brand-text-heading mb-16 text-center leading-tight">
+        <h2 className="text-3xl md:text-4xl font-bold text-brand-text-heading mb-16 text-center leading-tight text-balance">
           {displayTitleLines.map((line, index) => (
             <span key={index} className="block">
               {line}
+              {index < displayTitleLines.length - 1 ? ' ' : ''}
             </span>
           ))}
         </h2>

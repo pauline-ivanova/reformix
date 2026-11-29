@@ -1,0 +1,65 @@
+[
+  {
+    "src": "/images/proyectos/reforma-basica-piso-ca-n-aurell-terrassa/antes-01-bano-deteriorado.webp",
+    "file": "antes-01-bano-deteriorado.webp",
+    "phase": "antes",
+    "title": "antes 01 bano deteriorado",
+    "source": "04 Terassa/IMG_20201222_163612.jpg"
+  },
+  {
+    "src": "/images/proyectos/reforma-basica-piso-ca-n-aurell-terrassa/proceso-01-rozas-electricidad.webp",
+    "file": "proceso-01-rozas-electricidad.webp",
+    "phase": "proceso",
+    "title": "proceso 01 rozas electricidad",
+    "source": "04 Terassa/IMG_20201224_172408.jpg"
+  },
+  {
+    "src": "/images/proyectos/reforma-basica-piso-ca-n-aurell-terrassa/proceso-02-fontaneria-cobre-bano.webp",
+    "file": "proceso-02-fontaneria-cobre-bano.webp",
+    "phase": "proceso",
+    "title": "proceso 02 fontaneria cobre bano",
+    "source": "04 Terassa/IMG_20210104_125934.jpg"
+  },
+  {
+    "src": "/images/proyectos/reforma-basica-piso-ca-n-aurell-terrassa/proceso-03-pintura-habitacion.webp",
+    "file": "proceso-03-pintura-habitacion.webp",
+    "phase": "proceso",
+    "title": "proceso 03 pintura habitacion",
+    "source": "04 Terassa/IMG_20210108_091715.jpg"
+  },
+  {
+    "src": "/images/proyectos/reforma-basica-piso-ca-n-aurell-terrassa/proceso-04-montaje-cocina.webp",
+    "file": "proceso-04-montaje-cocina.webp",
+    "phase": "proceso",
+    "title": "proceso 04 montaje cocina",
+    "source": "04 Terassa/IMG_20210205_201229.jpg"
+  },
+  {
+    "src": "/images/proyectos/reforma-basica-piso-ca-n-aurell-terrassa/despues-01-habitacion.webp",
+    "file": "despues-01-habitacion.webp",
+    "phase": "despues",
+    "title": "despues 01 habitacion",
+    "source": "04 Terassa/IMG_20210207_122043.jpg"
+  },
+  {
+    "src": "/images/proyectos/reforma-basica-piso-ca-n-aurell-terrassa/despues-02-cocina.webp",
+    "file": "despues-02-cocina.webp",
+    "phase": "despues",
+    "title": "despues 02 cocina",
+    "source": "04 Terassa/IMG_20210207_122056.jpg"
+  },
+  {
+    "src": "/images/proyectos/reforma-basica-piso-ca-n-aurell-terrassa/despues-03-bano.webp",
+    "file": "despues-03-bano.webp",
+    "phase": "despues",
+    "title": "despues 03 bano",
+    "source": "04 Terassa/IMG_20210125_203314.jpg"
+  },
+  {
+    "src": "/images/proyectos/reforma-basica-piso-ca-n-aurell-terrassa/despues-04-galeria-boiler.webp",
+    "file": "despues-04-galeria-boiler.webp",
+    "phase": "despues",
+    "title": "despues 04 galeria boiler",
+    "source": "04 Terassa/IMG_20210207_122115.jpg"
+  }
+]

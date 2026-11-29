@@ -11,6 +11,14 @@ const phaseLabel: Record<ProjectImagePhase, string> = {
   despues: 'Después',
 };
 
+/** Bump when re-baking watermarks so next/image + browser drop stale files. */
+const GALLERY_IMG_V = 'wm-20261129e';
+
+function gallerySrc(src: string) {
+  const join = src.includes('?') ? '&' : '?';
+  return `${src}${join}v=${GALLERY_IMG_V}`;
+}
+
 export default function ProjectGallery({
   images,
   intro,
@@ -98,7 +106,7 @@ export default function ProjectGallery({
                 aria-label={`Ampliar: ${image.caption}`}
               >
                 <Image
-                  src={image.src}
+                  src={gallerySrc(image.src)}
                   alt={image.alt}
                   fill
                   className="object-cover object-left"
@@ -179,8 +187,8 @@ export default function ProjectGallery({
                     <figure className="overflow-hidden rounded-xl bg-black">
                       <div className="relative flex min-h-[50vh] w-full items-center justify-center bg-black md:min-h-[70vh]">
                         <Image
-                          key={active.src}
-                          src={active.src}
+                          key={gallerySrc(active.src)}
+                          src={gallerySrc(active.src)}
                           alt={active.alt}
                           width={1920}
                           height={2560}

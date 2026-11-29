@@ -1,0 +1,44 @@
+[
+  {
+    "src": "/images/proyectos/actualizacion-valla-montmar-castelldefels/antes-01-valla-bruc.webp",
+    "file": "antes-01-valla-bruc.webp",
+    "phase": "antes",
+    "title": "antes 01 valla bruc",
+    "source": "03 Cateldefells/IMG-20200720-WA0015.jpg"
+  },
+  {
+    "src": "/images/proyectos/actualizacion-valla-montmar-castelldefels/proceso-01-paneles-metal.webp",
+    "file": "proceso-01-paneles-metal.webp",
+    "phase": "proceso",
+    "title": "proceso 01 paneles metal",
+    "source": "03 Cateldefells/IMG-20200720-WA0010.jpg"
+  },
+  {
+    "src": "/images/proyectos/actualizacion-valla-montmar-castelldefels/proceso-02-muro-ladrillo-lamelas.webp",
+    "file": "proceso-02-muro-ladrillo-lamelas.webp",
+    "phase": "proceso",
+    "title": "proceso 02 muro ladrillo lamelas",
+    "source": "03 Cateldefells/IMG_20200804_200531.jpg"
+  },
+  {
+    "src": "/images/proyectos/actualizacion-valla-montmar-castelldefels/proceso-03-enfoscado-lamelas.webp",
+    "file": "proceso-03-enfoscado-lamelas.webp",
+    "phase": "proceso",
+    "title": "proceso 03 enfoscado lamelas",
+    "source": "03 Cateldefells/IMG_20200818_201339.jpg"
+  },
+  {
+    "src": "/images/proyectos/actualizacion-valla-montmar-castelldefels/despues-01-muro-blanco-lamelas.webp",
+    "file": "despues-01-muro-blanco-lamelas.webp",
+    "phase": "despues",
+    "title": "despues 01 muro blanco lamelas",
+    "source": "03 Cateldefells/IMG_20201005_175038.jpg"
+  },
+  {
+    "src": "/images/proyectos/actualizacion-valla-montmar-castelldefels/despues-02-cerramiento-interior.webp",
+    "file": "despues-02-cerramiento-interior.webp",
+    "phase": "despues",
+    "title": "despues 02 cerramiento interior",
+    "source": "03 Cateldefells/IMG_20201005_175107.jpg"
+  }
+]

@@ -17,11 +17,7 @@ import {
   LEAF_SERVICES,
   servicePillarPath,
 } from './leaf-services';
-import {
-  getCoveredForCity,
-  getLandingsForCity,
-  getLandingsForService,
-} from './matrix';
+import { getCoveredForCity, getLandingsForCity } from './matrix';
 import type {
   City,
   GeoPageContent,
@@ -125,28 +121,7 @@ export function getHubServiceLinks(citySlug: string): HubServiceLink[] {
   });
 }
 
-export type WhereWeWorkLink = {
-  citySlug: string;
-  cityName: string;
-  href: string;
-};
-
-/** Pillar block «Dónde trabajamos» — only `landing` cells. */
-export function getWhereWeWorkLinks(serviceSlug: string): WhereWeWorkLink[] {
-  return getLandingsForService(serviceSlug).flatMap((cell) => {
-    const city = getCityBySlug(cell.citySlug);
-    if (!city) return [];
-    return [
-      {
-        citySlug: city.slug,
-        cityName: city.name,
-        href: geoServicePath(city.slug, serviceSlug),
-      },
-    ];
-  });
-}
-
-/** Min proyectos to render a Proyectos teaser on hub / geo (1 case = hide). */
+/** Min proyectos to render a Proyectos teaser on hub / geo / pillar (1 case = hide). */
 export const MIN_PROYECTOS_SECTION = 2;
 
 export function getProyectosForCity(citySlug: string): Project[] {
@@ -160,6 +135,11 @@ export function getProyectosForCityService(
   return getProyectosForCity(citySlug).filter((p) =>
     p.serviceSlugs.includes(serviceSlug),
   );
+}
+
+/** All proyectos tagged with a leaf service (any municipio). */
+export function getProyectosForService(serviceSlug: string): Project[] {
+  return getAllProyectos().filter((p) => p.serviceSlugs.includes(serviceSlug));
 }
 
 /** Page teaser: show section only with ≥ MIN_PROYECTOS_SECTION matches. */

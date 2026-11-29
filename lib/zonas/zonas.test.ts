@@ -68,8 +68,8 @@ import {
   getMunicipioSuggestionNames,
   getProyectosForCity,
   getProyectosForCityService,
+  getProyectosForService,
   getServiceAreaGroups,
-  getWhereWeWorkLinks,
   proyectosForPageSection,
   hubAboutText,
   hubCatalogGroupId,
@@ -198,11 +198,25 @@ const terrassaHub = getHubServiceLinks('terrassa');
 assert.ok(terrassaHub.every((s) => s.status === 'covered'));
 assert.ok(terrassaHub.every((s) => s.href.startsWith('/') && !s.href.includes('/zonas/')));
 
-const whereMontaje = getWhereWeWorkLinks('montaje-muebles-cocinas');
-assert.deepEqual(
-  whereMontaje.map((w) => w.citySlug).sort(),
-  ['barcelona', 'sabadell'],
-);
+{
+  const banos = getProyectosForService('reformas-banos');
+  assert.ok(
+    banos.length >= MIN_PROYECTOS_SECTION,
+    'reformas-banos has ≥2 proyectos for pillar teaser',
+  );
+  assert.equal(
+    proyectosForPageSection(banos).length,
+    banos.length,
+    'pillar teaser shows when ≥2',
+  );
+  const montaje = getProyectosForService('montaje-muebles-cocinas');
+  assert.ok(montaje.length < MIN_PROYECTOS_SECTION);
+  assert.deepEqual(
+    proyectosForPageSection(montaje),
+    [],
+    'pillar teaser hides when <2 proyectos for service',
+  );
+}
 
 for (const entity of LOCAL_ENTITIES) {
   assert.ok(isPublishableEntity(entity), `entity ${entity.id} publishable`);
@@ -857,14 +871,11 @@ for (const page of GEO_PAGE_CONTENT) {
   const sabTagged = getAllProyectos().filter(
     (p) => p.municipioSlug === 'sabadell',
   );
-  assert.ok(
-    bcnTagged.length < 3,
-    'expected thin BCN proyecto bank (teaser deferred)',
-  );
+  assert.equal(bcnTagged.length, 3, 'BCN tagged proyectos');
   assert.equal(
     sabTagged.length,
-    0,
-    'Sabadell proyectos still deferred (0 tagged)',
+    1,
+    'Sabadell has one tagged proyecto (section stays hidden below MIN_PROYECTOS_SECTION)',
   );
 }
 

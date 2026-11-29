@@ -1,0 +1,44 @@
+[
+  {
+    "src": "/images/proyectos/reforma-bano-economica-creu-de-barbera-sabadell/antes-01-acceso-bano.webp",
+    "file": "antes-01-acceso-bano.webp",
+    "phase": "antes",
+    "title": "antes 01 acceso bano",
+    "source": "02 Sabadell/IMG_20201030_131505.jpg"
+  },
+  {
+    "src": "/images/proyectos/reforma-bano-economica-creu-de-barbera-sabadell/proceso-01-rozas-electricidad.webp",
+    "file": "proceso-01-rozas-electricidad.webp",
+    "phase": "proceso",
+    "title": "proceso 01 rozas electricidad",
+    "source": "02 Sabadell/IMG_20201030_131523.jpg"
+  },
+  {
+    "src": "/images/proyectos/reforma-bano-economica-creu-de-barbera-sabadell/proceso-02-alicatado-metro.webp",
+    "file": "proceso-02-alicatado-metro.webp",
+    "phase": "proceso",
+    "title": "proceso 02 alicatado metro",
+    "source": "02 Sabadell/IMG_20201113_164256.jpg"
+  },
+  {
+    "src": "/images/proyectos/reforma-bano-economica-creu-de-barbera-sabadell/despues-01-bano-azul-completo.webp",
+    "file": "despues-01-bano-azul-completo.webp",
+    "phase": "despues",
+    "title": "despues 01 bano azul completo",
+    "source": "02 Sabadell/IMG_20201202_112709.jpg"
+  },
+  {
+    "src": "/images/proyectos/reforma-bano-economica-creu-de-barbera-sabadell/despues-02-zona-ducha.webp",
+    "file": "despues-02-zona-ducha.webp",
+    "phase": "despues",
+    "title": "despues 02 zona ducha",
+    "source": "02 Sabadell/IMG_20201202_112725.jpg"
+  },
+  {
+    "src": "/images/proyectos/reforma-bano-economica-creu-de-barbera-sabadell/despues-03-mueble-espejo-led.webp",
+    "file": "despues-03-mueble-espejo-led.webp",
+    "phase": "despues",
+    "title": "despues 03 mueble espejo led",
+    "source": "02 Sabadell/IMG_20201215_214134.jpg"
+  }
+]

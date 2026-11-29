@@ -112,9 +112,9 @@ export {
   groupHubServicesForDisplay,
   getProyectosForCity,
   getProyectosForCityService,
+  getProyectosForService,
   proyectosForPageSection,
   getServiceAreaGroups,
-  getWhereWeWorkLinks,
 } from './derived';
 export type {
   GeoServicePageModel,
@@ -122,5 +122,4 @@ export type {
   HubServiceLink,
   ServiceAreaCityLink,
   ServiceAreaGroupView,
-  WhereWeWorkLink,
 } from './derived';

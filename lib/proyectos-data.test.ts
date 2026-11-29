@@ -121,6 +121,153 @@ assert.ok(ikeaHorta.relatedServices.some((s) => s.href === '/electricidad'));
 assert.doesNotMatch(ikeaHorta.headings.solucion, /^Solución:/i);
 assert.match(ikeaHorta.resultado, /IKEA|Barcelona/i);
 
+const newProjects: Array<{
+  slug: string;
+  municipioSlug: string;
+  barrio: string;
+  serviceSlugs: string[];
+  plazo?: string;
+  galleryMin: number;
+}> = [
+  {
+    slug: 'reforma-bano-economica-vallcarca-barcelona',
+    municipioSlug: 'barcelona',
+    barrio: 'Vallcarca',
+    serviceSlugs: ['reformas-banos', 'alicatado', 'fontaneria', 'pladur', 'carpinteria'],
+    plazo: '3 semanas',
+    galleryMin: 6,
+  },
+  {
+    slug: 'reforma-bano-economica-creu-de-barbera-sabadell',
+    municipioSlug: 'sabadell',
+    barrio: 'Creu de Barberà',
+    serviceSlugs: ['reformas-banos', 'alicatado', 'electricidad', 'fontaneria', 'pintura-interior'],
+    galleryMin: 6,
+  },
+  {
+    slug: 'actualizacion-valla-montmar-castelldefels',
+    municipioSlug: 'castelldefels',
+    barrio: 'Montmar',
+    serviceSlugs: ['albanileria', 'rehabilitacion-casas'],
+    galleryMin: 6,
+  },
+  {
+    slug: 'pavimentacion-aparcamiento-montmar-castelldefels',
+    municipioSlug: 'castelldefels',
+    barrio: 'Montmar',
+    serviceSlugs: ['albanileria'],
+    galleryMin: 6,
+  },
+  {
+    slug: 'reforma-basica-piso-ca-n-aurell-terrassa',
+    municipioSlug: 'terrassa',
+    barrio: "Ca n'Aurell",
+    serviceSlugs: [
+      'reformas-integrales-pisos',
+      'reformas-banos',
+      'reformas-cocinas',
+      'pintura-interior',
+      'electricidad',
+      'fontaneria',
+      'carpinteria',
+      'ventanas',
+      'reformas-terrazas-balcones',
+    ],
+    galleryMin: 9,
+  },
+];
+
+assert.deepEqual(
+  slugs.slice(-newProjects.length),
+  newProjects.map((n) => n.slug),
+  'new proyectos registered last, in order',
+);
+
+for (const expected of newProjects) {
+  const p = getProyectoBySlug(expected.slug);
+  assert.ok(p, `${expected.slug} exists`);
+  assert.equal(p.municipioSlug, expected.municipioSlug);
+  assert.equal(p.barrio, expected.barrio);
+  assert.deepEqual([...p.serviceSlugs].sort(), [...expected.serviceSlugs].sort());
+  for (const serviceSlug of expected.serviceSlugs) {
+    assert.ok(
+      p.relatedServices.some((s) => s.href === `/${serviceSlug}`),
+      `${expected.slug} related service /${serviceSlug}`,
+    );
+  }
+  assert.ok(!p.ficha.year, `${expected.slug} no invented year`);
+  assert.ok(!p.ficha.superficie, `${expected.slug} no invented superficie`);
+  assert.equal(p.ficha.plazo, expected.plazo, `${expected.slug} plazo`);
+  assert.ok(p.gallery.length >= expected.galleryMin, `${expected.slug} gallery size`);
+  assert.equal(p.gallery.length % 3, 0, `${expected.slug} gallery length divisible by 3`);
+  assert.ok(p.ficha.zona.includes(expected.barrio));
+  assert.match(p.heroPrimaryCta?.href ?? '', /\/contacto/);
+  assert.match(p.heroSecondaryCta?.href ?? '', /wa\.me/);
+  const copy = [
+    p.title,
+    p.h1,
+    p.subtitle,
+    p.reto,
+    p.solucion,
+    p.proceso.map((s) => `${s.title} ${s.text}`).join(' '),
+    p.resultado,
+    p.takeaways.join(' '),
+    p.cardSummary,
+    p.keywords.join(' '),
+    p.faqs.map((f) => `${f.question} ${f.answer}`).join(' '),
+    p.ficha.zona,
+    p.ficha.trabajos,
+    p.gallery.map((g) => `${g.alt} ${g.caption}`).join(' '),
+  ].join(' ');
+  assert.doesNotMatch(
+    copy,
+    /\b(calle|carrer|c\/|avenida|avinguda|av\.|passeig|paseo)\s+[\p{L}'. ]+,?\s*\d+/iu,
+    `${expected.slug} no exact street address`,
+  );
+  assert.doesNotMatch(copy, /\b(19|20)\d{2}\b/, `${expected.slug} no year in copy`);
+}
+
+const montmarFence = getProyectoBySlug('actualizacion-valla-montmar-castelldefels')!;
+const montmarParking = getProyectoBySlug('pavimentacion-aparcamiento-montmar-castelldefels')!;
+assert.doesNotMatch(
+  `${montmarFence.reto} ${montmarFence.solucion} ${montmarFence.resultado} ${montmarFence.faqs.map((f) => f.answer).join(' ')}`,
+  /piedra/i,
+  'stone cladding belongs to the parking project only',
+);
+assert.match(
+  `${montmarParking.solucion} ${montmarParking.resultado}`,
+  /piedra/i,
+);
+assert.match(montmarParking.metaTitle, /Castelldefels/);
+assert.match(montmarParking.h1, /Castelldefels/);
+
+const okupacionHost = getProyectoBySlug('reforma-basica-piso-ca-n-aurell-terrassa')!;
+assert.match(okupacionHost.reto, /okupaci[oó]n/i);
+assert.doesNotMatch(
+  [
+    okupacionHost.slug,
+    okupacionHost.title,
+    okupacionHost.metaTitle,
+    okupacionHost.metaDescription,
+    okupacionHost.h1,
+    okupacionHost.subtitle,
+    okupacionHost.solucion,
+    okupacionHost.resultado,
+    okupacionHost.cardSummary,
+    okupacionHost.keywords.join(' '),
+    okupacionHost.faqs.map((f) => `${f.question} ${f.answer}`).join(' '),
+  ].join(' '),
+  /okup/i,
+  'okupación only as starting-state context in reto',
+);
+
+const sabBath = getProyectoBySlug('reforma-bano-economica-creu-de-barbera-sabadell')!;
+assert.match(
+  `${sabBath.solucion} ${sabBath.proceso.map((s) => s.text).join(' ')}`,
+  /pasillo/i,
+  'Sabadell scope includes electricidad del pasillo',
+);
+
 assert.equal(getProyectoBySlug('no-existe'), undefined);
 
 console.log(`proyectos-data tests: ok (${projects.length} projects)`);

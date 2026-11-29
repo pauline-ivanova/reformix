@@ -77,3 +77,32 @@ Embedded XMP — **rights / hygiene / provenance**, не рычаг под кл�
 - [ ] XMP по §3 (strip + brand)
 - [ ] `alt` / caption на странице
 - [ ] SVG-логотипы не трогали
+- [ ] Проекты: watermark по §6 (без blur-замазки phone stamp)
+
+---
+
+## 6. Proyectos — watermark и phone stamp
+
+Канон для растров в `public/images/proyectos/{slug}/` (утверждён 2026-11-29).
+
+### Phone stamp (REDMI / Xiaomi и аналоги)
+
+1. После EXIF `rotate` — **обрезать низ ~12%** высоты.
+2. **Не** размывать / клонировать / «замазывать» зону штампа: blur-полоса заметнее самого stamp.
+
+### Watermark Reformix
+
+| Параметр | Значение |
+|----------|----------|
+| Логотип | `public/reformix-logo.svg` (горизонтальный), заливка → **белый** |
+| Подложка | тёмная полупрозрачная rounded-плашка (не белая; не plain-текст `REFORMIX / BARCELONA`) |
+| Позиция | нижний левый угол |
+| Размер | якорь как на **вертикали**: `ref = min(w,h)`; для landscape дополнительно `× (short/long)`, чтобы в lightbox не раздувалось |
+| Коэф. | `despues` ≈ `0.30 × ref × comp`; `antes`/`proceso` ≈ `0.24 × ref × comp` |
+
+### Выход
+
+- WebP ~q82, max width **1800**, без GPS оригинала, XMP по §3.
+- После пересборки — bump `GALLERY_IMG_V` в `app/components/blocks/ProjectGallery.tsx` (cache-bust).
+
+Cursor rule: `.cursor/rules/proyectos-photo-watermark.mdc`.

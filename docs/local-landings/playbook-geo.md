@@ -57,7 +57,7 @@ Barcelona hub ≠ homepage — см. таблицу в content-rules.
 7. **Entities:** `relatedServices` + `surfaces` включает `geo`; отбор через helpers (diversity типов). Нет подходящих → не выдумывать.
 8. **Schema:** `buildGeoServiceJsonLd` — Service + FAQ(visible) + Breadcrumb; `areaServed` = Barcelona + Sabadell + город страницы (`areaServedForGeoPage`). Не трогать layout Org/LB.
 9. **QA:** banned phrases + `copyBalanceIssues` (trust / workAreas / sections / district notes) — `lib/zonas/content-qa.ts`, тесты `zonas.test.ts`.
-10. **DoD sync (§4):** hub ссылается на страницу; pillar «Dónde trabajamos» видит город; keyword cluster не дублируется хабом/pillar.
+10. **DoD sync (§4):** hub ссылается на страницу; pillar → Áreas de Servicio → hub (не прямой geo-list); keyword cluster не дублируется хабом/pillar.
 
 ### Шаблон мысли для intro / sections
 

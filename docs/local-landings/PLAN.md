@@ -57,7 +57,7 @@
 | Geo-service | `/zonas/{city}/{service-slug}/` | Эта услуга в этом городе |
 | Project | `/proyectos/{slug}/` | Кейс (+ связь с municipio и услугами) |
 
-Перелинковка: hub ↔ geo-service ↔ pillar; project → hub + релевантные geo-service/pillar; pillar → блок «Dónde trabajamos» только по `landing`.
+Перелинковка: hub ↔ geo-service ↔ pillar; project → hub + релевантные geo-service/pillar; pillar → ProjectsTeaser (≥2 по `serviceSlugs`) + Áreas de Servicio → hubs (**не** pillar → geo-service).
 
 ---
 
@@ -112,7 +112,7 @@
 - [x] C3. Шаблон geo-service
 - [x] C4. Хабы для всех городов из Áreas de Servicio (каркас / MVP-контент)
 - [x] C5. ServiceAreas на главной (и где ещё) → ссылки на хабы из registry
-- [x] C6. Блок «Dónde trabajamos» на service pillar (BCN+Sabadell по `landing`)
+- [x] C6. На service pillar: ProjectsTeaser (≥2 по услуге) + Áreas de Servicio → hubs (без pillar → geo-service)
 
 ### Фаза D — Local entities research
 
@@ -138,7 +138,7 @@
 
 - [x] F1. Derived: хаб → услуги (`landing` + `covered`) + связанные proyectos *(каркас)*
 - [x] F2. Derived: geo-service → proyectos этого city+service *(каркас)*
-- [x] F3. Derived: pillar → список зон с `landing` *(WhereWeWork / ServiceGeoFooter)*
+- [x] F3. Derived: pillar → proyectos по услуге (≥2) + ServiceAreas *(ServiceGeoFooter)*
 - [ ] F4. DoD-чек при добавлении proyecto / geo-landing (см. §4)
 - [x] F5. Документировать процедуру → [`playbook-geo.md`](./playbook-geo.md) + индекс [`README.md`](./README.md)
 
@@ -158,7 +158,7 @@
 
 1. В registry ячейка = `landing`
 2. Хаб города ссылается на эту страницу
-3. Соответствующий service pillar видит город в «Dónde trabajamos»
+3. Service pillar ведёт в гео через Áreas de Servicio → hub (не прямой список geo-service)
 4. Primary keyword cluster закреплён за этим URL (не дублируется хабом/pillar)
 
 Новый **proyecto** не считается готовым, пока:
@@ -174,6 +174,7 @@
 
 | Дата | Что сделано |
 |------|-------------|
+| 2026-11-29 | Pillar footer: убран «Dónde trabajamos» (geo); ProjectsTeaser ≥2 + только Áreas de Servicio → hubs |
 | 2026-11-17 | Утверждены решения фазы 1; создан этот план |
 | 2026-11-17 | A–C: docs + `lib/zonas` registry + `/zonas/**` каркас + ServiceAreas/WhereWeWork + sitemap; proyectos `municipioSlug`/`serviceSlugs` |
 | 2026-11-17 | D1–D3: шаблон entity + research Barcelona/Sabadell в `LOCAL_ENTITIES`; индекс [`entities.md`](./entities.md) |

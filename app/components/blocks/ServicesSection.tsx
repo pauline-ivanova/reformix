@@ -58,6 +58,7 @@ export default function ServicesSection({
                   {displayTitleLines.mobile.map((line, index) => (
                     <span key={index} className="block">
                       {line}
+                      {index < displayTitleLines.mobile.length - 1 ? ' ' : ''}
                     </span>
                   ))}
                 </span>
@@ -66,6 +67,7 @@ export default function ServicesSection({
                   {displayTitleLines.desktop.map((line, index) => (
                     <span key={index} className="block">
                       {line}
+                      {index < displayTitleLines.desktop.length - 1 ? ' ' : ''}
                     </span>
                   ))}
                 </span>
