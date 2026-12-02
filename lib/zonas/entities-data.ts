@@ -450,7 +450,7 @@ const CORE_ENTITIES: LocalEntity[] = [
       'https://ajuntament.barcelona.cat/urbanisme-accio-climatica-mobilitat-pla-barris-serveis-urbans/ca/serveis/urbanisme/eactivitats/tramitacio-telematica-activitats',
     verifiedAt: '2026-12-02',
     surfaces: ['geo'],
-    # Previous ES licencias path 404'd; keep the live eActivitats hub as outbound URL.
+    // Previous ES licencias path 404'd; keep the live eActivitats hub as outbound URL.
     url: 'https://ajuntament.barcelona.cat/urbanisme-accio-climatica-mobilitat-pla-barris-serveis-urbans/es/servicios/urbanismo/eactivitats',
     notes:
       'PEUAT informe previo is distinct from eActivitats consulta; leaf-only on hoteles. URL points at eActivitats hub (stable); contrast PEUAT in copy.',
