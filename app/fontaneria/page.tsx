@@ -26,10 +26,10 @@ import {
 
 export const metadata: Metadata = {
   title: "Fontanería en Barcelona y Vallès Occidental | Reformix",
-  description: "Renovamos la instalación de fontanería en Barcelona y Vallès Occidental. Materiales duraderos, sin fugas y presión óptima. Presupuesto cerrado. ¡Pide presupuesto!",
+  description: "Fontanería en Barcelona y Vallès: materiales duraderos, sin fugas y presión óptima. Presupuesto cerrado. ¡Pide presupuesto!",
   ...generateStandardMetadata({
     title: "Fontanería en Barcelona y Vallès Occidental | Reformix",
-    description: "Renovamos la instalación de fontanería en Barcelona y Vallès Occidental. Materiales duraderos, sin fugas y presión óptima. Presupuesto cerrado. ¡Pide presupuesto!",
+    description: "Fontanería en Barcelona y Vallès: materiales duraderos, sin fugas y presión óptima. Presupuesto cerrado. ¡Pide presupuesto!",
     url: "https://www.reformix.barcelona/fontaneria",
     pagePath: "/fontaneria",
     keywords: ["servicios fontanería reformas", "fontanería Barcelona", "instalación fontanería", "renovación tuberías"],
@@ -353,7 +353,7 @@ export default async function FontaneriaPage() {
             description: "Analizamos tus necesidades (número de baños, tipo de grifería, calefacción) y diseñamos sobre plano la distribución óptima de las tuberías y desagües.",
             icon: (
               <div className="inline-flex items-center justify-center w-24 h-24 rounded-lg overflow-hidden">
-                <Image src="/images/proceso-paso-01.webp" alt="" width={96} height={96} className="w-full h-full object-cover" />
+                <Image src="/images/proceso-paso-01.webp" alt="Paso 1 del proceso de reforma" width={96} height={96} className="w-full h-full object-cover" />
               </div>
             ),
           },
@@ -362,7 +362,7 @@ export default async function FontaneriaPage() {
             description: "Retiramos con cuidado toda la instalación existente, desde las tuberías de plomo o hierro hasta los sanitarios y radiadores viejos, gestionando los residuos.",
             icon: (
               <div className="inline-flex items-center justify-center w-24 h-24 rounded-lg overflow-hidden">
-                <Image src="/images/proceso-paso-02.webp" alt="" width={96} height={96} className="w-full h-full object-cover" />
+                <Image src="/images/proceso-paso-02.webp" alt="Paso 2 del proceso de reforma" width={96} height={96} className="w-full h-full object-cover" />
               </div>
             ),
           },
@@ -371,7 +371,7 @@ export default async function FontaneriaPage() {
             description: "Realizamos las rozas (regatas) necesarias con precisión y montamos toda la nueva red de tuberías de agua y desagües, así como los circuitos de calefacción.",
             icon: (
               <div className="inline-flex items-center justify-center w-24 h-24 rounded-lg overflow-hidden">
-                <Image src="/images/proceso-paso-03.webp" alt="" width={96} height={96} className="w-full h-full object-cover" />
+                <Image src="/images/proceso-paso-03.webp" alt="Paso 3 del proceso de reforma" width={96} height={96} className="w-full h-full object-cover" />
               </div>
             ),
           },
@@ -380,7 +380,7 @@ export default async function FontaneriaPage() {
             description: "Antes de cerrar las paredes, llenamos el circuito de agua a una presión superior a la normal durante 24 horas. Es nuestra garantía de que no hay ni una sola fuga.",
             icon: (
               <div className="inline-flex items-center justify-center w-24 h-24 rounded-lg overflow-hidden">
-                <Image src="/images/proceso-paso-04.webp" alt="" width={96} height={96} className="w-full h-full object-cover" />
+                <Image src="/images/proceso-paso-04.webp" alt="Paso 4 del proceso de reforma" width={96} height={96} className="w-full h-full object-cover" />
               </div>
             ),
           },
@@ -389,7 +389,7 @@ export default async function FontaneriaPage() {
             description: "Una vez superada la prueba, nuestros albañiles tapan las rozas y preparan las paredes y suelos para los acabados finales (alicatado, pintura).",
             icon: (
               <div className="inline-flex items-center justify-center w-24 h-24 rounded-lg overflow-hidden">
-                <Image src="/images/proceso-paso-05.webp" alt="" width={96} height={96} className="w-full h-full object-cover" />
+                <Image src="/images/proceso-paso-05.webp" alt="Paso 5 del proceso de reforma" width={96} height={96} className="w-full h-full object-cover" />
               </div>
             ),
           },
@@ -398,7 +398,7 @@ export default async function FontaneriaPage() {
             description: "Con los acabados listos, procedemos al montaje final de todos los sanitarios, platos de ducha, muebles de baño, radiadores y griferías, realizando las últimas comprobaciones.",
             icon: (
               <div className="inline-flex items-center justify-center w-24 h-24 rounded-lg overflow-hidden">
-                <Image src="/images/proceso-paso-06.webp" alt="" width={96} height={96} className="w-full h-full object-cover" />
+                <Image src="/images/proceso-paso-06.webp" alt="Paso 6 del proceso de reforma" width={96} height={96} className="w-full h-full object-cover" />
               </div>
             ),
           },

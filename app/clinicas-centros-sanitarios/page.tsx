@@ -23,10 +23,10 @@ import {
 
 export const metadata: Metadata = {
   title: "Reformas de Clínicas en Barcelona y Vallès Occidental",
-  description: "Especialistas en reformas de clínicas y centros sanitarios en Barcelona y Vallès Occidental. Cumplimiento normativa higiene y seguridad sanitaria. ¡Pide presupuesto!",
+  description: "Reformas de clínicas y centros sanitarios en Barcelona y Vallès con normativa de higiene. ¡Pide presupuesto!",
   ...generateStandardMetadata({
     title: "Reformas de Clínicas en Barcelona y Vallès Occidental",
-    description: "Especialistas en reformas de clínicas y centros sanitarios en Barcelona y Vallès Occidental. Cumplimiento normativa higiene y seguridad sanitaria. ¡Pide presupuesto!",
+    description: "Reformas de clínicas y centros sanitarios en Barcelona y Vallès con normativa de higiene. ¡Pide presupuesto!",
     url: "https://www.reformix.barcelona/clinicas-centros-sanitarios",
     pagePath: "/clinicas-centros-sanitarios",
     keywords: ["reforma clínicas Barcelona", "reforma centros sanitarios Barcelona", "diseño clínicas Barcelona", "normativa sanitaria Barcelona"],

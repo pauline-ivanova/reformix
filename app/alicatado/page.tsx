@@ -22,10 +22,10 @@ import {
 } from '@heroicons/react/24/solid';
 
 export const metadata: Metadata = {
-  title: "Alicatado y Solados en Barcelona y Vallès Occidental | Reformix",
+  title: "Alicatado y solados en Barcelona y Vallès | Reformix",
   description: "Servicio de alicatado y colocación de suelos en Barcelona. Expertos en cerámica, porcelánico y piedra. Acabados nivelados y duraderos. ¡Pide presupuesto!",
   ...generateStandardMetadata({
-    title: "Alicatado y Solados en Barcelona y Vallès Occidental | Reformix",
+    title: "Alicatado y solados en Barcelona y Vallès | Reformix",
     description: "Servicio de alicatado y colocación de suelos en Barcelona. Expertos en cerámica, porcelánico y piedra. Acabados nivelados y duraderos. ¡Pide presupuesto!",
     url: "https://www.reformix.barcelona/alicatado",
     pagePath: "/alicatado",

@@ -93,23 +93,16 @@ export default function Hero({
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
           <div className="overflow-hidden">
             <h1 className="text-4xl md:text-5xl lg:text-5xl xl:text-6xl font-bold leading-[1.2] mb-6 max-w-[90vw] md:max-w-2xl lg:max-w-full">
+              {/* Single text tree: crawlers concatenate CSS-hidden siblings and double the H1. */}
               {titleLines ? (
-                <>
-                  <span className="lg:hidden">{processTitle(title)}</span>
-                  <span className="hidden lg:block">
-                    {titleLines.map((line, index) => (
-                      <span key={index} className="block overflow-wrap-anywhere">
-                        {processLine(line)}
-                        {index < titleLines.length - 1 ? ' ' : ''}
-                      </span>
-                    ))}
+                titleLines.map((line, index) => (
+                  <span key={index} className="block overflow-wrap-anywhere">
+                    {processLine(line)}
+                    {index < titleLines.length - 1 ? ' ' : ''}
                   </span>
-                </>
+                ))
               ) : (
-                <>
-                  <span className="lg:hidden">{processTitle(title)}</span>
-                  <span className="hidden lg:inline">{title}</span>
-                </>
+                processTitle(title)
               )}
             </h1>
           </div>

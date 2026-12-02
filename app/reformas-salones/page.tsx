@@ -154,7 +154,7 @@ export default async function ReformasSalonesPage() {
       description: "Nos reunimos contigo para entender tus gustos y necesidades. Medimos el espacio y valoramos las posibilidades.",
       icon: (
         <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-brand-primary/10 text-brand-primary">
-          <Image src="/images/proceso-paso-01.webp" alt="" width={64} height={64} className="w-16 h-16 object-contain" />
+          <Image src="/images/proceso-paso-01.webp" alt="Paso 1 del proceso de reforma" width={64} height={64} className="w-16 h-16 object-contain" />
         </div>
       ),
     },
@@ -163,7 +163,7 @@ export default async function ReformasSalonesPage() {
       description: "Creamos una propuesta visual para que veas el resultado antes de empezar, junto con un presupuesto detallado y cerrado.",
       icon: (
         <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-brand-primary/10 text-brand-primary">
-          <Image src="/images/proceso-paso-02.webp" alt="" width={64} height={64} className="w-16 h-16 object-contain" />
+          <Image src="/images/proceso-paso-02.webp" alt="Paso 2 del proceso de reforma" width={64} height={64} className="w-16 h-16 object-contain" />
         </div>
       ),
     },
@@ -172,7 +172,7 @@ export default async function ReformasSalonesPage() {
       description: "Te asesoramos en la elección de pavimentos, pinturas, iluminación y mobiliario para crear un ambiente cohesivo, buscando el equilibrio entre estética y durabilidad.",
       icon: (
         <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-brand-primary/10 text-brand-primary">
-          <Image src="/images/proceso-paso-03.webp" alt="" width={64} height={64} className="w-16 h-16 object-contain" />
+          <Image src="/images/proceso-paso-03.webp" alt="Paso 3 del proceso de reforma" width={64} height={64} className="w-16 h-16 object-contain" />
         </div>
       ),
     },
@@ -181,7 +181,7 @@ export default async function ReformasSalonesPage() {
       description: "Definimos el calendario de obra y coordinamos a nuestro equipo propio de fontaneros, electricistas y albañiles.",
       icon: (
         <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-brand-primary/10 text-brand-primary">
-          <Image src="/images/proceso-paso-04.webp" alt="" width={64} height={64} className="w-16 h-16 object-contain" />
+          <Image src="/images/proceso-paso-04.webp" alt="Paso 4 del proceso de reforma" width={64} height={64} className="w-16 h-16 object-contain" />
         </div>
       ),
     },
@@ -190,7 +190,7 @@ export default async function ReformasSalonesPage() {
       description: "Llevamos a cabo la reforma con un seguimiento diario, asegurando la calidad de cada detalle y manteniendo la comunicación contigo.",
       icon: (
         <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-brand-primary/10 text-brand-primary">
-          <Image src="/images/proceso-paso-05.webp" alt="" width={64} height={64} className="w-16 h-16 object-contain" />
+          <Image src="/images/proceso-paso-05.webp" alt="Paso 5 del proceso de reforma" width={64} height={64} className="w-16 h-16 object-contain" />
         </div>
       ),
     },
@@ -199,7 +199,7 @@ export default async function ReformasSalonesPage() {
       description: "Realizamos una limpieza profesional, te entregamos tu nuevo salón listo para ser vivido y activamos la garantía del trabajo realizado.",
       icon: (
         <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-brand-primary/10 text-brand-primary">
-          <Image src="/images/proceso-paso-06.webp" alt="" width={64} height={64} className="w-16 h-16 object-contain" />
+          <Image src="/images/proceso-paso-06.webp" alt="Paso 6 del proceso de reforma" width={64} height={64} className="w-16 h-16 object-contain" />
         </div>
       ),
     },

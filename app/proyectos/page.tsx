@@ -7,7 +7,7 @@ import { generateStandardMetadata } from '@/lib/metadata-utils';
 import { getAllProyectos } from '@/lib/proyectos-data';
 import { buildProyectosIndexJsonLd } from '@/lib/schema/proyectos';
 
-const title = 'Proyectos realizados en Barcelona y Vallès Occidental | Reformix';
+const title = 'Proyectos de reformas en Barcelona y Vallès | Reformix';
 const description =
   'Informes de obra reales: fachadas, reformas y rehabilitaciones en Barcelona y Vallès Occidental. Mira el proceso y el resultado. ¡Pide presupuesto!';
 

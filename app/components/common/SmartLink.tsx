@@ -1,5 +1,8 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
+import { isExternalHref, toInternalHref } from '@/lib/smart-link';
+
+export { isExternalHref, toInternalHref };
 
 type Props = {
   href: string;
@@ -7,12 +10,8 @@ type Props = {
   className?: string;
 };
 
-export function isExternalHref(href: string): boolean {
-  return /^https?:\/\//i.test(href) || href.startsWith('//');
-}
-
 /**
- * Internal → Next.js Link.
+ * Internal → Next.js Link (including same-origin absolute URLs).
  * External → <a> with nofollow (+ noopener noreferrer).
  */
 export default function SmartLink({ href, children, className }: Props) {
@@ -30,7 +29,7 @@ export default function SmartLink({ href, children, className }: Props) {
   }
 
   return (
-    <Link href={href} className={className}>
+    <Link href={toInternalHref(href)} className={className}>
       {children}
     </Link>
   );

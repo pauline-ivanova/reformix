@@ -128,7 +128,7 @@ export function hubFaqItems(city: HubCopyCity) {
 }
 
 /**
- * SEO title — keep ~45–65 chars (playbook / metaTitleLengthIssues band).
+ * SEO title — keep ~45–60 chars (SERP soft band / Crab ≤60).
  * Prefer the richest candidate that still fits; else closest to 55.
  */
 export function hubMetaTitle(cityName: string): string {
@@ -140,7 +140,7 @@ export function hubMetaTitle(cityName: string): string {
     `Reformas ${cityName} | Reformix`,
   ];
   const min = 45;
-  const max = 65;
+  const max = 60;
   const inBand = candidates.filter((t) => {
     const len = t.length;
     return len >= min && len <= max;

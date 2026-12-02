@@ -255,7 +255,7 @@ export default async function ReformasRecibidoresPage() {
             description: "Nos cuentas qué necesitas: más almacenaje, más luz, mejor distribución. Medimos y evaluamos el potencial de tu entrada.",
             icon: (
               <div className="inline-flex items-center justify-center w-16 h-16">
-                <Image src="/images/proceso-paso-01.webp" alt="" width={64} height={64} className="w-full h-full object-contain" />
+                <Image src="/images/proceso-paso-01.webp" alt="Paso 1 del proceso de reforma" width={64} height={64} className="w-full h-full object-contain" />
               </div>
             ),
           },
@@ -264,7 +264,7 @@ export default async function ReformasRecibidoresPage() {
             description: "Te presentamos un diseño con la distribución de los muebles de obra, puntos de luz y acabados, junto a un presupuesto cerrado.",
             icon: (
               <div className="inline-flex items-center justify-center w-16 h-16">
-                <Image src="/images/proceso-paso-02.webp" alt="" width={64} height={64} className="w-full h-full object-contain" />
+                <Image src="/images/proceso-paso-02.webp" alt="Paso 2 del proceso de reforma" width={64} height={64} className="w-full h-full object-contain" />
               </div>
             ),
           },
@@ -273,7 +273,7 @@ export default async function ReformasRecibidoresPage() {
             description: "Te ayudamos a elegir el suelo, los colores y el tipo de iluminación que mejor se adapten al estilo de tu hogar y al uso diario.",
             icon: (
               <div className="inline-flex items-center justify-center w-16 h-16">
-                <Image src="/images/proceso-paso-03.webp" alt="" width={64} height={64} className="w-full h-full object-contain" />
+                <Image src="/images/proceso-paso-03.webp" alt="Paso 3 del proceso de reforma" width={64} height={64} className="w-full h-full object-contain" />
               </div>
             ),
           },
@@ -282,7 +282,7 @@ export default async function ReformasRecibidoresPage() {
             description: "Organizamos la intervención de nuestro equipo (pladur, electricistas, pintores) para minimizar el tiempo de obra.",
             icon: (
               <div className="inline-flex items-center justify-center w-16 h-16">
-                <Image src="/images/proceso-paso-04.webp" alt="" width={64} height={64} className="w-full h-full object-contain" />
+                <Image src="/images/proceso-paso-04.webp" alt="Paso 4 del proceso de reforma" width={64} height={64} className="w-full h-full object-contain" />
               </div>
             ),
           },
@@ -291,7 +291,7 @@ export default async function ReformasRecibidoresPage() {
             description: "Construimos las soluciones de pladur, instalamos la iluminación, renovamos el suelo y cuidamos hasta el último detalle de los acabados.",
             icon: (
               <div className="inline-flex items-center justify-center w-16 h-16">
-                <Image src="/images/proceso-paso-05.webp" alt="" width={64} height={64} className="w-full h-full object-contain" />
+                <Image src="/images/proceso-paso-05.webp" alt="Paso 5 del proceso de reforma" width={64} height={64} className="w-full h-full object-contain" />
               </div>
             ),
           },
@@ -300,7 +300,7 @@ export default async function ReformasRecibidoresPage() {
             description: "Dejamos tu nuevo recibidor perfectamente limpio y listo para organizar, con la garantía de un trabajo profesional.",
             icon: (
               <div className="inline-flex items-center justify-center w-16 h-16">
-                <Image src="/images/proceso-paso-06.webp" alt="" width={64} height={64} className="w-full h-full object-contain" />
+                <Image src="/images/proceso-paso-06.webp" alt="Paso 6 del proceso de reforma" width={64} height={64} className="w-full h-full object-contain" />
               </div>
             ),
           },

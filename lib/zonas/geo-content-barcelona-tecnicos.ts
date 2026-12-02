@@ -533,7 +533,7 @@ export const GEO_PAGE_CONTENT_BARCELONA_TECNICOS: GeoPageContent[] = [
   {
     citySlug: 'barcelona',
     serviceSlug: 'instalacion-papel-pintado',
-    metaTitle: 'Instalación de papel pintado en Barcelona | Reformix',
+    metaTitle: 'Papel pintado en Barcelona | Colocación | Reformix',
     metaDescription:
       'Papel pintado en Barcelona con presupuesto cerrado. Factores de precio, tipologías de soporte y preparación antes del primer panel.',
     intro: [

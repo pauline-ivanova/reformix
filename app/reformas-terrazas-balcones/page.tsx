@@ -24,10 +24,10 @@ import {
 
 export const metadata: Metadata = {
   title: "Reformas de Terrazas y Balcones en Barcelona",
-  description: "Expertos en reformas de terrazas y balcones en Barcelona y Vallès Occidental. Creamos tu oasis urbano: impermeabilización, suelos y cerramientos. ¡Pide presupuesto!",
+  description: "Reformas de terrazas y balcones en Barcelona y Vallès: impermeabilización, suelos y cerramientos. Presupuesto cerrado. ¡Pide presupuesto!",
   ...generateStandardMetadata({
     title: "Reformas de Terrazas y Balcones en Barcelona",
-    description: "Expertos en reformas de terrazas y balcones en Barcelona y Vallès Occidental. Creamos tu oasis urbano: impermeabilización, suelos y cerramientos. ¡Pide presupuesto!",
+    description: "Reformas de terrazas y balcones en Barcelona y Vallès: impermeabilización, suelos y cerramientos. Presupuesto cerrado. ¡Pide presupuesto!",
     url: "https://www.reformix.barcelona/reformas-terrazas-balcones",
     pagePath: "/reformas-terrazas-balcones",
     keywords: ["reforma terraza Barcelona", "reforma balcón Barcelona", "impermeabilización terraza", "cerramientos terraza"],
@@ -251,7 +251,7 @@ export default async function ReformasTerrazasBalconesPage() {
             description: "Visitamos tu terraza o balcón para evaluar su estado (especialmente pendientes y desagües) y te damos un presupuesto detallado.",
             icon: (
               <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-brand-primary/10 text-brand-primary">
-                <Image src="/images/proceso-paso-01.webp" alt="" width={64} height={64} className="w-16 h-16 object-contain" />
+                <Image src="/images/proceso-paso-01.webp" alt="Paso 1 del proceso de reforma" width={64} height={64} className="w-16 h-16 object-contain" />
               </div>
             ),
           },
@@ -260,7 +260,7 @@ export default async function ReformasTerrazasBalconesPage() {
             description: "Te proponemos una distribución y te asesoramos en la elección de materiales de exterior que se adapten al clima y a tu estilo.",
             icon: (
               <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-brand-primary/10 text-brand-primary">
-                <Image src="/images/proceso-paso-02.webp" alt="" width={64} height={64} className="w-16 h-16 object-contain" />
+                <Image src="/images/proceso-paso-02.webp" alt="Paso 2 del proceso de reforma" width={64} height={64} className="w-16 h-16 object-contain" />
               </div>
             ),
           },
@@ -269,7 +269,7 @@ export default async function ReformasTerrazasBalconesPage() {
             description: "Si la obra lo requiere (por ejemplo, para cambiar barandillas o instalar cerramientos), gestionamos los permisos necesarios.",
             icon: (
               <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-brand-primary/10 text-brand-primary">
-                <Image src="/images/proceso-paso-03.webp" alt="" width={64} height={64} className="w-16 h-16 object-contain" />
+                <Image src="/images/proceso-paso-03.webp" alt="Paso 3 del proceso de reforma" width={64} height={64} className="w-16 h-16 object-contain" />
               </div>
             ),
           },
@@ -278,7 +278,7 @@ export default async function ReformasTerrazasBalconesPage() {
             description: "Retiramos el pavimento existente, reparamos la base, creamos las pendientes correctas y aplicamos el sistema de impermeabilización.",
             icon: (
               <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-brand-primary/10 text-brand-primary">
-                <Image src="/images/proceso-paso-04.webp" alt="" width={64} height={64} className="w-16 h-16 object-contain" />
+                <Image src="/images/proceso-paso-04.webp" alt="Paso 4 del proceso de reforma" width={64} height={64} className="w-16 h-16 object-contain" />
               </div>
             ),
           },
@@ -287,7 +287,7 @@ export default async function ReformasTerrazasBalconesPage() {
             description: "Colocamos el nuevo suelo, instalamos barandillas, puntos de luz, tomas de agua y otros elementos de albañilería o carpintería.",
             icon: (
               <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-brand-primary/10 text-brand-primary">
-                <Image src="/images/proceso-paso-05.webp" alt="" width={64} height={64} className="w-16 h-16 object-contain" />
+                <Image src="/images/proceso-paso-05.webp" alt="Paso 5 del proceso de reforma" width={64} height={64} className="w-16 h-16 object-contain" />
               </div>
             ),
           },
@@ -296,7 +296,7 @@ export default async function ReformasTerrazasBalconesPage() {
             description: "Dejamos el espacio completamente limpio y listo para que empieces a disfrutarlo, con la garantía de un trabajo bien hecho.",
             icon: (
               <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-brand-primary/10 text-brand-primary">
-                <Image src="/images/proceso-paso-06.webp" alt="" width={64} height={64} className="w-16 h-16 object-contain" />
+                <Image src="/images/proceso-paso-06.webp" alt="Paso 6 del proceso de reforma" width={64} height={64} className="w-16 h-16 object-contain" />
               </div>
             ),
           },

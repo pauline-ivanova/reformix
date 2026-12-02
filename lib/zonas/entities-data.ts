@@ -395,12 +395,12 @@ const CORE_ENTITIES: LocalEntity[] = [
     relationship:
       'Abrir o reformar un local con actividad económica en Barcelona pasa por la consulta previa de actividades (eActivitats): régimen, epígrafe y documentación. Reformix alinea la obra al trámite de actividad sin confundirlo con la licencia de obras.',
     source:
-      'https://ajuntament.barcelona.cat/urbanisme-accio-climatica-mobilitat-pla-barris-serveis-urbans/es/servicios/urbanismo/eactivitats/tramitacion-telematica-actividades',
-    verifiedAt: '2026-11-21',
+      'https://ajuntament.barcelona.cat/urbanisme-accio-climatica-mobilitat-pla-barris-serveis-urbans/es/servicios/urbanismo/eactivitats',
+    verifiedAt: '2026-12-02',
     surfaces: ['geo'],
-    url: 'https://ajuntament.barcelona.cat/urbanisme-accio-climatica-mobilitat-pla-barris-serveis-urbans/es/servicios/urbanismo/eactivitats/tramitacion-telematica-actividades',
+    url: 'https://ajuntament.barcelona.cat/urbanisme-accio-climatica-mobilitat-pla-barris-serveis-urbans/es/servicios/urbanismo/eactivitats',
     notes:
-      'Municipal slot on comerciales geo (eObres stays on vivienda). Angles = leaf activity, not generic obras.',
+      'Municipal slot on comerciales geo (eObres stays on vivienda). Angles = leaf activity, not generic obras. Deep tramitación path was unstable; hub eActivitats is the stable outbound.',
   },
   {
     id: 'bcn-housing-unifamiliar',
@@ -448,11 +448,12 @@ const CORE_ENTITIES: LocalEntity[] = [
       'Hotel, hostal, apartamentos turísticos o HUT en Barcelona pueden exigir informe previo PEUAT antes de la actividad o de ampliar plazas. Reformix separa ese hito urbanístico del planning de obra por plantas: contrastamos con el técnico del cliente; no sustituimos el trámite.',
     source:
       'https://ajuntament.barcelona.cat/urbanisme-accio-climatica-mobilitat-pla-barris-serveis-urbans/ca/serveis/urbanisme/eactivitats/tramitacio-telematica-activitats',
-    verifiedAt: '2026-11-21',
+    verifiedAt: '2026-12-02',
     surfaces: ['geo'],
-    url: 'https://ajuntament.barcelona.cat/urbanisme-accio-climatica-mobilitat-pla-barris-serveis-urbans/es/servicios/urbanismo/tramites-de-urbanisme/licencias-de-actividades',
+    # Previous ES licencias path 404'd; keep the live eActivitats hub as outbound URL.
+    url: 'https://ajuntament.barcelona.cat/urbanisme-accio-climatica-mobilitat-pla-barris-serveis-urbans/es/servicios/urbanismo/eactivitats',
     notes:
-      'PEUAT informe previo is distinct from eActivitats consulta; leaf-only on hoteles.',
+      'PEUAT informe previo is distinct from eActivitats consulta; leaf-only on hoteles. URL points at eActivitats hub (stable); contrast PEUAT in copy.',
   },
   {
     id: 'bcn-salut-centres',
@@ -613,9 +614,10 @@ const CORE_ENTITIES: LocalEntity[] = [
     source: 'https://www.reformix.barcelona/',
     verifiedAt: '2026-11-21',
     surfaces: ['hub', 'geo'],
-    url: 'https://www.reformix.barcelona/zonas/sabadell',
+    // Relative path: same-origin absolute URLs were treated as external+nofollow.
+    url: '/contacto',
     notes:
-      'reformas-banos omitted so geo can surface horarios de ruido (buyer-facing for obra húmeda) within the 4-slot cap.',
+      'reformas-banos omitted so geo can surface horarios de ruido (buyer-facing for obra húmeda) within the 4-slot cap. Link to contacto (not hub self-link).',
   },
   {
     id: 'sab-ikea',

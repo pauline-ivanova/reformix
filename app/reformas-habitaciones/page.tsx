@@ -244,7 +244,7 @@ export default async function ReformasHabitacionesPage() {
             description: "Escuchamos tus ideas, necesidades de almacenaje y estilo de vida para entender qué buscas en tu nueva habitación.",
             icon: (
               <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-brand-primary/10 text-brand-primary">
-                <Image src="/images/proceso-paso-01.webp" alt="" width={64} height={64} className="w-16 h-16 object-contain" />
+                <Image src="/images/proceso-paso-01.webp" alt="Paso 1 del proceso de reforma" width={64} height={64} className="w-16 h-16 object-contain" />
               </div>
             ),
           },
@@ -253,7 +253,7 @@ export default async function ReformasHabitacionesPage() {
             description: "Te presentamos una propuesta de distribución y diseño, a menudo con vistas 3D, y un presupuesto cerrado y detallado.",
             icon: (
               <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-brand-primary/10 text-brand-primary">
-                <Image src="/images/proceso-paso-02.webp" alt="" width={64} height={64} className="w-16 h-16 object-contain" />
+                <Image src="/images/proceso-paso-02.webp" alt="Paso 2 del proceso de reforma" width={64} height={64} className="w-16 h-16 object-contain" />
               </div>
             ),
           },
@@ -262,7 +262,7 @@ export default async function ReformasHabitacionesPage() {
             description: "Te guiamos en la elección de suelos, colores, iluminación y acabados para crear un ambiente armónico y personal.",
             icon: (
               <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-brand-primary/10 text-brand-primary">
-                <Image src="/images/proceso-paso-03.webp" alt="" width={64} height={64} className="w-16 h-16 object-contain" />
+                <Image src="/images/proceso-paso-03.webp" alt="Paso 3 del proceso de reforma" width={64} height={64} className="w-16 h-16 object-contain" />
               </div>
             ),
           },
@@ -271,7 +271,7 @@ export default async function ReformasHabitacionesPage() {
             description: "Establecemos un calendario preciso para la ejecución, coordinando a nuestro equipo de carpinteros, pintores y electricistas.",
             icon: (
               <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-brand-primary/10 text-brand-primary">
-                <Image src="/images/proceso-paso-04.webp" alt="" width={64} height={64} className="w-16 h-16 object-contain" />
+                <Image src="/images/proceso-paso-04.webp" alt="Paso 4 del proceso de reforma" width={64} height={64} className="w-16 h-16 object-contain" />
               </div>
             ),
           },
@@ -280,7 +280,7 @@ export default async function ReformasHabitacionesPage() {
             description: "Realizamos la reforma con un seguimiento constante, asegurando la calidad en cada fase y minimizando las molestias en tu hogar.",
             icon: (
               <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-brand-primary/10 text-brand-primary">
-                <Image src="/images/proceso-paso-05.webp" alt="" width={64} height={64} className="w-16 h-16 object-contain" />
+                <Image src="/images/proceso-paso-05.webp" alt="Paso 5 del proceso de reforma" width={64} height={64} className="w-16 h-16 object-contain" />
               </div>
             ),
           },
@@ -289,7 +289,7 @@ export default async function ReformasHabitacionesPage() {
             description: "Dejamos tu habitación impecable, lista para que la disfrutes, y te entregamos la garantía por escrito de nuestro trabajo.",
             icon: (
               <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-brand-primary/10 text-brand-primary">
-                <Image src="/images/proceso-paso-06.webp" alt="" width={64} height={64} className="w-16 h-16 object-contain" />
+                <Image src="/images/proceso-paso-06.webp" alt="Paso 6 del proceso de reforma" width={64} height={64} className="w-16 h-16 object-contain" />
               </div>
             ),
           },

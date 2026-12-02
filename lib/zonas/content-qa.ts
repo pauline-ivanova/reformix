@@ -291,7 +291,7 @@ export function metaTitleLengthIssues(
   options?: { min?: number; max?: number },
 ): string[] {
   const min = options?.min ?? 45;
-  const max = options?.max ?? 65;
+  const max = options?.max ?? 60;
   const len = title.trim().length;
   if (len < min) return [`title too short (${len} < ${min})`];
   if (len > max) return [`title too long (${len} > ${max})`];

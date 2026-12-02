@@ -52,26 +52,13 @@ export default function ServicesSection({
         {(title || displayTitleLines) && (
           <h2 className="text-3xl md:text-4xl font-bold text-center mb-4 text-brand-text-heading leading-tight">
             {displayTitleLines ? (
-              <>
-                {/* Mobile version - 3 lines */}
-                <span className="md:hidden">
-                  {displayTitleLines.mobile.map((line, index) => (
-                    <span key={index} className="block">
-                      {line}
-                      {index < displayTitleLines.mobile.length - 1 ? ' ' : ''}
-                    </span>
-                  ))}
+              // One text tree only — CSS-hidden mobile/desktop twins look like duplicate H2 to crawlers.
+              displayTitleLines.desktop.map((line, index) => (
+                <span key={index} className="block">
+                  {line}
+                  {index < displayTitleLines.desktop.length - 1 ? ' ' : ''}
                 </span>
-                {/* Desktop version - 2 lines */}
-                <span className="hidden md:block">
-                  {displayTitleLines.desktop.map((line, index) => (
-                    <span key={index} className="block">
-                      {line}
-                      {index < displayTitleLines.desktop.length - 1 ? ' ' : ''}
-                    </span>
-                  ))}
-                </span>
-              </>
+              ))
             ) : (
               title
             )}

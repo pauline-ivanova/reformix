@@ -137,7 +137,7 @@ export const D6_LIGHT_ENTITIES: LocalEntity[] = [
     source: 'https://www.elprat.cat/ciutat-i-territori/urbanisme/obres-i-activitats-economiques-privades',
     verifiedAt: '2026-11-17',
     surfaces: ['hub', 'geo'],
-    url: 'https://seu.elprat.cat/siac/Procedimientos.aspx?id_grupo=11',
+    url: 'https://www.elprat.cat/ciutat-i-territori/urbanisme/obres-i-activitats-economiques-privades',
   },
   {
     id: 'prat-housing-trama',
@@ -248,7 +248,7 @@ export const D6_LIGHT_ENTITIES: LocalEntity[] = [
       'https://seu.montcada.cat/sta/CarpetaPublic/doEvent?APP_CODE=STA&DETALLE=6269099632478764705000&PAGE_CODE=CATALOGO',
     verifiedAt: '2026-11-17',
     surfaces: ['hub', 'geo'],
-    url: 'https://seu.montcada.cat/',
+    url: 'https://seu.montcada.cat/sta/CarpetaPublic/doEvent?APP_CODE=STA&PAGE_CODE=PTS2_HOME&lang=ca',
   },
 
   // —— Vallès Occidental gap ——
@@ -430,9 +430,10 @@ export const D6_LIGHT_ENTITIES: LocalEntity[] = [
       'Sentmenat concentra comunicaciones previas, assabentats y licencias en la Seu (Obres i Urbanisme). Identificamos el trámite correcto según entidad de la obra antes de presupuestar.',
     source:
       'https://sentmenat.eadministracio.cat/citizen-service/652f2d49-f2e5-458b-b6d5-ec0e583f3652',
-    verifiedAt: '2026-11-17',
+    verifiedAt: '2026-12-02',
     surfaces: ['hub', 'geo'],
-    url: 'https://sentmenat.eadministracio.cat/',
+    // Root eadministracio URL redirect-loops for some clients; use the tramit deep link.
+    url: 'https://sentmenat.eadministracio.cat/citizen-service/652f2d49-f2e5-458b-b6d5-ec0e583f3652',
   },
   {
     id: 'spm-comunicacio-previa-obres',

@@ -150,7 +150,7 @@ export default async function ReformasBanosPage() {
       description: "Nos llamas, agendamos una visita a tu casa para medir y entender tus necesidades.",
       icon: (
         <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-brand-primary/10 text-brand-primary">
-          <Image src="/images/proceso-paso-01.webp" alt="" width={64} height={64} className="w-16 h-16 object-contain" />
+          <Image src="/images/proceso-paso-01.webp" alt="Paso 1 del proceso de reforma" width={64} height={64} className="w-16 h-16 object-contain" />
         </div>
       ),
     },
@@ -159,7 +159,7 @@ export default async function ReformasBanosPage() {
       description: "Te presentamos una propuesta de diseño junto a un presupuesto cerrado, con todas las partidas especificadas.",
       icon: (
         <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-brand-primary/10 text-brand-primary">
-          <Image src="/images/proceso-paso-02.webp" alt="" width={64} height={64} className="w-16 h-16 object-contain" />
+          <Image src="/images/proceso-paso-02.webp" alt="Paso 2 del proceso de reforma" width={64} height={64} className="w-16 h-16 object-contain" />
         </div>
       ),
     },
@@ -168,7 +168,7 @@ export default async function ReformasBanosPage() {
       description: "Te asesoramos en la selección de azulejos, sanitarios, grifería y muebles, buscando el equilibrio entre estética y durabilidad.",
       icon: (
         <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-brand-primary/10 text-brand-primary">
-          <Image src="/images/proceso-paso-03.webp" alt="" width={64} height={64} className="w-16 h-16 object-contain" />
+          <Image src="/images/proceso-paso-03.webp" alt="Paso 3 del proceso de reforma" width={64} height={64} className="w-16 h-16 object-contain" />
         </div>
       ),
     },
@@ -177,7 +177,7 @@ export default async function ReformasBanosPage() {
       description: "Definimos el calendario de obra y coordinamos a nuestro equipo propio de fontaneros, electricistas y albañiles.",
       icon: (
         <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-brand-primary/10 text-brand-primary">
-          <Image src="/images/proceso-paso-04.webp" alt="" width={64} height={64} className="w-16 h-16 object-contain" />
+          <Image src="/images/proceso-paso-04.webp" alt="Paso 4 del proceso de reforma" width={64} height={64} className="w-16 h-16 object-contain" />
         </div>
       ),
     },
@@ -186,7 +186,7 @@ export default async function ReformasBanosPage() {
       description: "Llevamos a cabo la reforma, protegiendo el resto de tu vivienda y con supervisión diaria para garantizar la calidad.",
       icon: (
         <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-brand-primary/10 text-brand-primary">
-          <Image src="/images/proceso-paso-05.webp" alt="" width={64} height={64} className="w-16 h-16 object-contain" />
+          <Image src="/images/proceso-paso-05.webp" alt="Paso 5 del proceso de reforma" width={64} height={64} className="w-16 h-16 object-contain" />
         </div>
       ),
     },
@@ -195,7 +195,7 @@ export default async function ReformasBanosPage() {
       description: "Realizamos la limpieza final, te entregamos tu nuevo baño listo para usar y activamos la garantía por escrito.",
       icon: (
         <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-brand-primary/10 text-brand-primary">
-          <Image src="/images/proceso-paso-06.webp" alt="" width={64} height={64} className="w-16 h-16 object-contain" />
+          <Image src="/images/proceso-paso-06.webp" alt="Paso 6 del proceso de reforma" width={64} height={64} className="w-16 h-16 object-contain" />
         </div>
       ),
     },

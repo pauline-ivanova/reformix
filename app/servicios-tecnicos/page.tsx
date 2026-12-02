@@ -26,10 +26,10 @@ import {
 
 
 export const metadata: Metadata = {
-  title: "Servicios Técnicos en Barcelona y Vallès Occidental | Reformix",
+  title: "Servicios técnicos en Barcelona y Vallès | Reformix",
   description: "Servicios técnicos de reforma en Barcelona: aislamiento, pladur, fontanería, electricidad, pintura. Equipo propio. ¡Pide presupuesto!",
   ...generateStandardMetadata({
-    title: "Servicios Técnicos en Barcelona y Vallès Occidental | Reformix",
+    title: "Servicios técnicos en Barcelona y Vallès | Reformix",
     description: "Servicios técnicos de reforma en Barcelona: aislamiento, pladur, fontanería, electricidad, pintura. Equipo propio. ¡Pide presupuesto!",
     url: "https://www.reformix.barcelona/servicios-tecnicos",
     pagePath: "/servicios-tecnicos",
@@ -336,7 +336,7 @@ export default async function ServiciosTecnicosPage() {
               <div className="inline-flex items-center justify-center w-16 h-16">
                 <Image
                   src="/images/proceso-paso-01.webp"
-                  alt=""
+                  alt="Paso 1 del proceso de reforma"
                   width={64}
                   height={64}
                   className="object-contain"
@@ -351,7 +351,7 @@ export default async function ServiciosTecnicosPage() {
               <div className="inline-flex items-center justify-center w-16 h-16">
                 <Image
                   src="/images/proceso-paso-02.webp"
-                  alt=""
+                  alt="Paso 2 del proceso de reforma"
                   width={64}
                   height={64}
                   className="object-contain"
@@ -366,7 +366,7 @@ export default async function ServiciosTecnicosPage() {
               <div className="inline-flex items-center justify-center w-16 h-16">
                 <Image
                   src="/images/proceso-paso-03.webp"
-                  alt=""
+                  alt="Paso 3 del proceso de reforma"
                   width={64}
                   height={64}
                   className="object-contain"
@@ -381,7 +381,7 @@ export default async function ServiciosTecnicosPage() {
               <div className="inline-flex items-center justify-center w-16 h-16">
                 <Image
                   src="/images/proceso-paso-04.webp"
-                  alt=""
+                  alt="Paso 4 del proceso de reforma"
                   width={64}
                   height={64}
                   className="object-contain"
@@ -396,7 +396,7 @@ export default async function ServiciosTecnicosPage() {
               <div className="inline-flex items-center justify-center w-16 h-16">
                 <Image
                   src="/images/proceso-paso-05.webp"
-                  alt=""
+                  alt="Paso 5 del proceso de reforma"
                   width={64}
                   height={64}
                   className="object-contain"
@@ -411,7 +411,7 @@ export default async function ServiciosTecnicosPage() {
               <div className="inline-flex items-center justify-center w-16 h-16">
                 <Image
                   src="/images/proceso-paso-06.webp"
-                  alt=""
+                  alt="Paso 6 del proceso de reforma"
                   width={64}
                   height={64}
                   className="object-contain"

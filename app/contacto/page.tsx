@@ -9,22 +9,48 @@ import { BrandEmail } from '@/app/components/common/BrandEmail';
 
 const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.reformix.barcelona';
 
-export const metadata: Metadata = {
-  title: 'Contacto y Presupuesto | Reformix Barcelona',
-  description: 'Contacta con Reformix Barcelona para solicitar un presupuesto gratuito. Estamos en Sabadell, Vallès Occidental. Teléfono: +34 642 029 572.',
-  ...generateStandardMetadata({
-    title: 'Contacto y Presupuesto | Reformix Barcelona',
-    description: 'Contacta con Reformix Barcelona para solicitar un presupuesto gratuito. Estamos en Sabadell, Vallès Occidental. Teléfono: +34 642 029 572.',
-    url: `${baseUrl}/contacto`,
-    pagePath: '/contacto',
-    keywords: ['contacto reformas Barcelona', 'presupuesto reformas', 'Reformix Barcelona contacto', 'reformas Sabadell'],
-  }),
+const CONTACT_TITLE = 'Contacto y Presupuesto | Reformix Barcelona';
+const CONTACT_DESCRIPTION =
+  'Contacta con Reformix Barcelona para solicitar un presupuesto gratuito. Estamos en Sabadell, Vallès Occidental. Teléfono: +34 642 029 572.';
+
+type ContactPageProps = {
+  searchParams: Promise<{ service?: string | string[] }>;
 };
+
+export async function generateMetadata({
+  searchParams,
+}: ContactPageProps): Promise<Metadata> {
+  const params = await searchParams;
+  const service = params.service;
+  const hasServiceDonor = Array.isArray(service)
+    ? service.some(Boolean)
+    : Boolean(service);
+
+  return {
+    title: CONTACT_TITLE,
+    description: CONTACT_DESCRIPTION,
+    ...generateStandardMetadata({
+      title: CONTACT_TITLE,
+      description: CONTACT_DESCRIPTION,
+      url: `${baseUrl}/contacto`,
+      pagePath: '/contacto',
+      keywords: [
+        'contacto reformas Barcelona',
+        'presupuesto reformas',
+        'Reformix Barcelona contacto',
+        'reformas Sabadell',
+      ],
+      // ?service= is a form prefiller only — do not index query variants.
+      robots: hasServiceDonor
+        ? { index: false, follow: true }
+        : { index: true, follow: true },
+    }),
+  };
+}
 
 export default function ContactPage() {
   const contactSchema = buildContactPageJsonLd({
-    description:
-      'Contacta con Reformix Barcelona para solicitar un presupuesto gratuito. Estamos en Sabadell, Vallès Occidental. Teléfono: +34 642 029 572.',
+    description: CONTACT_DESCRIPTION,
   });
 
   return (
@@ -51,7 +77,11 @@ export default function ContactPage() {
                   <PhoneIcon className="w-6 h-6 text-brand-accent flex-shrink-0 mt-1" />
                   <div>
                     <h3 className="font-semibold text-brand-text-heading mb-1">Teléfono</h3>
-                    <a href="tel:+34642029572" className="text-brand-text-body hover:text-brand-accent" aria-label="Llamar por teléfono: +34 642 029 572">
+                    <a
+                      href="tel:+34642029572"
+                      className="text-brand-text-body hover:text-brand-accent"
+                      aria-label="Llamar por teléfono: +34 642 029 572"
+                    >
                       +34 642 029 572
                     </a>
                   </div>
@@ -62,7 +92,13 @@ export default function ContactPage() {
                   </svg>
                   <div>
                     <h3 className="font-semibold text-brand-text-heading mb-1">WhatsApp</h3>
-                    <a href="https://wa.me/34642029572" target="_blank" rel="nofollow noopener noreferrer" className="text-brand-text-body hover:text-brand-accent" aria-label="Contactar por WhatsApp: +34 642 029 572">
+                    <a
+                      href="https://wa.me/34642029572"
+                      target="_blank"
+                      rel="nofollow noopener noreferrer"
+                      className="text-brand-text-body hover:text-brand-accent"
+                      aria-label="Contactar por WhatsApp: +34 642 029 572"
+                    >
                       +34 642 029 572
                     </a>
                   </div>
@@ -108,4 +144,3 @@ export default function ContactPage() {
     </>
   );
 }
-

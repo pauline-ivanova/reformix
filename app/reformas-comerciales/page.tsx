@@ -35,10 +35,10 @@ import {
 
 export const metadata: Metadata = {
   title: "Reformas Comerciales en Barcelona y Vallès Occidental",
-  description: "Reformas comerciales en Barcelona y Vallès Occidental. Oficinas, locales, restaurantes y clínicas con cumplimiento normativo y presupuesto cerrado. ¡Pide presupuesto!",
+  description: "Reformas comerciales en Barcelona y Vallès: oficinas, locales, restaurantes y clínicas con normativa y presupuesto cerrado. ¡Pide presupuesto!",
   ...generateStandardMetadata({
     title: "Reformas Comerciales en Barcelona y Vallès Occidental",
-    description: "Reformas comerciales en Barcelona y Vallès Occidental. Oficinas, locales, restaurantes y clínicas con cumplimiento normativo y presupuesto cerrado. ¡Pide presupuesto!",
+    description: "Reformas comerciales en Barcelona y Vallès: oficinas, locales, restaurantes y clínicas con normativa y presupuesto cerrado. ¡Pide presupuesto!",
     url: "https://www.reformix.barcelona/reformas-comerciales",
     pagePath: "/reformas-comerciales",
     keywords: ["reformas comerciales", "reforma oficinas Barcelona", "reforma locales comerciales", "retail fit-out Barcelona", "reforma restaurantes Barcelona", "reforma clínicas Barcelona"],

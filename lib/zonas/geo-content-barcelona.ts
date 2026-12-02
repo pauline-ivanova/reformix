@@ -231,7 +231,7 @@ export const GEO_PAGE_CONTENT_BARCELONA: GeoPageContent[] = [
   {
     citySlug: 'barcelona',
     serviceSlug: 'reformas-integrales-pisos',
-    metaTitle: 'Reformas integrales de pisos en Barcelona | Reformix',
+    metaTitle: 'Reforma integral de pisos en Barcelona | Reformix',
     metaDescription:
       'Reforma integral de pisos en Barcelona: redistribución, instalaciones y acabados con presupuesto cerrado. Encaje a finca y trámite municipal.',
     intro: [
@@ -306,7 +306,7 @@ export const GEO_PAGE_CONTENT_BARCELONA: GeoPageContent[] = [
   {
     citySlug: 'barcelona',
     serviceSlug: 'rehabilitacion-casas',
-    metaTitle: 'Rehabilitación de casas en Barcelona | Presupuesto | Reformix',
+    metaTitle: 'Rehabilitación de casas en Barcelona | Reformix',
     metaDescription:
       'Rehabilitación de casas en Barcelona: envolvente, estructura y confort con presupuesto cerrado. Diagnóstico en visita y encaje al trámite municipal.',
     intro: [
@@ -531,7 +531,7 @@ export const GEO_PAGE_CONTENT_BARCELONA: GeoPageContent[] = [
   {
     citySlug: 'barcelona',
     serviceSlug: 'reformas-habitaciones',
-    metaTitle: 'Reformas de habitaciones en Barcelona | Presupuesto | Reformix',
+    metaTitle: 'Reformas de habitaciones en Barcelona | Reformix',
     metaDescription:
       'Reforma de habitaciones en Barcelona: armarios, luz y acabados con presupuesto cerrado. Caso documentado en Sarrià-Sant Gervasi.',
     intro: [
@@ -681,7 +681,7 @@ export const GEO_PAGE_CONTENT_BARCELONA: GeoPageContent[] = [
   {
     citySlug: 'barcelona',
     serviceSlug: 'reformas-recibidores',
-    metaTitle: 'Reformas de recibidores en Barcelona | Presupuesto | Reformix',
+    metaTitle: 'Reformas de recibidores en Barcelona | Reformix',
     metaDescription:
       'Reforma de recibidores en Barcelona: entrada, almacenamiento y acabados con presupuesto cerrado. Obra acotada y poco invasiva.',
     intro: [

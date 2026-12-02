@@ -227,7 +227,7 @@ export const GEO_PAGE_CONTENT_SABADELL_COMERCIALES: GeoPageContent[] = [
   {
     citySlug: 'sabadell',
     serviceSlug: 'clinicas-centros-sanitarios',
-    metaTitle: 'Reforma de clínicas y centros sanitarios en Sabadell | Reformix',
+    metaTitle: 'Clínicas y centros sanitarios en Sabadell | Reformix',
     metaDescription:
       'Reforma de clínicas en Sabadell: revestimientos, agua, ventilación y recorridos con presupuesto desglosado. Obra en pisos y bajos con comunidad vecina.',
     intro: [
@@ -298,7 +298,7 @@ export const GEO_PAGE_CONTENT_SABADELL_COMERCIALES: GeoPageContent[] = [
   {
     citySlug: 'sabadell',
     serviceSlug: 'gimnasios-centros-deportivos',
-    metaTitle: 'Reforma de gimnasios y centros deportivos en Sabadell | Reformix',
+    metaTitle: 'Gimnasios y centros deportivos en Sabadell | Reformix',
     metaDescription:
       'Reforma de gimnasios en Sabadell: suelo técnico, ventilación y vestuarios con presupuesto desglosado. Naves y bajos del Vallès; forjado y vecinos en visita.',
     intro: [
