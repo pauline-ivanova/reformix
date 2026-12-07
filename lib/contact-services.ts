@@ -3,7 +3,7 @@
 import {
   ALCANCE_MONTAJE_URL,
   getLiveAlcanceEntry,
-} from './alcance-registry.ts';
+} from './alcance-registry';
 
 export { ALCANCE_MONTAJE_URL, getLiveAlcanceEntry };
 

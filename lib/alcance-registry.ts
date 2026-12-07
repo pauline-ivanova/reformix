@@ -3,7 +3,7 @@
  * Spec/status canon: docs/alcance-proyecto/PLAN.md
  */
 
-import { DEFAULT_SITE_URL } from './site-url.ts';
+import { DEFAULT_SITE_URL } from './site-url';
 
 /** Same buckets as the site header menu. */
 export type AlcanceGroupId =
