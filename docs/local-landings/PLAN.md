@@ -7,8 +7,12 @@
 
 **Эталоны:** `/zonas/barcelona/` · `/zonas/barcelona/reformas-integrales-pisos/`
 
-**Статус:** Фаза 1 = **только Barcelona + Sabadell** (hub усиление + geo-service × leaf). Остальные ~30 городов — **City hub MVP** (без geo-service), до ретро G5.  
-**Обновлено:** 2026-11-18
+**Статус:** Фаза 1 (BCN+Sabadell geo) закрыта по контенту. **G5 Wave 1** shipped — [`wave1-g5-montcada-barbera.md`](./wave1-g5-montcada-barbera.md).  
+**G5 Wave 2 в работе** (2026-12-06): Terrassa×4 + Badalona×4 — [`wave2-g5-terrassa-badalona.md`](./wave2-g5-terrassa-badalona.md).  
+**G5 Wave 3 в работе:** Cerdanyola×4 + Sant Cugat×2 в коде — [`wave3-g5-cerdanyola-sant-cugat.md`](./wave3-g5-cerdanyola-sant-cugat.md).  
+**Канон сигналов:** [`proposals-semrush-gsc-2026-11-30.md`](./proposals-semrush-gsc-2026-11-30.md) (B1+B2).  
+**Ограничения (2026-11-30):** цены не показываем; proof bank = unlock teaser / рерайт pillars (не блокер geo); oficinas/pladur **в pack** ок; **одинокие geo out**.  
+**Обновлено:** 2026-12-06
 
 ---
 
@@ -148,7 +152,7 @@
 - [ ] G2. Smoke: ключевые URL, CTA, формы (`?service=` donor)
 - [ ] G3. Внутренняя перелинковка с `/proyectos` и главных коммерческих страниц
 - [ ] G4. GSC: мониторинг покрытия / каннибализации (после индексации)
-- [ ] G5. Ретро: что масштабировать следующим городом после BCN+Sabadell (опереться на playbook + эталоны)
+- [x] G5. Ретро / решение: не full-city matrix; **Wave 1** shipped (Montcada+Barberà×6). **Wave 2 утверждён · в работе** (Terrassa×4+Badalona×4) — [`wave2-g5-terrassa-badalona.md`](./wave2-g5-terrassa-badalona.md). **Wave 3 в работе** (Cerdanyola×4 в коде · Sant Cugat×2 очередь) — [`wave3-g5-cerdanyola-sant-cugat.md`](./wave3-g5-cerdanyola-sant-cugat.md). Одинокие oficinas×город — out; oficinas/pladur в pack ок (proof ≠ gate)
 
 ---
 
@@ -174,6 +178,13 @@
 
 | Дата | Что сделано |
 |------|-------------|
+| 2026-12-06 | **G5 Wave 3 Sant Cugat×2 в коде:** `GEO_SELECTIVE_LANDINGS` + `geo-content-sant-cugat.ts` + angles/`scv-deixalleria-can-calopa` + hub copy + `qg-sant-cugat-wave3.ts` |
+| 2026-12-06 | **G5 Wave 3 Cerdanyola×4 в коде:** `GEO_SELECTIVE_LANDINGS` + `geo-content-cerdanyola.ts` + angles/deixalleria + hub copy + `qg-cerdanyola-wave3.ts` |
+| 2026-12-06 | **G5 B1+B2 утверждены:** Wave 2 в работе (Terrassa×4+Badalona×4) · Wave 3 в очереди (Cerdanyola×4+Sant Cugat×2). Трекеры `wave2-g5-terrassa-badalona.md` / `wave3-g5-cerdanyola-sant-cugat.md`; proposals §D scope checkboxes |
+| 2026-11-30 | Предложения SEMrush+GSC: [`proposals-semrush-gsc-2026-11-30.md`](./proposals-semrush-gsc-2026-11-30.md) — SEMrush=потенциал / GSC=pull; city-pack; proof ≠ gate geo; Wave 2 = Terrassa×4 (+pladur) + Badalona×4 (+oficinas); Wave 3 = Cerdanyola×4 (+oficinas) + Sant Cugat×2; lonely/Esplugues/Badia oficinas-only out; P0 proof bank = pillars teaser |
+| 2026-11-29 | G5 Wave 1 editorial raise: дедуп código/núcleo/comunicación; WA MIR≠BDV; districts без шаблона; deixalleria L3 ×2; geo cues = 3 types; `zonas.test.ts` PASS |
+| 2026-11-29 | G5 Wave 1 **shipped (content):** `GEO_SELECTIVE_LANDINGS` ×6 · packs `geo-content-montcada.ts` + `geo-content-barbera.ts` · angles `entities-angles-montcada-barbera.ts` · `zonas.test.ts` PASS; proof teaser still 0 |
+| 2026-11-29 | G5 Wave 1 зафиксирована: Montcada×4 + Barberà×2 (+locales); одинокие oficinas out; proof-лист в [`wave1-g5-montcada-barbera.md`](./wave1-g5-montcada-barbera.md). База: GSC `docs/seo/gsc/20261129` |
 | 2026-11-29 | Pillar footer: убран «Dónde trabajamos» (geo); ProjectsTeaser ≥2 + только Áreas de Servicio → hubs |
 | 2026-11-17 | Утверждены решения фазы 1; создан этот план |
 | 2026-11-17 | A–C: docs + `lib/zonas` registry + `/zonas/**` каркас + ServiceAreas/WhereWeWork + sitemap; proyectos `municipioSlug`/`serviceSlugs` |
@@ -216,5 +227,7 @@
 | Barcelona hub vs homepage | Развести intents явно в A4 ✅ → content-rules + эталон `/zonas/barcelona/` |
 | Когда D6 light-entities для 26 городов | ✅ 2026-11-17 light municipal закрыт; углубление (retail/waste/specialty) — по first-party / E3–E4 |
 | Второй (и далее) proyecto BCN | ✅ hub teaser unlocked (2 tagged); leaf geos still need ≥2 exact `city×service` |
+| G5 следующий город | ✅ Wave 1 = Montcada + Barberà (не Badia/El Prat oficinas). Proof: 0 tagged — см. wave1 doc |
+| G5 Wave 2 / Wave 3 | ✅ B1+B2 утверждены 2026-12-06. Wave 2 **в работе** — [`wave2-g5-terrassa-badalona.md`](./wave2-g5-terrassa-badalona.md). Wave 3 **в работе** (Cerdanyola×4 + Sant Cugat×2) — [`wave3-g5-cerdanyola-sant-cugat.md`](./wave3-g5-cerdanyola-sant-cugat.md). A2–A4 pillar = proof bank (отдельный трек) |
 
 Когда закрываете фазу — обновите чеклист и строку в §5.

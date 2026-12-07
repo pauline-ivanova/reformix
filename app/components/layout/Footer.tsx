@@ -5,6 +5,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { openCookieSettings } from '@/lib/cookie-utils'
 import { BrandEmail } from '@/app/components/common/BrandEmail'
+import TrackedContactLink from '@/app/components/analytics/TrackedContactLink'
 
 // Inline SVG icons to avoid loading @heroicons/react bundle
 const EnvelopeIcon = ({ className }: { className?: string }) => (
@@ -290,13 +291,14 @@ export default function Footer() {
               <div className="text-base font-bold leading-6 text-white mb-4">Contacto</div>
               <ul role="list" className="space-y-3">
                 <li>
-                  <a 
-                    href="tel:+34642029572" 
+                  <TrackedContactLink
+                    href="tel:+34642029572"
+                    ctaId="footer_phone"
                     className="flex items-start gap-3 text-sm leading-6 text-gray-300 hover:text-white transition-colors duration-200 group"
                   >
                     <PhoneIcon className="h-5 w-5 flex-shrink-0 mt-0.5 text-white group-hover:scale-110 transition-transform" />
                     <span>+34 642 029 572</span>
-                  </a>
+                  </TrackedContactLink>
                 </li>
                 <li>
                   <BrandEmail className="flex items-start gap-3 text-sm leading-6 text-gray-300 hover:text-white transition-colors duration-200 group">

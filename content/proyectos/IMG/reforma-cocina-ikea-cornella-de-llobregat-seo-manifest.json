@@ -1,0 +1,44 @@
+[
+  {
+    "src": "/images/proyectos/reforma-cocina-ikea-cornella-de-llobregat/proceso-01-fontaneria-electricidad.webp",
+    "file": "proceso-01-fontaneria-electricidad.webp",
+    "phase": "proceso",
+    "title": "proceso 01 fontaneria electricidad",
+    "source": "cocina Cornella/IMG_20210807_142521.jpg"
+  },
+  {
+    "src": "/images/proyectos/reforma-cocina-ikea-cornella-de-llobregat/proceso-02-obra-cocina.webp",
+    "file": "proceso-02-obra-cocina.webp",
+    "phase": "proceso",
+    "title": "proceso 02 obra cocina",
+    "source": "cocina Cornella/IMG_20210811_144102.jpg"
+  },
+  {
+    "src": "/images/proyectos/reforma-cocina-ikea-cornella-de-llobregat/proceso-03-pladur-alicatado.webp",
+    "file": "proceso-03-pladur-alicatado.webp",
+    "phase": "proceso",
+    "title": "proceso 03 pladur alicatado",
+    "source": "cocina Cornella/IMG_20210814_205903.jpg"
+  },
+  {
+    "src": "/images/proyectos/reforma-cocina-ikea-cornella-de-llobregat/despues-01-cocina-completa.webp",
+    "file": "despues-01-cocina-completa.webp",
+    "phase": "despues",
+    "title": "despues 01 cocina completa",
+    "source": "cocina Cornella/IMG_20210920_213206.jpg"
+  },
+  {
+    "src": "/images/proyectos/reforma-cocina-ikea-cornella-de-llobregat/despues-02-linea-coccion.webp",
+    "file": "despues-02-linea-coccion.webp",
+    "phase": "despues",
+    "title": "despues 02 linea coccion",
+    "source": "cocina Cornella/IMG_20210920_213217.jpg"
+  },
+  {
+    "src": "/images/proyectos/reforma-cocina-ikea-cornella-de-llobregat/despues-03-pasillo-lavadora.webp",
+    "file": "despues-03-pasillo-lavadora.webp",
+    "phase": "despues",
+    "title": "despues 03 pasillo lavadora",
+    "source": "cocina Cornella/IMG_20210920_213230.jpg"
+  }
+]

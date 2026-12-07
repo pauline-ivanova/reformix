@@ -194,6 +194,65 @@ export const D6_LIGHT_ENTITIES: LocalEntity[] = [
     url: 'https://eseu.gava.cat/',
   },
   {
+    id: 'vig-comunicacio-previa-obres-menors',
+    name: "Comunicació prèvia d'obres menors — Vilanova i la Geltrú",
+    type: 'municipal',
+    citySlug: 'vilanova-i-la-geltru',
+    relatedServices: [
+      'reformas-integrales-pisos',
+      'reformas-banos',
+      'reformas-cocinas',
+      'pintura-interior',
+      'albanileria',
+    ],
+    relationship:
+      'Vilanova admite comunicación previa para obras menores en vivienda (cocina/baño, pavimentos, pintura; redistribución sin estructura). Encajamos partidas y documentación a esa ficha antes de calendarizar.',
+    source: 'https://seuelectronica.vilanova.cat/tramits/detall?id=17642',
+    verifiedAt: '2026-12-06',
+    surfaces: ['hub', 'geo'],
+    url: 'https://seuelectronica.vilanova.cat/tramits/detall?id=17642',
+  },
+  {
+    id: 'vig-housing-pisos',
+    name: 'Pisos en trama de Vilanova i la Geltrú',
+    type: 'housing-stock',
+    citySlug: 'vilanova-i-la-geltru',
+    relatedServices: [
+      'reformas-integrales-pisos',
+      'reformas-banos',
+      'reformas-cocinas',
+      'pintura-interior',
+      'albanileria',
+    ],
+    relationship:
+      'Un ~82% de las viviendas principales está en edificios plurifamiliares: portal, vecinos y salida de escombro pesan más que en una casa aislada. Lo medimos en visita antes de fijar plazos.',
+    source:
+      'https://media.diba.cat/diba/indicadors-habitatge/plots/plots/08307.pdf',
+    verifiedAt: '2026-12-06',
+    surfaces: ['hub', 'geo'],
+  },
+  {
+    id: 'sit-comunicacio-previa-obres-petita',
+    name: "Comunicació prèvia d'obres de petita entitat — Sitges",
+    type: 'municipal',
+    citySlug: 'sitges',
+    relatedServices: [
+      'reformas-integrales-pisos',
+      'reformas-banos',
+      'reformas-cocinas',
+      'pintura-interior',
+      'albanileria',
+      'rehabilitacion-casas',
+    ],
+    relationship:
+      'Sitges canaliza muchas intervenciones interiores de pequeña entidad (pintura, suelos, renovar cocina/baño sin tocar estructura ni redistribuir) por comunicación previa con presupuesto, fotos y tasa municipal. Si el alcance sale de ese listado, corresponde otro trámite.',
+    source:
+      'https://tramits.sitges.cat/Ciutadania/DetallTramit.aspx?IdTema=32&IdTramit=322',
+    verifiedAt: '2026-12-06',
+    surfaces: ['hub', 'geo'],
+    url: 'https://tramits.sitges.cat/Ciutadania/DetallTramit.aspx?IdTema=32&IdTramit=322',
+  },
+  {
     id: 'cas-comunicacio-previa-obres',
     name: "Comunicació prèvia d'obres — Castelldefels",
     type: 'municipal',
@@ -234,12 +293,14 @@ export const D6_LIGHT_ENTITIES: LocalEntity[] = [
   {
     id: 'mir-comunicacio-obres-usos',
     name: "Comunicació prèvia d'obres i usos — Montcada i Reixac",
+    displayName: 'Comunicación previa de obras y usos — Montcada i Reixac',
     type: 'municipal',
     citySlug: 'montcada-i-reixac',
     relatedServices: [
       'reformas-integrales-pisos',
       'reformas-banos',
       'reformas-cocinas',
+      'locales-comerciales-retail',
       'pintura-interior',
     ],
     relationship:
@@ -255,6 +316,7 @@ export const D6_LIGHT_ENTITIES: LocalEntity[] = [
   {
     id: 'scv-assessor-tramits-obres',
     name: "Assessor de tràmits d'obres — Sant Cugat",
+    displayName: 'Asesor municipal de trámites de obras — Sant Cugat',
     type: 'municipal',
     citySlug: 'sant-cugat-del-valles',
     relatedServices: [
@@ -264,7 +326,7 @@ export const D6_LIGHT_ENTITIES: LocalEntity[] = [
       'interiorismo-colaboracion',
     ],
     relationship:
-      'Sant Cugat orienta el régimen (comunicación previa vs licencia) con el Assessor de tràmits según emplazamiento y tipo de obra. Partimos de ese resultado para documentación y plazos.',
+      'Sant Cugat orienta el régimen (comunicación previa frente a licencia) con el asesor municipal de trámites según emplazamiento y tipo de obra. Partimos de ese resultado para documentación y plazos.',
     source:
       'https://seu.santcugat.cat/seu/Procedimientos.aspx?id_grupo=507',
     verifiedAt: '2026-11-17',
@@ -279,6 +341,7 @@ export const D6_LIGHT_ENTITIES: LocalEntity[] = [
     relatedServices: [
       'rehabilitacion-casas',
       'reformas-integrales-pisos',
+      'reformas-banos',
       'impermeabilizaciones',
     ],
     relationship:
@@ -290,19 +353,22 @@ export const D6_LIGHT_ENTITIES: LocalEntity[] = [
   {
     id: 'cer-comunicacio-simplificada',
     name: "Comunicació prèvia simplificada d'obres (S-587) — Cerdanyola",
+    displayName: 'Comunicación previa simplificada de obras — Cerdanyola',
     type: 'municipal',
     citySlug: 'cerdanyola-del-valles',
     relatedServices: [
       'reformas-integrales-pisos',
       'reformas-banos',
+      'reformas-cocinas',
+      'reformas-oficinas',
       'pintura-interior',
       'albanileria',
     ],
     relationship:
-      'Reparaciones de cocina/baño y acabados sin afectar estructura ni fachada van por comunicación simplificada (assabentat) con tasa/ICIO previos. Redistribuciones o mayor entidad pasan a otros regímenes — lo fijamos antes de presupuestar.',
+      'Reparaciones de cocina/baño y acabados sin afectar estructura ni fachada van por comunicación simplificada con tasas municipales previas. Redistribuciones o mayor entidad pasan a otros regímenes — lo fijamos antes de presupuestar.',
     source:
       'https://tramits.cerdanyola.cat/Ciutadania/DetallTramit.aspx?IdTramit=84',
-    verifiedAt: '2026-11-17',
+    verifiedAt: '2026-12-06',
     surfaces: ['hub', 'geo'],
     url: 'https://tramits.cerdanyola.cat/Ciutadania/DetallTramit.aspx?IdTramit=84',
   },
@@ -328,11 +394,13 @@ export const D6_LIGHT_ENTITIES: LocalEntity[] = [
   {
     id: 'bdv-comunicacio-previa-obres',
     name: "Comunicació prèvia a l'execució d'obres — Barberà del Vallès",
+    displayName: 'Comunicación previa de obras — Barberà del Vallès',
     type: 'municipal',
     citySlug: 'barbera-del-valles',
     relatedServices: [
       'reformas-integrales-pisos',
       'reformas-banos',
+      'locales-comerciales-retail',
       'albanileria',
       'pladur',
     ],
@@ -726,6 +794,24 @@ export const D6_LIGHT_ENTITIES: LocalEntity[] = [
     surfaces: ['hub', 'geo'],
   },
   {
+    id: 'sit-housing-mixto',
+    name: 'Casco, eixample y urbanizaciones en Sitges',
+    type: 'housing-stock',
+    citySlug: 'sitges',
+    relatedServices: [
+      'reformas-integrales-pisos',
+      'rehabilitacion-casas',
+      'reformas-cocinas',
+      'reformas-banos',
+      'reformas-terrazas-balcones',
+    ],
+    relationship:
+      'Piso de casco/eixample frente a casa en urbanización o núcleo (Les Botigues, Garraf): la misma cocina no se planifica igual si el material sube por portal o entra por parcela. Contrastamos tipología en la visita.',
+    source: 'https://www.sitges.cat/serveis/habitatge/documents/plh_def.pdf',
+    verifiedAt: '2026-12-06',
+    surfaces: ['hub', 'geo'],
+  },
+  {
     id: 'sabesos-housing-trama',
     name: 'Pisos en trama de Sant Adrià de Besòs',
     type: 'housing-stock',
@@ -750,7 +836,9 @@ export const D6_LIGHT_ENTITIES: LocalEntity[] = [
     relatedServices: [
       'reformas-integrales-pisos',
       'rehabilitacion-casas',
+      'reformas-banos',
       'reformas-cocinas',
+      'locales-comerciales-retail',
       'pintura-interior',
     ],
     relationship:
@@ -768,12 +856,14 @@ export const D6_LIGHT_ENTITIES: LocalEntity[] = [
       'reformas-integrales-pisos',
       'rehabilitacion-casas',
       'reformas-banos',
+      'reformas-cocinas',
+      'reformas-oficinas',
       'albanileria',
     ],
     relationship:
       'Trama de pisos en el núcleo y casas / adosados en el Vallès: redistribución interior y rehabilitación de envolvente no comparten la misma logística.',
     source: 'https://www.cerdanyola.cat/',
-    verifiedAt: '2026-11-21',
+    verifiedAt: '2026-12-06',
     surfaces: ['hub', 'geo'],
   },
   {
@@ -801,6 +891,7 @@ export const D6_LIGHT_ENTITIES: LocalEntity[] = [
     relatedServices: [
       'reformas-integrales-pisos',
       'reformas-banos',
+      'locales-comerciales-retail',
       'albanileria',
       'pladur',
     ],
@@ -962,5 +1053,136 @@ export const D6_LIGHT_ENTITIES: LocalEntity[] = [
     source: 'https://www.gallifa.cat/',
     verifiedAt: '2026-11-21',
     surfaces: ['hub', 'geo'],
+  },
+
+  // —— Wave 1 waste (L3) ——
+  {
+    id: 'mir-deixalleria-municipal',
+    name: 'Deixalleria Municipal — Montcada i Reixac',
+    displayName: 'Punto limpio municipal — Montcada i Reixac',
+    type: 'waste-reuse',
+    citySlug: 'montcada-i-reixac',
+    relatedServices: [
+      'reformas-banos',
+      'reformas-cocinas',
+      'reformas-integrales-pisos',
+      'locales-comerciales-retail',
+      'pintura-interior',
+    ],
+    relationship:
+      'El punto limpio de La Ferreria (C/ Progrés) admite fracciones concretas de obra menor; el volumen de una reforma suele pedir contenedor o gestor. Planificamos la retirada en el alcance — no al contenedor de barrio ni al portal.',
+    source:
+      'https://www.montcada.cat/adreces-i-telefons/deixalleria-municipal.html',
+    verifiedAt: '2026-12-06',
+    surfaces: ['hub', 'geo'],
+    url: 'https://www.montcada.cat/adreces-i-telefons/deixalleria-municipal.html',
+  },
+  {
+    id: 'bdv-deixalleria-municipal',
+    name: 'Deixalleria Municipal — Barberà del Vallès',
+    displayName: 'Punto limpio municipal — Barberà del Vallès',
+    type: 'waste-reuse',
+    citySlug: 'barbera-del-valles',
+    relatedServices: [
+      'reformas-banos',
+      'locales-comerciales-retail',
+      'albanileria',
+      'pladur',
+    ],
+    relationship:
+      'El punto limpio de Circumval·lació admite fracciones y kg concretos (comercios con tarifa pública si aplica). Contrastamos qué cabe allí y qué sale con contenedor o gestor antes de demoler.',
+    source: 'https://www.bdv.cat/deixalleria-municipal',
+    verifiedAt: '2026-12-06',
+    surfaces: ['hub', 'geo'],
+    url: 'https://www.bdv.cat/deixalleria-municipal',
+  },
+
+  // —— Wave 2 Terrassa waste (L3) ——
+  {
+    id: 'ter-deixalleria-can-barba',
+    name: 'Deixalleria Can Barba — Terrassa',
+    displayName: 'Punto limpio Can Barba — Terrassa',
+    type: 'waste-reuse',
+    citySlug: 'terrassa',
+    relatedServices: [
+      'reformas-banos',
+      'reformas-cocinas',
+      'reformas-integrales-pisos',
+      'pladur',
+      'albanileria',
+    ],
+    relationship:
+      'Can Barba (N-150) admite escombro de obra menor y otras fracciones municipales; el volumen de una reforma suele pedir contenedor o gestor. Planificamos la retirada en el alcance — no al contenedor de barrio ni al portal.',
+    source: 'https://ecoequip.terrassa.cat/can-barba/',
+    verifiedAt: '2026-12-06',
+    surfaces: ['hub', 'geo'],
+    url: 'https://ecoequip.terrassa.cat/can-barba/',
+  },
+
+  // —— Wave 2 Badalona waste (L3) ——
+  {
+    id: 'bad-deixalleria-pomar',
+    name: 'Deixalleria Pomar — Badalona',
+    displayName: 'Punto limpio Pomar — Badalona',
+    type: 'waste-reuse',
+    citySlug: 'badalona',
+    relatedServices: [
+      'reformas-banos',
+      'reformas-cocinas',
+      'reformas-integrales-pisos',
+      'reformas-oficinas',
+      'albanileria',
+    ],
+    relationship:
+      'Pomar (Av. Cerdanya) admite fracciones que no van al contenedor de calle; el volumen de una reforma suele pedir contenedor o gestor. Planificamos la retirada en el alcance — no al portal ni al rellano.',
+    source: 'https://www.badalona.cat/equipaments/deixalleria-pomar',
+    verifiedAt: '2026-12-06',
+    surfaces: ['hub', 'geo'],
+    url: 'https://www.badalona.cat/equipaments/deixalleria-pomar',
+    notes: 'Gorg is the other fixed deixalleria; Pomar is the primary L3 cue for Wave 2.',
+  },
+
+  // —— Wave 3 Cerdanyola waste (L3) ——
+  {
+    id: 'cer-deixalleria-municipal',
+    name: 'Deixalleria Municipal — Cerdanyola del Vallès',
+    displayName: 'Punto limpio municipal — Cerdanyola del Vallès',
+    type: 'waste-reuse',
+    citySlug: 'cerdanyola-del-valles',
+    relatedServices: [
+      'reformas-banos',
+      'reformas-cocinas',
+      'reformas-integrales-pisos',
+      'reformas-oficinas',
+      'albanileria',
+    ],
+    relationship:
+      'El punto limpio de la carretera a Sant Cugat (km 2,2) admite fracciones que no van al contenedor de calle; el volumen de una reforma suele pedir contenedor o gestor. Planificamos la retirada en el alcance — no al portal ni al rellano.',
+    source: 'https://www.cerdanyola.cat/guia/equipaments/deixalleria-municipal',
+    verifiedAt: '2026-12-06',
+    surfaces: ['hub', 'geo'],
+    url: 'https://www.cerdanyola.cat/guia/equipaments/deixalleria-municipal',
+  },
+
+  // —— Wave 3 Sant Cugat waste (L3) ——
+  {
+    id: 'scv-deixalleria-can-calopa',
+    name: 'Punt Verd Can Calopa — Sant Cugat',
+    displayName: 'Punto limpio Can Calopa — Sant Cugat',
+    type: 'waste-reuse',
+    citySlug: 'sant-cugat-del-valles',
+    relatedServices: [
+      'reformas-banos',
+      'reformas-integrales-pisos',
+      'albanileria',
+      'rehabilitacion-casas',
+    ],
+    relationship:
+      'Can Calopa (punto limpio metropolitano) admite runa y otras fracciones que no van al contenedor de calle; el volumen de una reforma suele pedir contenedor o gestor. Planificamos la retirada en el alcance — no al portal ni al rellano.',
+    source: 'https://transparencia.santcugat.cat/directori/punt-verd-de-can-calopa',
+    verifiedAt: '2026-12-06',
+    surfaces: ['hub', 'geo'],
+    url: 'https://transparencia.santcugat.cat/directori/punt-verd-de-can-calopa',
+    notes: 'Punt Verd del Centre is the other fixed point; Can Calopa is the primary L3 cue for Wave 3.',
   },
 ];

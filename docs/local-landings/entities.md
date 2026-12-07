@@ -157,7 +157,10 @@ Strip raise 2026-11-21: comerciales → actividad municipal (no obras); técnico
 |----|----------|------|--------|
 | `scv-assessor-tramits-obres` | `sant-cugat-del-valles` | municipal | in-code |
 | `scv-housing-urbanitzacions` | `sant-cugat-del-valles` | housing-stock | in-code |
+| `scv-deixalleria-can-calopa` | `sant-cugat-del-valles` | waste-reuse | in-code |
 | `cer-comunicacio-simplificada` | `cerdanyola-del-valles` | municipal | in-code |
+| `cer-housing-mixto` | `cerdanyola-del-valles` | housing-stock | in-code |
+| `cer-deixalleria-municipal` | `cerdanyola-del-valles` | waste-reuse | in-code (Wave 3) |
 | `rip-comunicacio-obres-model-a` | `ripollet` | municipal | in-code |
 | `bdv-comunicacio-previa-obres` | `barbera-del-valles` | municipal | in-code |
 | `sqv-comunicacio-manteniment-interior` | `sant-quirze-del-valles` | municipal | in-code |

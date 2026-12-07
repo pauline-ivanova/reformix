@@ -1,4 +1,8 @@
-import { CITIES, GEO_LANDING_CITY_SLUGS } from './cities';
+import {
+  CITIES,
+  GEO_LANDING_CITY_SLUGS,
+  GEO_SELECTIVE_LANDINGS,
+} from './cities';
 import { LEAF_SERVICES } from './leaf-services';
 import type { GeoServiceStatus } from './types';
 
@@ -10,9 +14,21 @@ export type MatrixCell = {
 
 const LANDING_CITIES = new Set<string>(GEO_LANDING_CITY_SLUGS);
 
+const SELECTIVE_LANDING_KEYS = new Set(
+  GEO_SELECTIVE_LANDINGS.map((c) => `${c.citySlug}::${c.serviceSlug}`),
+);
+
+function cellStatus(citySlug: string, serviceSlug: string): GeoServiceStatus {
+  if (LANDING_CITIES.has(citySlug)) return 'landing';
+  if (SELECTIVE_LANDING_KEYS.has(`${citySlug}::${serviceSlug}`)) return 'landing';
+  return 'covered';
+}
+
 /**
  * Build city × leaf-service matrix.
- * Phase 1: Barcelona + Sabadell → `landing` for every leaf; others → `covered`.
+ * Full-city landings: Barcelona + Sabadell.
+ * Selective landings: GEO_SELECTIVE_LANDINGS (Montcada / Barberà Wave 1).
+ * Everything else → `covered`.
  */
 function buildMatrix(): MatrixCell[] {
   const cells: MatrixCell[] = [];
@@ -21,7 +37,7 @@ function buildMatrix(): MatrixCell[] {
       cells.push({
         citySlug: city.slug,
         serviceSlug: service.slug,
-        status: LANDING_CITIES.has(city.slug) ? 'landing' : 'covered',
+        status: cellStatus(city.slug, service.slug),
       });
     }
   }

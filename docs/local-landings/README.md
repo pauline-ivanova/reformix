@@ -17,6 +17,11 @@
 | [`entities.md`](./entities.md) | Шаблон Local Entity + индекс research |
 | [`bcn-geo-tracker.md`](./bcn-geo-tracker.md) | Трекер выпуска / аудита 28 geo BCN vs эталон |
 | [`sab-geo-tracker.md`](./sab-geo-tracker.md) | Трекер выпуска 28 geo Sabadell (E3) |
+| [`wave1-g5-montcada-barbera.md`](./wave1-g5-montcada-barbera.md) | G5 Wave 1: 6 geo Montcada+Barberà (+locales) + proof для этих URL |
+| [`wave2-g5-terrassa-badalona.md`](./wave2-g5-terrassa-badalona.md) | G5 Wave 2: Terrassa×4 + Badalona×4 — **в работе** (2026-12-06) |
+| [`wave3-g5-cerdanyola-sant-cugat.md`](./wave3-g5-cerdanyola-sant-cugat.md) | G5 Wave 3: Cerdanyola×4 + Sant Cugat×2 в коде |
+| [`proposals-semrush-gsc-2026-11-30.md`](./proposals-semrush-gsc-2026-11-30.md) | Канон сигналов SEMrush+GSC; B1+B2 утверждены |
+| [`proof-gaps-sitewide.md`](./proof-gaps-sitewide.md) | Сайт целиком: где teaser Proyectos скрыт (pillars / geo / hubs) |
 | [`quality-gate-2026-11-21.md`](./quality-gate-2026-11-21.md) | Live quality gate: 56 geo + 32 hubs (tests + full smoke) |
 
 **Эталоны:** hub `/zonas/barcelona/` · UI-воронка `/zonas/barcelona/reformas-integrales-pisos/` · editorial logic `/zonas/barcelona/pladur/` · SAB packs `geo-content-sabadell*.ts`

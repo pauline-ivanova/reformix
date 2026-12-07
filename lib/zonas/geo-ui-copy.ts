@@ -163,15 +163,16 @@ export function geoLocalCuesTitle(serviceSlug: string, cityName: string): string
 
 /**
  * Local-cues strip subtitle. Comerciales talk about locales/actividad, not vivienda.
+ * Buyer prose — not a checklist of editorial factors.
  */
 export function geoLocalCuesSubtitle(serviceSlug?: string): string {
   const groupId = serviceSlug
     ? getLeafServiceBySlug(serviceSlug)?.groupId
     : undefined;
   if (groupId === 'comerciales') {
-    return 'Trámite municipal, tipología del local, acceso de obra y retirada de escombros.';
+    return 'Qué cambia el plan: el trámite, el tipo de local y cómo entra y sale el material.';
   }
-  return 'Trámite municipal, tipología de vivienda, acceso de obra y retirada de escombros.';
+  return 'Qué cambia el plan: el trámite, la tipología de vivienda y cómo entra y sale el material.';
 }
 
 export function geoProjectsSubtitle(cityName: string): string {

@@ -6,6 +6,7 @@ import { generateStandardMetadata } from '@/lib/metadata-utils';
 import { buildCityHubJsonLd } from '@/lib/schema/zonas';
 import {
   cityGeoMeta,
+  entityDisplayName,
   getCitySlugs,
   getHubPageModel,
   hubFaqItems,
@@ -70,10 +71,18 @@ export default async function CityHubPage({ params }: PageProps) {
     faq: hubFaqItems(copyCity),
   });
 
+  const viewModel = {
+    ...model,
+    entities: model.entities.map((entity) => ({
+      ...entity,
+      name: entityDisplayName(entity),
+    })),
+  };
+
   return (
     <>
       <JsonLd data={hubSchema} />
-      <CityHubView model={model} />
+      <CityHubView model={viewModel} />
     </>
   );
 }

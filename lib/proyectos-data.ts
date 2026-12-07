@@ -7,6 +7,16 @@ export {
   getProyectoBySlug,
   getProyectoSlugs,
   proyectos,
+  PROJECTS_PAGE_SIZE,
+  PROJECT_FILTER_GROUPS,
+  diversifyProjectsForIndex,
+  filterProjectsByType,
+  getFilterGroup,
+  getVisibleFilterGroups,
+  orderProjectsForFilter,
+  orderProjectsForIndex,
+  primaryFilterId,
+  projectMatchesFilter,
 } from './proyectos/index';
 
 export type {
@@ -20,3 +30,5 @@ export type {
   ProjectSectionHeadings,
   RelatedService,
 } from './proyectos/types';
+
+export type { ProjectFilterGroup, ProjectFilterId } from './proyectos/filter';

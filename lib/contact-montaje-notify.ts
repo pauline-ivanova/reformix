@@ -1,6 +1,6 @@
 /** Back-compat re-exports — prefer `@/lib/contact-services`. */
 export {
-  buildMontajeContactEmailBlock,
-  buildMontajeContactTelegramHtml,
-  isMontajeService as shouldAttachMontajeNotify,
+  buildAlcanceContactEmailBlock as buildMontajeContactEmailBlock,
+  buildAlcanceContactTelegramHtml as buildMontajeContactTelegramHtml,
+  hasLiveAlcanceQuestionnaire as shouldAttachMontajeNotify,
 } from './contact-services';

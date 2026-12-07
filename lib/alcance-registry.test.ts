@@ -21,18 +21,16 @@ describe('alcance-registry', () => {
     assert.equal(ALCANCE_MONTAJE_URL, montaje.url);
   });
 
-  it('keeps non-live entries out of live CTA helper', () => {
-    assert.equal(getLiveAlcanceEntry('reformas-cocinas'), null);
-    assert.equal(getLiveAlcanceEntry('reformas-banos'), null);
-    assert.equal(getAlcanceEntry('reformas-cocinas')?.status, 'draft');
-    assert.equal(getAlcanceEntry('reformas-banos')?.status, 'draft');
-    assert.equal(getAlcanceEntry('pintura-interior')?.status, 'draft');
-    assert.equal(getAlcanceEntry('instalacion-papel-pintado')?.status, 'draft');
-    assert.equal(getAlcanceEntry('pladur')?.status, 'draft');
-    assert.equal(getAlcanceEntry('alicatado')?.status, 'draft');
-    assert.equal(getAlcanceEntry('reformas-integrales-pisos')?.status, 'draft');
-    assert.equal(getAlcanceEntry('hoteles-alojamientos')?.status, 'draft');
-    assert.equal(getAlcanceEntry('ventanas')?.status, 'draft');
+  it('exposes live CTA helper for shipped leaf questionnaires', () => {
+    assert.equal(getLiveAlcanceEntry('reformas-cocinas')?.status, 'live');
+    assert.equal(getLiveAlcanceEntry('reformas-banos')?.status, 'live');
+    assert.equal(getAlcanceEntry('pintura-interior')?.status, 'live');
+    assert.equal(getAlcanceEntry('instalacion-papel-pintado')?.status, 'live');
+    assert.equal(getAlcanceEntry('pladur')?.status, 'live');
+    assert.equal(getAlcanceEntry('alicatado')?.status, 'live');
+    assert.equal(getAlcanceEntry('reformas-integrales-pisos')?.status, 'live');
+    assert.equal(getAlcanceEntry('hoteles-alojamientos')?.status, 'live');
+    assert.equal(getAlcanceEntry('ventanas')?.status, 'live');
   });
 
   it('covers all leaf slugs once (no hubs)', () => {
@@ -44,11 +42,12 @@ describe('alcance-registry', () => {
     assert.ok(!slugs.includes('otro'));
   });
 
-  it('only montaje is live until wave shipment', () => {
+  it('all 28 leaf questionnaires are live for contact CTA', () => {
     const live = listAlcanceEntries().filter((e) => e.status === 'live');
-    assert.deepEqual(
-      live.map((e) => e.slug),
-      ['montaje-muebles-cocinas'],
+    assert.equal(live.length, 28);
+    assert.equal(
+      listAlcanceEntries().filter((e) => e.status === 'draft').length,
+      0,
     );
   });
 

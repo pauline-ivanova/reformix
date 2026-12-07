@@ -138,7 +138,7 @@ const OVERRIDES: Record<string, Record<string, string>> = {
     'montaje-muebles-cocinas':
       'Tras compra en Montigalà u otra tienda: anclaje, nivelación y remates en el piso.',
     'reformas-integrales-pisos':
-      'Redistribución e instalaciones con assabentat o licencia según el alcance real.',
+      'Redistribución e instalaciones con el trámite municipal que encaje al alcance real.',
     'rehabilitacion-casas':
       'Casa o ladera: acceso de furgoneta y residuos entran en el plan desde la visita.',
     'interiorismo-colaboracion':
@@ -196,7 +196,7 @@ const OVERRIDES: Record<string, Record<string, string>> = {
     'montaje-muebles-cocinas':
       'Anclaje y nivelación con retirada de embalaje el mismo día de montaje.',
     'reformas-integrales-pisos':
-      'Redistribución e instalaciones con comunicació prèvia (CMOB) cuando el alcance lo admite.',
+      'Redistribución e instalaciones con comunicación previa municipal cuando el alcance lo admite.',
     'rehabilitacion-casas':
       'Casa o urbanización: envolvente y acceso mixto — no solo portal de bloque.',
     'interiorismo-colaboracion':
@@ -204,7 +204,7 @@ const OVERRIDES: Record<string, Record<string, string>> = {
     'reformas-cocinas':
       'Demolición, instalaciones y mobiliario con presupuesto desglosado por partidas.',
     'reformas-banos':
-      'Impermeabilizado y alicatado con los plazos de CMOB ya en el calendario.',
+      'Impermeabilizado y alicatado con los plazos del trámite municipal ya en el calendario.',
     'reformas-salones':
       'Suelo y luz distintos si es piso de bloque o estar de casa.',
     'reformas-habitaciones':
@@ -308,6 +308,80 @@ const OVERRIDES: Record<string, Record<string, string>> = {
     'hoteles-alojamientos':
       'Habitaciones y comunes con obra respetuosa con el servicio al huésped.',
   },
+  'vilanova-i-la-geltru': {
+    'montaje-muebles-cocinas':
+      'Anclaje y remates con subida por portal de trama — cotas reales antes de abrir el pack.',
+    'reformas-integrales-pisos':
+      'Redistribución e instalaciones en piso de Vilanova: vecinos, ruido y escombro en el plan desde la visita.',
+    'rehabilitacion-casas':
+      'Si es casa o envolvente, no solo piso: acceso de parcela y residuos aparte del portal.',
+    'reformas-cocinas':
+      'Demolición, agua/luz y mobiliario con franjas de obra que aguanta el bloque.',
+    'reformas-banos':
+      'Zona húmeda en trama: impermeabilizado y horarios de ruido acordados antes de demoler.',
+    'reformas-terrazas-balcones':
+      'Solado e impermeabilización mirando el régimen de fachada de la finca.',
+    alicatado:
+      'Soporte y juntas con retirada de runa planificada en piso de bloque.',
+    'pintura-interior':
+      'Acabado uniforme con el piso habitado o vacío — olores y polvo acotados al plan.',
+    albanileria:
+      'Derribo y tabiques con salida de escombro ya prevista en el calendario.',
+    fontaneria:
+      'Circuitos y bajante con el acceso real del bloque medido en visita.',
+    electricidad:
+      'Cuadro y puntos de luz en piso de trama: alcance cerrado tras ver el cuadro y el acceso del bloque.',
+  },
+  sitges: {
+    'montaje-muebles-cocinas':
+      'Montaje según tipología: portal de casco o acceso de urbanización — el hueco manda.',
+    'reformas-integrales-pisos':
+      'Integral distinta en piso de casco/eixample o vivienda de urbanización: acceso y residuos no son intercambiables.',
+    'rehabilitacion-casas':
+      'Casa o parcela en urbanización / Les Botigues: envolvente y logística de solar, no solo portal.',
+    'reformas-cocinas':
+      'Cocina con descarga y residuos previstos: el escombro no espera a media obra.',
+    'reformas-banos':
+      'Impermeabilizado y horarios de ruido acordados; comunicación previa si el baño cabe en pequeña entidad.',
+    'reformas-terrazas-balcones':
+      'Solado e impermeabilización con remates de fachada — el régimen de la finca manda más que el catálogo de piezas.',
+    alicatado:
+      'Piezas y juntas en baño o cocina con retirada de runa ya prevista en el calendario.',
+    'pintura-interior':
+      'Acabado con el piso habitado o vacío: olores y polvo acotados al plan, sin improvisar a mitad.',
+    albanileria:
+      'Derribos con runa y acceso acordados antes de abrir tabiques.',
+    fontaneria:
+      'Circuitos al desagüe real medido en visita — sin asumir bajantes “tipo”.',
+    electricidad:
+      'Cuadro y puntos de luz con alcance cerrado tras ver la instalación existente.',
+  },
+  'montcada-i-reixac': {
+    'reformas-banos':
+      'Zona húmeda con código municipal claro: impermeabilizado, alicatado y días sin baño acotados.',
+    'reformas-cocinas':
+      'Derribo e instalaciones con mobiliario propio o nuestro — huecos y desagües medidos in situ.',
+    'reformas-integrales-pisos':
+      'Redistribución e instalaciones según tipología: núcleo compacto o borde con mejor acceso.',
+    'locales-comerciales-retail':
+      'Layout y fachada de tienda: no es una reforma de vivienda; papeles de uso antes de demoler.',
+  },
+  'barbera-del-valles': {
+    'reformas-banos':
+      'Baño en trama plurifamiliar: picado a franjas de comunidad e impermeabilizado medido en visita.',
+    'locales-comerciales-retail':
+      'Local en trama consolidada: fachada e interior con descarga y papeles técnicos encajados al plan.',
+  },
+  'cerdanyola-del-valles': {
+    'reformas-banos':
+      'Zona húmeda con trámite municipal claro: impermeabilizado, alicatado y días sin baño acotados.',
+    'reformas-cocinas':
+      'Derribo e instalaciones con mobiliario propio o nuestro — huecos y desagües medidos in situ.',
+    'reformas-integrales-pisos':
+      'Redistribución e instalaciones según tipología: núcleo compacto o casa/adosado del Vallès.',
+    'reformas-oficinas':
+      'Distribución e instalaciones por fases si el equipo sigue — régimen municipal contrastado con la planta.',
+  },
 };
 
 export function hubServiceTeaser(
@@ -368,6 +442,8 @@ function shortCityForms(slug: string): string[] {
       return ['L’Hospitalet', "L'Hospitalet", 'Hospitalet'];
     case 'sant-cugat-del-valles':
       return ['Sant Cugat'];
+    case 'cerdanyola-del-valles':
+      return ['Cerdanyola'];
     case 'santa-coloma-de-gramenet':
       return ['Santa Coloma'];
     case 'sant-adria-de-besos':

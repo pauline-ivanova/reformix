@@ -16,6 +16,11 @@ import { project as reformaBanoEconomicaCreuDeBarbera } from './reforma-bano-eco
 import { project as actualizacionVallaMontmar } from './actualizacion-valla-montmar-castelldefels';
 import { project as pavimentacionAparcamientoMontmar } from './pavimentacion-aparcamiento-montmar-castelldefels';
 import { project as reformaBasicaPisoCaNAurell } from './reforma-basica-piso-ca-n-aurell-terrassa';
+import { project as alicatadoExteriorEscalerasMontmar } from './alicatado-exterior-escaleras-montmar-castelldefels';
+import { project as alicatadoExteriorPatronCeramicoMontmar } from './alicatado-exterior-patron-ceramico-montmar-castelldefels';
+import { project as reformaCocinaIkeaCornella } from './reforma-cocina-ikea-cornella-de-llobregat';
+import { project as rehabilitacionFachadaMontmar } from './rehabilitacion-fachada-montmar-castelldefels';
+import { project as reformaIntegralPisoVilanova } from './reforma-integral-piso-vilanova-i-la-geltru';
 
 export type {
   Project,
@@ -29,6 +34,21 @@ export type {
   RelatedService,
 } from './types';
 
+export {
+  PROJECTS_PAGE_SIZE,
+  PROJECT_FILTER_GROUPS,
+  diversifyProjectsForIndex,
+  filterProjectsByType,
+  getFilterGroup,
+  getVisibleFilterGroups,
+  orderProjectsForFilter,
+  orderProjectsForIndex,
+  primaryFilterId,
+  projectMatchesFilter,
+} from './filter';
+
+export type { ProjectFilterGroup, ProjectFilterId } from './filter';
+
 /** Ordered list — newest last (or reorder intentionally for the index). */
 export const proyectos: Project[] = [
   rehabilitacionFachadaCastelldefels,
@@ -39,6 +59,11 @@ export const proyectos: Project[] = [
   actualizacionVallaMontmar,
   pavimentacionAparcamientoMontmar,
   reformaBasicaPisoCaNAurell,
+  alicatadoExteriorEscalerasMontmar,
+  alicatadoExteriorPatronCeramicoMontmar,
+  reformaCocinaIkeaCornella,
+  rehabilitacionFachadaMontmar,
+  reformaIntegralPisoVilanova,
 ];
 
 export function getAllProyectos(): Project[] {

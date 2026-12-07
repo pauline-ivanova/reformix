@@ -4,11 +4,16 @@
  */
 
 import { readStoredCookieConsent } from '@/lib/cookie-consent'
-import { inferServiceFromPath } from '@/lib/ga4-params'
+import {
+  inferContactChannel,
+  inferServiceFromPath,
+  type ContactChannel,
+} from '@/lib/ga4-params'
 
 export type GaEventParams = Record<string, string | number | boolean | undefined>
 
-export { inferServiceFromPath }
+export { inferContactChannel, inferServiceFromPath }
+export type { ContactChannel }
 
 export function currentPagePath(): string {
   if (typeof window === 'undefined') return ''
@@ -58,20 +63,55 @@ export function trackPageView(pagePath: string, pageTitle?: string): void {
   })
 }
 
-export function trackCtaClick(opts: {
+type LeadClickOpts = {
   linkUrl: string
   linkText?: string
   ctaId?: string
   service?: string
-}): void {
+}
+
+function trackLeadClick(eventName: string, opts: LeadClickOpts): void {
   const pagePath = currentPagePath()
-  trackGaEvent('cta_click', {
+  trackGaEvent(eventName, {
     page_path: pagePath,
     service: opts.service ?? inferServiceFromPath(pagePath),
     link_url: opts.linkUrl,
     link_text: opts.linkText,
     cta_id: opts.ctaId,
   })
+}
+
+export function trackCtaClick(opts: LeadClickOpts): void {
+  trackLeadClick('cta_click', opts)
+}
+
+/** Click on `tel:` — intent to call (not a completed call). */
+export function trackPhoneClick(opts: LeadClickOpts): void {
+  trackLeadClick('phone_click', opts)
+}
+
+/** Click on WhatsApp (`wa.me` / api.whatsapp.com). */
+export function trackWhatsAppClick(opts: LeadClickOpts): void {
+  trackLeadClick('whatsapp_click', opts)
+}
+
+/**
+ * Route a lead link to phone_click / whatsapp_click / cta_click by href.
+ * Prefer this from shared link components so Hero WhatsApp is not counted as generic CTA.
+ */
+export function trackLeadLinkClick(
+  opts: LeadClickOpts & { channel?: ContactChannel },
+): void {
+  const channel = opts.channel ?? inferContactChannel(opts.linkUrl)
+  if (channel === 'phone') {
+    trackPhoneClick(opts)
+    return
+  }
+  if (channel === 'whatsapp') {
+    trackWhatsAppClick(opts)
+    return
+  }
+  trackCtaClick(opts)
 }
 
 export function trackFormStart(opts: { service?: string } = {}): void {

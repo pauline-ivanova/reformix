@@ -83,7 +83,9 @@ ${formatVisitTrailText(data.visitTrail)}
       const montajeHtml = buildMontajeContactTelegramHtml({
         name: data.name,
         phone: data.phone,
+        service: data.service,
       });
+
       const montajeRes = await fetch(
         `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`,
         {
@@ -276,7 +278,11 @@ export async function POST(request: NextRequest) {
     const serviceLabel = resolveServiceLabel(normalizedService);
     const emailSubject = buildContactEmailSubject(name, normalizedService);
     const montajeBlock = shouldAttachMontajeNotify(normalizedService)
-      ? buildMontajeContactEmailBlock({ name, phone })
+      ? buildMontajeContactEmailBlock({
+          name,
+          phone,
+          service: normalizedService,
+        })
       : '';
     const trailHtml = formatVisitTrailHtml(visitTrail);
     const emailHtml = `

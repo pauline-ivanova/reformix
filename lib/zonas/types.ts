@@ -1,6 +1,6 @@
 /** Shared types for local landings registry (`/zonas/**`). */
 
-export type CityGroupId = 'barcelona-amb' | 'valles-occidental';
+export type CityGroupId = 'barcelona-amb' | 'valles-occidental' | 'garraf';
 
 export type City = {
   slug: string;
@@ -57,6 +57,11 @@ export type LocalEntitySurface = 'hub' | 'geo';
 export type LocalEntity = {
   id: string;
   name: string;
+  /**
+   * Buyer-facing card title when `name` keeps the official municipal wording
+   * (often Catalan). UI should prefer this over `name`.
+   */
+  displayName?: string;
   type: LocalEntityType;
   /** City slug from registry; omit only for region-wide entities. */
   citySlug?: string;

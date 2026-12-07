@@ -3,7 +3,7 @@
  * Spec/status canon: docs/alcance-proyecto/PLAN.md
  */
 
-import { DEFAULT_SITE_URL } from './site-url';
+import { DEFAULT_SITE_URL } from './site-url.ts';
 
 /** Same buckets as the site header menu. */
 export type AlcanceGroupId =
@@ -59,37 +59,37 @@ function entry(
 
 const entries: AlcanceRegistryEntry[] = [
   // Integrales
-  entry('reformas-integrales-pisos', 'Reformas integrales de pisos', 'integrales', 'draft'),
-  entry('rehabilitacion-casas', 'Rehabilitación de casas', 'integrales', 'draft'),
-  entry('interiorismo-colaboracion', 'Interiorismo en colaboración', 'integrales', 'draft'),
+  entry('reformas-integrales-pisos', 'Reformas integrales de pisos', 'integrales', 'live'),
+  entry('rehabilitacion-casas', 'Rehabilitación de casas', 'integrales', 'live'),
+  entry('interiorismo-colaboracion', 'Interiorismo en colaboración', 'integrales', 'live'),
   // Por estancia
-  entry('reformas-cocinas', 'Reformas de cocinas', 'por-estancia', 'draft'),
-  entry('reformas-banos', 'Reformas de baños', 'por-estancia', 'draft'),
-  entry('reformas-salones', 'Reformas de salones', 'por-estancia', 'draft'),
-  entry('reformas-habitaciones', 'Reformas de habitaciones', 'por-estancia', 'draft'),
-  entry('reformas-terrazas-balcones', 'Reformas de terrazas y balcones', 'por-estancia', 'draft'),
-  entry('reformas-recibidores', 'Reformas de recibidores', 'por-estancia', 'draft'),
+  entry('reformas-cocinas', 'Reformas de cocinas', 'por-estancia', 'live'),
+  entry('reformas-banos', 'Reformas de baños', 'por-estancia', 'live'),
+  entry('reformas-salones', 'Reformas de salones', 'por-estancia', 'live'),
+  entry('reformas-habitaciones', 'Reformas de habitaciones', 'por-estancia', 'live'),
+  entry('reformas-terrazas-balcones', 'Reformas de terrazas y balcones', 'por-estancia', 'live'),
+  entry('reformas-recibidores', 'Reformas de recibidores', 'por-estancia', 'live'),
   // Técnicos (montaje lives here, same as header)
-  entry('alicatado', 'Alicatado y solados', 'tecnicos', 'draft'),
-  entry('pladur', 'Pladur y falsos techos', 'tecnicos', 'draft'),
-  entry('ventanas', 'Ventanas y aluminio', 'tecnicos', 'draft'),
-  entry('pintura-interior', 'Pintura interior', 'tecnicos', 'draft'),
-  entry('instalacion-papel-pintado', 'Instalación de papel pintado', 'tecnicos', 'draft'),
-  entry('aislamiento-termico-acustico', 'Aislamiento térmico y acústico', 'tecnicos', 'draft'),
-  entry('fontaneria', 'Fontanería', 'tecnicos', 'draft'),
-  entry('electricidad', 'Electricidad', 'tecnicos', 'draft'),
-  entry('calefaccion-climatizacion', 'Calefacción y climatización', 'tecnicos', 'draft'),
-  entry('carpinteria', 'Carpintería', 'tecnicos', 'draft'),
-  entry('albanileria', 'Albañilería', 'tecnicos', 'draft'),
-  entry('impermeabilizaciones', 'Impermeabilizaciones', 'tecnicos', 'draft'),
+  entry('alicatado', 'Alicatado y solados', 'tecnicos', 'live'),
+  entry('pladur', 'Pladur y falsos techos', 'tecnicos', 'live'),
+  entry('ventanas', 'Ventanas y aluminio', 'tecnicos', 'live'),
+  entry('pintura-interior', 'Pintura interior', 'tecnicos', 'live'),
+  entry('instalacion-papel-pintado', 'Instalación de papel pintado', 'tecnicos', 'live'),
+  entry('aislamiento-termico-acustico', 'Aislamiento térmico y acústico', 'tecnicos', 'live'),
+  entry('fontaneria', 'Fontanería', 'tecnicos', 'live'),
+  entry('electricidad', 'Electricidad', 'tecnicos', 'live'),
+  entry('calefaccion-climatizacion', 'Calefacción y climatización', 'tecnicos', 'live'),
+  entry('carpinteria', 'Carpintería', 'tecnicos', 'live'),
+  entry('albanileria', 'Albañilería', 'tecnicos', 'live'),
+  entry('impermeabilizaciones', 'Impermeabilizaciones', 'tecnicos', 'live'),
   entry('montaje-muebles-cocinas', 'Montaje de muebles y cocinas', 'tecnicos', 'live'),
   // Comerciales
-  entry('reformas-oficinas', 'Reformas de oficinas', 'comerciales', 'draft'),
-  entry('locales-comerciales-retail', 'Locales comerciales y retail', 'comerciales', 'draft'),
-  entry('restaurantes-bares', 'Restaurantes y bares', 'comerciales', 'draft'),
-  entry('clinicas-centros-sanitarios', 'Clínicas y centros sanitarios', 'comerciales', 'draft'),
-  entry('gimnasios-centros-deportivos', 'Gimnasios y centros deportivos', 'comerciales', 'draft'),
-  entry('hoteles-alojamientos', 'Hoteles y alojamientos', 'comerciales', 'draft'),
+  entry('reformas-oficinas', 'Reformas de oficinas', 'comerciales', 'live'),
+  entry('locales-comerciales-retail', 'Locales comerciales y retail', 'comerciales', 'live'),
+  entry('restaurantes-bares', 'Restaurantes y bares', 'comerciales', 'live'),
+  entry('clinicas-centros-sanitarios', 'Clínicas y centros sanitarios', 'comerciales', 'live'),
+  entry('gimnasios-centros-deportivos', 'Gimnasios y centros deportivos', 'comerciales', 'live'),
+  entry('hoteles-alojamientos', 'Hoteles y alojamientos', 'comerciales', 'live'),
 ];
 
 const BY_SLUG: Record<string, AlcanceRegistryEntry> = Object.fromEntries(

@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import type { ComponentProps, MouseEvent } from 'react'
-import { trackCtaClick } from '@/lib/ga4'
+import { trackLeadLinkClick } from '@/lib/ga4'
 import { withContactServiceDonor } from '@/lib/contact-services'
 
 type CtaLinkProps = ComponentProps<typeof Link> & {
@@ -14,7 +14,8 @@ type CtaLinkProps = ComponentProps<typeof Link> & {
 }
 
 /**
- * Next Link that fires consent-gated `cta_click` on click.
+ * Next Link that fires consent-gated lead click on click.
+ * `tel:` → `phone_click`, WhatsApp → `whatsapp_click`, else `cta_click`.
  * Contact CTAs inherit `?service=` from the current landing (donor page).
  */
 export default function CtaLink({
@@ -41,7 +42,7 @@ export default function CtaLink({
         ? children
         : e.currentTarget.textContent?.trim() || undefined
 
-    trackCtaClick({
+    trackLeadLinkClick({
       linkUrl,
       linkText,
       ctaId,

@@ -91,8 +91,9 @@ Barcelona hub ≠ homepage — см. таблицу в content-rules.
 9. **Schema:** `buildCityHubJsonLd` — CollectionPage · ItemList · FAQ(visible) · Breadcrumb; `name` = `Empresa de reformas en {ciudad}`.
 10. QA banned + balance + `originCityLeakIssues` (не-Sabadell) + `hubOriginFaqIssues` + CTA dedupe; не копировать homepage. BCN ≠ Sabadell about (E4).
 
-Фаза 1: geo-service только **Barcelona + Sabadell**; остальные города = hub MVP.  
-Малые муниципалитеты: минимум уникальности > искусственное выравнивание с BCN (см. PLAN §6) — FAQ/meta при этом честные.
+Фаза 1: geo-service **Barcelona + Sabadell** (full leaf).  
+G5 Wave 1: точечный `landing` Montcada×4 + Barberà×2 via `GEO_SELECTIVE_LANDINGS` — не full-city.  
+Остальные города = hub MVP. Малые муниципалитеты: минимум уникальности > искусственное выравнивание с BCN (см. PLAN §6) — FAQ/meta при этом честные.
 
 ---
 
@@ -153,15 +154,16 @@ Barcelona hub ≠ homepage — см. таблицу в content-rules.
 
 ## 5. Файлы при типичном E2/E3-листе
 
-| Что | BCN | Sabadell |
-|-----|-----|----------|
-| Copy geo | `geo-content-barcelona.ts` (+ tecnicos / comerciales) | `geo-content-sabadell.ts` (+ tecnicos / comerciales) |
-| District notes | `barcelonaGeoDistricts` / `geo-districts-barcelona.ts` | omit или scenario tipologías в copy (без сетки ×10) |
-| Entity angles | `entities-angles-barcelona.ts` (+ e2) | `entities-angles-sabadell.ts` |
-| Entities KB | `entities-data.ts` | тот же файл, блок Sabadell |
-| Tracker | [`bcn-geo-tracker.md`](./bcn-geo-tracker.md) | [`sab-geo-tracker.md`](./sab-geo-tracker.md) |
-| UI | `GeoServiceView.tsx` | тот же |
-| Тесты | `zonas.test.ts` | тот же |
+| Что | BCN | Sabadell | Wave 1 (MIR / BDV) |
+|-----|-----|----------|---------------------|
+| Copy geo | `geo-content-barcelona.ts` (+ tecnicos / comerciales) | `geo-content-sabadell.ts` (+ tecnicos / comerciales) | `geo-content-montcada.ts` · `geo-content-barbera.ts` |
+| District notes | `barcelonaGeoDistricts` / `geo-districts-barcelona.ts` | omit или scenario tipologías в copy (без сетки ×10) | scenario tipologías в copy |
+| Entity angles | `entities-angles-barcelona.ts` (+ e2) | `entities-angles-sabadell.ts` | `entities-angles-montcada-barbera.ts` |
+| Entities KB | `entities-data.ts` | тот же файл, блок Sabadell | D6 + Wave1 angles |
+| Tracker | [`bcn-geo-tracker.md`](./bcn-geo-tracker.md) | [`sab-geo-tracker.md`](./sab-geo-tracker.md) | [`wave1-g5-montcada-barbera.md`](./wave1-g5-montcada-barbera.md) |
+| UI | `GeoServiceView.tsx` | тот же | тот же |
+| Тесты | `zonas.test.ts` | тот же | тот же |
 
 Wire: `lib/zonas/geo-content.ts` собирает все packs.  
+Registry: full-city = `GEO_LANDING_CITY_SLUGS`; точечные = `GEO_SELECTIVE_LANDINGS`.  
 Sabadell и далее: тот же playbook; districts — только если город даёт осмысленную сетку без выдумки.

@@ -7,8 +7,8 @@
 Ops Irina: [`ops-irina.md`](./ops-irina.md).  
 Шаблон спеки: [`_spec-template.md`](./_spec-template.md).
 
-**Статус:** 28 leaf · montaje `live` · **остальные 27 → `draft` (код)** · Questions: approved · `live`/CTA по спросу  
-**Обновлено:** 2026-11-17
+**Статус:** 28 leaf · **все `live`** (страницы + CTA «siguiente paso» из заявки) · Questions: approved  
+**Обновлено:** 2026-12-06
 
 ---
 
@@ -47,36 +47,35 @@ Ops Irina: [`ops-irina.md`](./ops-irina.md).
 | Группа | Slug | Статус | Файл |
 |--------|------|--------|------|
 | Montaje | `montaje-muebles-cocinas` | `live` | [`montaje-muebles-cocinas.md`](./montaje-muebles-cocinas.md) |
-| Integrales | `reformas-integrales-pisos` | `draft` | [`reformas-integrales-pisos.md`](./reformas-integrales-pisos.md) |
-| Integrales | `rehabilitacion-casas` | `draft` | [`rehabilitacion-casas.md`](./rehabilitacion-casas.md) |
-| Integrales | `interiorismo-colaboracion` | `draft` | [`interiorismo-colaboracion.md`](./interiorismo-colaboracion.md) |
-| Por estancia | `reformas-cocinas` | `draft` | [`reformas-cocinas.md`](./reformas-cocinas.md) |
-| Por estancia | `reformas-banos` | `draft` | [`reformas-banos.md`](./reformas-banos.md) |
-| Por estancia | `reformas-salones` | `draft` | [`reformas-salones.md`](./reformas-salones.md) |
-| Por estancia | `reformas-habitaciones` | `draft` | [`reformas-habitaciones.md`](./reformas-habitaciones.md) |
-| Por estancia | `reformas-terrazas-balcones` | `draft` | [`reformas-terrazas-balcones.md`](./reformas-terrazas-balcones.md) |
-| Por estancia | `reformas-recibidores` | `draft` | [`reformas-recibidores.md`](./reformas-recibidores.md) |
-| Técnicos | `alicatado` | `draft` | [`alicatado.md`](./alicatado.md) |
-| Técnicos | `pladur` | `draft` | [`pladur.md`](./pladur.md) |
-| Técnicos | `ventanas` | `draft` | [`ventanas.md`](./ventanas.md) |
-| Técnicos | `pintura-interior` | `draft` | [`pintura-interior.md`](./pintura-interior.md) |
-| Técnicos | `instalacion-papel-pintado` | `draft` | [`instalacion-papel-pintado.md`](./instalacion-papel-pintado.md) |
-| Técnicos | `aislamiento-termico-acustico` | `draft` | [`aislamiento-termico-acustico.md`](./aislamiento-termico-acustico.md) |
-| Técnicos | `fontaneria` | `draft` | [`fontaneria.md`](./fontaneria.md) |
-| Técnicos | `electricidad` | `draft` | [`electricidad.md`](./electricidad.md) |
-| Técnicos | `calefaccion-climatizacion` | `draft` | [`calefaccion-climatizacion.md`](./calefaccion-climatizacion.md) |
-| Técnicos | `carpinteria` | `draft` | [`carpinteria.md`](./carpinteria.md) |
-| Técnicos | `albanileria` | `draft` | [`albanileria.md`](./albanileria.md) |
-| Técnicos | `impermeabilizaciones` | `draft` | [`impermeabilizaciones.md`](./impermeabilizaciones.md) |
-| Comerciales | `reformas-oficinas` | `draft` | [`reformas-oficinas.md`](./reformas-oficinas.md) |
-| Comerciales | `locales-comerciales-retail` | `draft` | [`locales-comerciales-retail.md`](./locales-comerciales-retail.md) |
-| Comerciales | `restaurantes-bares` | `draft` | [`restaurantes-bares.md`](./restaurantes-bares.md) |
-| Comerciales | `clinicas-centros-sanitarios` | `draft` | [`clinicas-centros-sanitarios.md`](./clinicas-centros-sanitarios.md) |
-| Comerciales | `gimnasios-centros-deportivos` | `draft` | [`gimnasios-centros-deportivos.md`](./gimnasios-centros-deportivos.md) |
-| Comerciales | `hoteles-alojamientos` | `draft` | [`hoteles-alojamientos.md`](./hoteles-alojamientos.md) |
+| Integrales | `reformas-integrales-pisos` | `live` | [`reformas-integrales-pisos.md`](./reformas-integrales-pisos.md) |
+| Integrales | `rehabilitacion-casas` | `live` | [`rehabilitacion-casas.md`](./rehabilitacion-casas.md) |
+| Integrales | `interiorismo-colaboracion` | `live` | [`interiorismo-colaboracion.md`](./interiorismo-colaboracion.md) |
+| Por estancia | `reformas-cocinas` | `live` | [`reformas-cocinas.md`](./reformas-cocinas.md) |
+| Por estancia | `reformas-banos` | `live` | [`reformas-banos.md`](./reformas-banos.md) |
+| Por estancia | `reformas-salones` | `live` | [`reformas-salones.md`](./reformas-salones.md) |
+| Por estancia | `reformas-habitaciones` | `live` | [`reformas-habitaciones.md`](./reformas-habitaciones.md) |
+| Por estancia | `reformas-terrazas-balcones` | `live` | [`reformas-terrazas-balcones.md`](./reformas-terrazas-balcones.md) |
+| Por estancia | `reformas-recibidores` | `live` | [`reformas-recibidores.md`](./reformas-recibidores.md) |
+| Técnicos | `alicatado` | `live` | [`alicatado.md`](./alicatado.md) |
+| Técnicos | `pladur` | `live` | [`pladur.md`](./pladur.md) |
+| Técnicos | `ventanas` | `live` | [`ventanas.md`](./ventanas.md) |
+| Técnicos | `pintura-interior` | `live` | [`pintura-interior.md`](./pintura-interior.md) |
+| Técnicos | `instalacion-papel-pintado` | `live` | [`instalacion-papel-pintado.md`](./instalacion-papel-pintado.md) |
+| Técnicos | `aislamiento-termico-acustico` | `live` | [`aislamiento-termico-acustico.md`](./aislamiento-termico-acustico.md) |
+| Técnicos | `fontaneria` | `live` | [`fontaneria.md`](./fontaneria.md) |
+| Técnicos | `electricidad` | `live` | [`electricidad.md`](./electricidad.md) |
+| Técnicos | `calefaccion-climatizacion` | `live` | [`calefaccion-climatizacion.md`](./calefaccion-climatizacion.md) |
+| Técnicos | `carpinteria` | `live` | [`carpinteria.md`](./carpinteria.md) |
+| Técnicos | `albanileria` | `live` | [`albanileria.md`](./albanileria.md) |
+| Técnicos | `impermeabilizaciones` | `live` | [`impermeabilizaciones.md`](./impermeabilizaciones.md) |
+| Comerciales | `reformas-oficinas` | `live` | [`reformas-oficinas.md`](./reformas-oficinas.md) |
+| Comerciales | `locales-comerciales-retail` | `live` | [`locales-comerciales-retail.md`](./locales-comerciales-retail.md) |
+| Comerciales | `restaurantes-bares` | `live` | [`restaurantes-bares.md`](./restaurantes-bares.md) |
+| Comerciales | `clinicas-centros-sanitarios` | `live` | [`clinicas-centros-sanitarios.md`](./clinicas-centros-sanitarios.md) |
+| Comerciales | `gimnasios-centros-deportivos` | `live` | [`gimnasios-centros-deportivos.md`](./gimnasios-centros-deportivos.md) |
+| Comerciales | `hoteles-alojamientos` | `live` | [`hoteles-alojamientos.md`](./hoteles-alojamientos.md) |
 
-**Приоритет волны 1 (утверждён):**  
-1. montaje ✅ → 2. cocinas → 3. baños → 4. pintura → 5. papel pintado → 6. pladur → 7. alicatado → 8. integrales pisos → остальные по спросу.
+**Shipment:** 2026-12-06 — все 28 leaf → `live` (CTA из заявки по `service`).
 
 ---
 
@@ -141,12 +140,12 @@ Ops Irina: [`ops-irina.md`](./ops-irina.md).
 - [x] E1. Чеклист для Irina → [`ops-irina.md`](./ops-irina.md)
 - [ ] E2. Smoke: draft, файлы, Maps, vCard, Telegram, Gmail
 - [ ] E3. GA4 / visit-trail согласованы с contact form
-- [ ] E4. Ретро после 2–3 live опросников
+- [ ] E4. Ретро после первых live-лидов по новым leaf
 
 ### Фаза F — Масштаб (остальные leaf)
 
 - [x] F1. Спеки всех leaf (R1 §3a) — матрица §1 без `none`
-- [x] F2. Код всех 28 leaf → `draft` (2026-11-17); `live`/CTA — после approved / по спросу
+- [x] F2. Код всех 28 leaf → `draft` (2026-11-17); **все → `live` + CTA** (2026-12-06)
 - [x] F3. Матрица §1, registry (28) и README синхронны
 
 ---
@@ -170,6 +169,7 @@ Ops Irina: [`ops-irina.md`](./ops-irina.md).
 
 | Дата | Что сделано |
 |------|-------------|
+| 2026-12-06 | **Все 28 leaf → `live`:** registry + contact CTA (email/Telegram/WA) по `service`; generic `buildAlcanceContact*`; docs/README/матрица sync |
 | 2026-11-17 | Папка `docs/alcance-proyecto/`; montaje ops из `docs/comercial/` |
 | 2026-11-17 | Создан план; montaje `live` |
 | 2026-11-17 | A закрыта; notes + template; спеки cocinas/baños; старт registry |

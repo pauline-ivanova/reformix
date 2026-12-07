@@ -21,6 +21,7 @@ import { cardGridColsClass } from '@/app/components/zonas/cardGridCols';
 import DistrictsSection from '@/app/components/zonas/DistrictsSection';
 import type { GeoServicePageModel, LocalEntity } from '@/lib/zonas';
 import {
+  entityDisplayName,
   entityRelationshipForService,
   MIN_PROYECTOS_SECTION,
 } from '@/lib/zonas';
@@ -81,8 +82,12 @@ type Props = {
  * Process lives on the service pillar, not here.
  */
 export default function GeoServiceView({ model }: Props) {
-  const { city, service, hubHref, pillarHref, proyectos, entities, content } =
-    model;
+  const { city, service, hubHref, pillarHref, proyectos, content } = model;
+  // Prefer Spanish card titles in HTML + RSC payload (official Catalan stays in registry).
+  const entities = model.entities.map((entity) => ({
+    ...entity,
+    name: entityDisplayName(entity),
+  }));
   const contactHref = `/contacto?service=${encodeURIComponent(service.slug)}`;
   const hero = getPillarHero(service.slug);
 

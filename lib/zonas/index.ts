@@ -19,6 +19,7 @@ export {
   CITIES,
   CITY_GROUPS,
   GEO_LANDING_CITY_SLUGS,
+  GEO_SELECTIVE_LANDINGS,
   cityHubPath,
   getCitiesByGroup,
   getCityByName,
@@ -87,6 +88,7 @@ export type { MatrixCell } from './matrix';
 export {
   LOCAL_ENTITIES,
   entityAppearsOn,
+  entityDisplayName,
   entityRelationshipForService,
   entitySurfaces,
   getEntitiesForCity,

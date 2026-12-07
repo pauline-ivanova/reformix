@@ -41,6 +41,7 @@ import {
   CITIES,
   CITY_GROUPS,
   GEO_LANDING_CITY_SLUGS,
+  GEO_SELECTIVE_LANDINGS,
   GEO_MATRIX,
   LEAF_SERVICES,
   LEAF_SERVICE_GROUP_ORDER,
@@ -76,6 +77,7 @@ import {
   hubCtaDescription,
   hubFaqItems,
   hubHeroSubtitle,
+  hubLocalCuesSubtitle,
   hubMetaDescription,
   hubMetaTitle,
   hubServiceTeaser,
@@ -83,13 +85,19 @@ import {
   hubTeaserCitySpamIssues,
   hubServicesSubtitle,
   hubServicesTitle,
+  entityDisplayName,
   isLeafServiceSlug,
   isPublishableEntity,
 } from './index.ts';
 
-assert.equal(CITIES.length, 32, '32 service-area cities');
-assert.equal(new Set(CITIES.map((c) => c.slug)).size, 32, 'unique city slugs');
-assert.equal(new Set(CITIES.map((c) => c.name)).size, 32, 'unique city names');
+assert.equal(CITIES.length, 34, '34 service-area cities');
+assert.equal(new Set(CITIES.map((c) => c.slug)).size, 34, 'unique city slugs');
+assert.equal(new Set(CITIES.map((c) => c.name)).size, 34, 'unique city names');
+assert.ok(
+  getCityBySlug('vilanova-i-la-geltru')?.groupId === 'garraf',
+  'Vilanova in Garraf group',
+);
+assert.ok(getCityBySlug('sitges')?.groupId === 'garraf', 'Sitges in Garraf group');
 
 for (const group of CITY_GROUPS) {
   assert.ok(
@@ -173,30 +181,153 @@ for (const citySlug of GEO_LANDING_CITY_SLUGS) {
   }
 }
 
+for (const cell of GEO_SELECTIVE_LANDINGS) {
+  assert.ok(getCityBySlug(cell.citySlug), `selective city ${cell.citySlug}`);
+  assert.ok(
+    getLeafServiceBySlug(cell.serviceSlug),
+    `selective service ${cell.serviceSlug}`,
+  );
+  assert.equal(
+    getGeoStatus(cell.citySlug, cell.serviceSlug),
+    'landing',
+    `selective ${cell.citySlug} × ${cell.serviceSlug}`,
+  );
+  assert.ok(
+    getGeoPageContent(cell.citySlug, cell.serviceSlug),
+    `selective landing needs unique copy: ${cell.citySlug}/${cell.serviceSlug}`,
+  );
+}
+
+assert.equal(
+  getGeoStatus('montcada-i-reixac', 'pladur'),
+  'covered',
+  'Montcada non-wave leaf stays covered',
+);
+assert.equal(
+  getGeoStatus('barbera-del-valles', 'reformas-oficinas'),
+  'covered',
+  'Barberà oficinas stays covered (out of Wave 1)',
+);
+
 assert.equal(
   getGeoStatus('terrassa', 'montaje-muebles-cocinas'),
   'covered',
-  'non-priority city is covered',
+  'Terrassa non-wave leaf stays covered',
+);
+assert.equal(
+  getGeoStatus('terrassa', 'reformas-oficinas'),
+  'covered',
+  'Terrassa oficinas stays covered (out of Wave 2 pack)',
+);
+assert.equal(
+  getGeoStatus('badalona', 'pladur'),
+  'covered',
+  'Badalona non-wave leaf stays covered',
+);
+assert.equal(
+  getGeoStatus('badalona', 'locales-comerciales-retail'),
+  'covered',
+  'Badalona locales stays covered (out of Wave 2 pack)',
+);
+assert.equal(
+  getGeoStatus('cerdanyola-del-valles', 'pladur'),
+  'covered',
+  'Cerdanyola non-wave leaf stays covered',
+);
+assert.equal(
+  getGeoStatus('cerdanyola-del-valles', 'locales-comerciales-retail'),
+  'covered',
+  'Cerdanyola locales stays covered (out of Wave 3 pack)',
+);
+assert.equal(
+  getGeoStatus('sant-cugat-del-valles', 'reformas-cocinas'),
+  'covered',
+  'Sant Cugat cocinas stays covered (out of Wave 3 pack)',
+);
+assert.equal(
+  getGeoStatus('sant-cugat-del-valles', 'reformas-oficinas'),
+  'covered',
+  'Sant Cugat oficinas stays covered (out of Wave 3 pack)',
 );
 
 const suggestions = getMunicipioSuggestionNames();
-assert.equal(suggestions.length, 32);
+assert.equal(suggestions.length, 34);
 assert.deepEqual(
   suggestions,
   [...suggestions].sort((a, b) => a.localeCompare(b, 'es')),
 );
 
 const groups = getServiceAreaGroups();
-assert.equal(groups.length, 2);
+assert.equal(groups.length, 3);
 assert.ok(groups.every((g) => g.cities.every((c) => c.href.startsWith('/zonas/'))));
 
 const bcnHubServices = getHubServiceLinks('barcelona');
 assert.ok(bcnHubServices.every((s) => s.status === 'landing'));
 assert.ok(bcnHubServices.every((s) => s.href.startsWith('/zonas/barcelona/')));
 
-const terrassaHub = getHubServiceLinks('terrassa');
-assert.ok(terrassaHub.every((s) => s.status === 'covered'));
-assert.ok(terrassaHub.every((s) => s.href.startsWith('/') && !s.href.includes('/zonas/')));
+{
+  const mirHub = getHubServiceLinks('montcada-i-reixac');
+  const mirLandings = mirHub.filter((s) => s.status === 'landing');
+  assert.equal(mirLandings.length, 4, 'Montcada Wave 1 landings');
+  assert.ok(
+    mirLandings.every((s) => s.href.startsWith('/zonas/montcada-i-reixac/')),
+  );
+  assert.ok(
+    mirHub
+      .filter((s) => s.status === 'covered')
+      .every((s) => s.href.startsWith('/') && !s.href.includes('/zonas/')),
+  );
+  const bdvHub = getHubServiceLinks('barbera-del-valles');
+  const bdvLandings = bdvHub.filter((s) => s.status === 'landing');
+  assert.equal(bdvLandings.length, 2, 'Barberà Wave 1 landings');
+  assert.ok(
+    bdvLandings.every((s) => s.href.startsWith('/zonas/barbera-del-valles/')),
+  );
+  const terHub = getHubServiceLinks('terrassa');
+  const terLandings = terHub.filter((s) => s.status === 'landing');
+  assert.equal(terLandings.length, 4, 'Terrassa Wave 2 landings');
+  assert.ok(terLandings.every((s) => s.href.startsWith('/zonas/terrassa/')));
+  assert.ok(
+    terHub
+      .filter((s) => s.status === 'covered')
+      .every((s) => s.href.startsWith('/') && !s.href.includes('/zonas/')),
+  );
+  const badHub = getHubServiceLinks('badalona');
+  const badLandings = badHub.filter((s) => s.status === 'landing');
+  assert.equal(badLandings.length, 4, 'Badalona Wave 2 landings');
+  assert.ok(badLandings.every((s) => s.href.startsWith('/zonas/badalona/')));
+  assert.ok(
+    badHub
+      .filter((s) => s.status === 'covered')
+      .every((s) => s.href.startsWith('/') && !s.href.includes('/zonas/')),
+  );
+  const cerHub = getHubServiceLinks('cerdanyola-del-valles');
+  const cerLandings = cerHub.filter((s) => s.status === 'landing');
+  assert.equal(cerLandings.length, 4, 'Cerdanyola Wave 3 landings');
+  assert.ok(
+    cerLandings.every((s) =>
+      s.href.startsWith('/zonas/cerdanyola-del-valles/'),
+    ),
+  );
+  assert.ok(
+    cerHub
+      .filter((s) => s.status === 'covered')
+      .every((s) => s.href.startsWith('/') && !s.href.includes('/zonas/')),
+  );
+  const scvHub = getHubServiceLinks('sant-cugat-del-valles');
+  const scvLandings = scvHub.filter((s) => s.status === 'landing');
+  assert.equal(scvLandings.length, 2, 'Sant Cugat Wave 3 landings');
+  assert.ok(
+    scvLandings.every((s) =>
+      s.href.startsWith('/zonas/sant-cugat-del-valles/'),
+    ),
+  );
+  assert.ok(
+    scvHub
+      .filter((s) => s.status === 'covered')
+      .every((s) => s.href.startsWith('/') && !s.href.includes('/zonas/')),
+  );
+}
 
 {
   const banos = getProyectosForService('reformas-banos');
@@ -210,9 +341,15 @@ assert.ok(terrassaHub.every((s) => s.href.startsWith('/') && !s.href.includes('/
     'pillar teaser shows when ≥2',
   );
   const montaje = getProyectosForService('montaje-muebles-cocinas');
-  assert.ok(montaje.length < MIN_PROYECTOS_SECTION);
+  assert.ok(
+    montaje.length >= MIN_PROYECTOS_SECTION,
+    'montaje-muebles-cocinas has ≥2 proyectos for pillar teaser',
+  );
+  assert.equal(proyectosForPageSection(montaje).length, montaje.length);
+  const papel = getProyectosForService('instalacion-papel-pintado');
+  assert.ok(papel.length < MIN_PROYECTOS_SECTION);
   assert.deepEqual(
-    proyectosForPageSection(montaje),
+    proyectosForPageSection(papel),
     [],
     'pillar teaser hides when <2 proyectos for service',
   );
@@ -448,8 +585,12 @@ for (const page of GEO_PAGE_CONTENT.filter((p) =>
     `${page.serviceSlug} should have ≥3 price-factor section cards`,
   );
   const districtCount = page.districts?.items.length ?? 0;
-  if (page.citySlug === 'sabadell') {
-    // SAB: omit districts OR scenario 3–5 (never invent full×10)
+  if (
+    page.citySlug === 'sabadell' ||
+    page.citySlug === 'montcada-i-reixac' ||
+    page.citySlug === 'barbera-del-valles'
+  ) {
+    // Non-BCN: omit districts OR scenario 3–5 (never invent full×10)
     if (page.districts) {
       assert.ok(
         districtCount >= 3 && districtCount <= 5,
@@ -721,10 +862,11 @@ for (const page of GEO_PAGE_CONTENT) {
   }
 
   {
-    const cityName = page.citySlug === 'sabadell' ? 'Sabadell' : 'Barcelona';
+    const city = getCityBySlug(page.citySlug);
+    assert.ok(city, `city for ${page.citySlug}`);
     const citySpam = commercialH2CitySpamIssues(
-      geoCommercialSectionTitle(page.serviceSlug, cityName),
-      cityName,
+      geoCommercialSectionTitle(page.serviceSlug, city!.name),
+      city!.name,
     );
     assert.deepEqual(
       citySpam,
@@ -733,19 +875,23 @@ for (const page of GEO_PAGE_CONTENT) {
     );
   }
 
-  const waTitle = geoWorkAreasTitle(page.serviceSlug, 'Barcelona');
-  assert.equal(
-    isAwkwardWorkAreasTitle(waTitle),
-    false,
-    `${page.serviceSlug} awkward H2: ${waTitle}`,
-  );
+  {
+    const city = getCityBySlug(page.citySlug);
+    const waTitle = geoWorkAreasTitle(page.serviceSlug, city?.name ?? 'Barcelona');
+    assert.equal(
+      isAwkwardWorkAreasTitle(waTitle),
+      false,
+      `${page.serviceSlug} awkward H2: ${waTitle}`,
+    );
+  }
 
-  if (page.citySlug === 'barcelona' || page.citySlug === 'sabadell') {
-    const cityName = page.citySlug === 'barcelona' ? 'Barcelona' : 'Sabadell';
+  {
+    const city = getCityBySlug(page.citySlug);
+    assert.ok(city);
     const service = getLeafServiceBySlug(page.serviceSlug);
     assert.ok(service);
     const docTitle =
-      page.metaTitle ?? `${service.label} en ${cityName} | Reformix`;
+      page.metaTitle ?? `${service.label} en ${city!.name} | Reformix`;
     const titleIssues = metaTitleLengthIssues(docTitle, { min: 50 });
     assert.deepEqual(
       titleIssues,
@@ -819,6 +965,133 @@ for (const page of GEO_PAGE_CONTENT) {
 }
 
 {
+  const faqOverlap = crossPageFaqOverlapIssues(
+    GEO_PAGE_CONTENT.filter((p) => p.citySlug === 'montcada-i-reixac'),
+  );
+  assert.deepEqual(
+    faqOverlap,
+    [],
+    `cross-page FAQ overlap MIR: ${faqOverlap.join(' · ')}`,
+  );
+}
+
+{
+  // Wave 1–3 L3 triad: municipal + housing + waste must all resolve (no orphan angles).
+  const selectiveGeo = [
+    ['montcada-i-reixac', 'reformas-banos'],
+    ['montcada-i-reixac', 'reformas-cocinas'],
+    ['montcada-i-reixac', 'reformas-integrales-pisos'],
+    ['montcada-i-reixac', 'locales-comerciales-retail'],
+    ['barbera-del-valles', 'reformas-banos'],
+    ['barbera-del-valles', 'locales-comerciales-retail'],
+    ['terrassa', 'reformas-integrales-pisos'],
+    ['terrassa', 'reformas-cocinas'],
+    ['terrassa', 'reformas-banos'],
+    ['terrassa', 'pladur'],
+    ['badalona', 'reformas-integrales-pisos'],
+    ['badalona', 'reformas-cocinas'],
+    ['badalona', 'reformas-banos'],
+    ['badalona', 'reformas-oficinas'],
+    ['cerdanyola-del-valles', 'reformas-banos'],
+    ['cerdanyola-del-valles', 'reformas-cocinas'],
+    ['cerdanyola-del-valles', 'reformas-integrales-pisos'],
+    ['cerdanyola-del-valles', 'reformas-oficinas'],
+    ['sant-cugat-del-valles', 'reformas-integrales-pisos'],
+    ['sant-cugat-del-valles', 'reformas-banos'],
+  ] as const;
+  for (const [city, service] of selectiveGeo) {
+    const ents = getEntitiesForCityService(city, service, 4);
+    assert.ok(
+      ents.length >= 3,
+      `${city}/${service} expected ≥3 entities (got ${ents.length}: ${ents.map((e) => e.id).join(',')})`,
+    );
+    assert.ok(
+      ents.some((e) => e.type === 'waste-reuse'),
+      `${city}/${service} missing waste-reuse entity`,
+    );
+  }
+  assert.ok(
+    LOCAL_ENTITIES.some((e) => e.id === 'mir-deixalleria-municipal'),
+    'mir-deixalleria-municipal registered',
+  );
+  assert.ok(
+    LOCAL_ENTITIES.some((e) => e.id === 'bdv-deixalleria-municipal'),
+    'bdv-deixalleria-municipal registered',
+  );
+  assert.ok(
+    LOCAL_ENTITIES.some((e) => e.id === 'ter-deixalleria-can-barba'),
+    'ter-deixalleria-can-barba registered',
+  );
+  assert.ok(
+    LOCAL_ENTITIES.some((e) => e.id === 'bad-deixalleria-pomar'),
+    'bad-deixalleria-pomar registered',
+  );
+  assert.ok(
+    LOCAL_ENTITIES.some((e) => e.id === 'cer-deixalleria-municipal'),
+    'cer-deixalleria-municipal registered',
+  );
+  assert.ok(
+    LOCAL_ENTITIES.some((e) => e.id === 'scv-deixalleria-can-calopa'),
+    'scv-deixalleria-can-calopa registered',
+  );
+}
+
+{
+  const faqOverlap = crossPageFaqOverlapIssues(
+    GEO_PAGE_CONTENT.filter((p) => p.citySlug === 'terrassa'),
+  );
+  assert.deepEqual(
+    faqOverlap,
+    [],
+    `cross-page FAQ overlap TER: ${faqOverlap.join(' · ')}`,
+  );
+}
+
+{
+  const faqOverlap = crossPageFaqOverlapIssues(
+    GEO_PAGE_CONTENT.filter((p) => p.citySlug === 'badalona'),
+  );
+  assert.deepEqual(
+    faqOverlap,
+    [],
+    `cross-page FAQ overlap BAD: ${faqOverlap.join(' · ')}`,
+  );
+}
+
+{
+  const faqOverlap = crossPageFaqOverlapIssues(
+    GEO_PAGE_CONTENT.filter((p) => p.citySlug === 'cerdanyola-del-valles'),
+  );
+  assert.deepEqual(
+    faqOverlap,
+    [],
+    `cross-page FAQ overlap CER: ${faqOverlap.join(' · ')}`,
+  );
+}
+
+{
+  const faqOverlap = crossPageFaqOverlapIssues(
+    GEO_PAGE_CONTENT.filter((p) => p.citySlug === 'sant-cugat-del-valles'),
+  );
+  assert.deepEqual(
+    faqOverlap,
+    [],
+    `cross-page FAQ overlap SCV: ${faqOverlap.join(' · ')}`,
+  );
+}
+
+{
+  const faqOverlap = crossPageFaqOverlapIssues(
+    GEO_PAGE_CONTENT.filter((p) => p.citySlug === 'barbera-del-valles'),
+  );
+  assert.deepEqual(
+    faqOverlap,
+    [],
+    `cross-page FAQ overlap BDV: ${faqOverlap.join(' · ')}`,
+  );
+}
+
+{
   const bcnDistrictClones = districtNoteCloneIssues(
     GEO_PAGE_CONTENT.filter((p) => p.citySlug === 'barcelona'),
   );
@@ -860,6 +1133,109 @@ for (const page of GEO_PAGE_CONTENT) {
     crossCity,
     [],
     `BCN↔SAB city-swap overlap: ${crossCity.join(' · ')}`,
+  );
+
+  const wave1Leaves = [
+    'reformas-banos',
+    'locales-comerciales-retail',
+  ] as const;
+  const wave1Pairs = wave1Leaves.flatMap((slug) => {
+    const mir = GEO_PAGE_CONTENT.find(
+      (p) => p.citySlug === 'montcada-i-reixac' && p.serviceSlug === slug,
+    );
+    const bdv = GEO_PAGE_CONTENT.find(
+      (p) => p.citySlug === 'barbera-del-valles' && p.serviceSlug === slug,
+    );
+    const sab = GEO_PAGE_CONTENT.find(
+      (p) => p.citySlug === 'sabadell' && p.serviceSlug === slug,
+    );
+    const out: Array<{
+      serviceSlug: string;
+      cityA: string;
+      textA: string;
+      cityB: string;
+      textB: string;
+    }> = [];
+    if (mir && bdv) {
+      out.push({
+        serviceSlug: slug,
+        cityA: 'montcada-i-reixac',
+        textA: pageText(mir),
+        cityB: 'barbera-del-valles',
+        textB: pageText(bdv),
+      });
+    }
+    if (mir && sab) {
+      out.push({
+        serviceSlug: slug,
+        cityA: 'montcada-i-reixac',
+        textA: pageText(mir),
+        cityB: 'sabadell',
+        textB: pageText(sab),
+      });
+    }
+    if (bdv && sab) {
+      out.push({
+        serviceSlug: slug,
+        cityA: 'barbera-del-valles',
+        textA: pageText(bdv),
+        cityB: 'sabadell',
+        textB: pageText(sab),
+      });
+    }
+    return out;
+  });
+  const wave1Cross = crossCityLeafOverlapIssues(wave1Pairs, 0.55);
+  assert.deepEqual(
+    wave1Cross,
+    [],
+    `Wave1 city-swap overlap: ${wave1Cross.join(' · ')}`,
+  );
+
+  // Wave 2/3: residential leaves that used to city-swap — keep jaccard under threshold.
+  const wave23Leaves = ['reformas-integrales-pisos', 'reformas-banos'] as const;
+  const wave23Cities = [
+    'terrassa',
+    'badalona',
+    'cerdanyola-del-valles',
+    'sant-cugat-del-valles',
+  ] as const;
+  const wave23Pairs = wave23Leaves.flatMap((slug) => {
+    const pages = wave23Cities
+      .map((city) => {
+        const page = GEO_PAGE_CONTENT.find(
+          (p) => p.citySlug === city && p.serviceSlug === slug,
+        );
+        return page
+          ? { city, text: pageText(page) }
+          : null;
+      })
+      .filter((p): p is { city: string; text: string } => p !== null);
+    const out: Array<{
+      serviceSlug: string;
+      cityA: string;
+      textA: string;
+      cityB: string;
+      textB: string;
+    }> = [];
+    for (let i = 0; i < pages.length; i++) {
+      for (let j = i + 1; j < pages.length; j++) {
+        out.push({
+          serviceSlug: slug,
+          cityA: pages[i].city,
+          textA: pages[i].text,
+          cityB: pages[j].city,
+          textB: pages[j].text,
+        });
+      }
+    }
+    return out;
+  });
+  const wave23Cross = crossCityLeafOverlapIssues(wave23Pairs, 0.55);
+  assert.deepEqual(
+    wave23Cross,
+    [],
+    `Wave2/3 city-swap overlap: ${wave23Cross.join(' · ')}`,
   );
 }
 
@@ -1097,6 +1473,85 @@ assert.doesNotMatch(gavaFaq, /10 distritos/i);
 assert.doesNotMatch(gavaFaq, /ZBE/i);
 assert.match(sabFaq, /municipio/i);
 
+// Garraf hubs — city-distinct raise (not MVP ${city} swap)
+const vigCopy = {
+  slug: 'vilanova-i-la-geltru',
+  name: 'Vilanova i la Geltrú',
+  comarca: 'Garraf',
+};
+const sitCopy = {
+  slug: 'sitges',
+  name: 'Sitges',
+  comarca: 'Garraf',
+};
+const vigAbout = hubAboutText(vigCopy);
+const sitAbout = hubAboutText(sitCopy);
+assert.notEqual(vigAbout, sitAbout, 'Garraf about texts must differ');
+assert.match(vigAbout, /trama|plurifamiliar|comunicaci[oó] pr[eè]via/i);
+assert.match(sitAbout, /casco|urbanizaci[oó]n|Les Botigues|peque[nñ]a entidad/i);
+assert.notEqual(
+  hubHeroSubtitle(vigCopy),
+  hubHeroSubtitle(sitCopy),
+  'Garraf heroes must differ',
+);
+const vigFaq = hubFaqItems(vigCopy)
+  .flatMap((f) => [f.question, f.answer])
+  .join(' ');
+const sitFaq = hubFaqItems(sitCopy)
+  .flatMap((f) => [f.question, f.answer])
+  .join(' ');
+assert.doesNotMatch(vigFaq, /10 distritos|ZBE/i);
+assert.doesNotMatch(sitFaq, /10 distritos|ZBE/i);
+assert.match(vigFaq, /portal|escombro|trama/i);
+assert.match(sitFaq, /casco|urbanizaci[oó]n|Les Botigues/i);
+assert.notEqual(vigFaq, sitFaq, 'Garraf FAQs must differ');
+assert.match(hubLocalCuesSubtitle(vigCopy), /trama|escombro|comunicaci/i);
+assert.match(hubLocalCuesSubtitle(sitCopy), /parcela|residuos|peque[nñ]a entidad/i);
+assert.doesNotMatch(vigAbout, /Debajo,\s+el cat[aá]logo/i);
+assert.doesNotMatch(sitAbout, /Debajo,\s+el cat[aá]logo/i);
+assert.doesNotMatch(hubMetaDescription(vigCopy), /cuando aplica|si encaja/i);
+assert.doesNotMatch(hubMetaDescription(sitCopy), /cuando aplica|si encaja/i);
+assert.match(vigFaq, /vecinos|ruido|escombro/i);
+assert.match(sitFaq, /piso del casco|casa en urbanizaci/i);
+assert.ok(
+  LOCAL_ENTITIES.some((e) => e.id === 'vig-housing-pisos' && /82%|plurifamiliar/i.test(e.relationship)),
+  'Vilanova housing cites plurifamiliar share',
+);
+assert.ok(
+  LOCAL_ENTITIES.some(
+    (e) =>
+      e.id === 'sit-comunicacio-previa-obres-petita' &&
+      /peque[nñ]a entidad|tasa/i.test(e.relationship),
+  ),
+  'Sitges municipal keeps petita entitat angle',
+);
+assert.ok(
+  LOCAL_ENTITIES.some(
+    (e) =>
+      e.id === 'fp-integral-vilanova' &&
+      /Obramat|portal|vecinos/i.test(e.relationship) &&
+      !/documentados/i.test(e.relationship),
+  ),
+  'Vilanova first-party stays human, not a trade list stamp',
+);
+assert.match(
+  hubServiceTeaser('reformas-integrales-pisos', vigCopy),
+  /trama|ruido|escombro/i,
+);
+assert.match(
+  hubServiceTeaser('reformas-integrales-pisos', sitCopy),
+  /casco|urbanizaci/i,
+);
+assert.doesNotMatch(
+  hubServiceTeaser('reformas-cocinas', sitCopy),
+  /casco|urbanizaci/i,
+  'Sitges secondary teasers should not all repeat casco/urbanización',
+);
+assert.doesNotMatch(
+  hubServiceTeaser('reformas-integrales-pisos', vigCopy),
+  /Alcance por escrito y presupuesto cerrado para este tipo de obra/i,
+);
+
 assert.deepEqual(
   copyBalanceIssues(hubTrustFeatures('L\'Hospitalet de Llobregat')),
   [],
@@ -1183,7 +1638,7 @@ assert.notEqual(
   'Hospitalet and Terrassa catalog teasers differ by local angle',
 );
 assert.match(lhtIntegralesTeaser, /bloque denso/i);
-assert.match(terIntegralesTeaser, /CMOB|comunicaci/i);
+assert.match(terIntegralesTeaser, /comunicaci/i);
 for (const teaser of [bcnIntegralesTeaser, lhtIntegralesTeaser, terIntegralesTeaser]) {
   assert.deepEqual(
     collectBannedInStrings([teaser]),
@@ -1212,8 +1667,50 @@ assert.ok(
   'ruido covered in sections; prefer ZBE for type diversity',
 );
 
+{
+  const badAssabentat = LOCAL_ENTITIES.find((e) => e.id === 'bad-assabentat-obres');
+  assert.ok(badAssabentat?.displayName);
+  assert.equal(
+    entityDisplayName(badAssabentat!),
+    'Comunicación de obras menores — Badalona',
+  );
+  assert.doesNotMatch(entityDisplayName(badAssabentat!), /assabentat/i);
+
+  const jargonHero = /assabentat|CMOB|S-587|Assessor de tr[aà]mits|deixalleria/i;
+  for (const slug of [
+    'badalona',
+    'terrassa',
+    'cerdanyola-del-valles',
+    'sant-cugat-del-valles',
+    'montcada-i-reixac',
+    'barbera-del-valles',
+  ]) {
+    const city = getCityBySlug(slug)!;
+    const copy = { slug: city.slug, name: city.name, comarca: city.comarca };
+    assert.doesNotMatch(
+      hubHeroSubtitle(copy),
+      jargonHero,
+      `hub hero jargon dump: ${slug}`,
+    );
+    assert.doesNotMatch(
+      hubMetaDescription(copy),
+      jargonHero,
+      `hub meta jargon dump: ${slug}`,
+    );
+    assert.doesNotMatch(
+      hubLocalCuesSubtitle(copy),
+      jargonHero,
+      `hub local-cues jargon dump: ${slug}`,
+    );
+  }
+}
+
 for (const entity of LOCAL_ENTITIES) {
-  const banned = collectBannedInStrings([entity.name, entity.relationship]);
+  const banned = collectBannedInStrings([
+    entity.name,
+    entity.displayName ?? '',
+    entity.relationship,
+  ]);
   assert.deepEqual(
     banned,
     [],

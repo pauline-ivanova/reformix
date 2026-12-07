@@ -6,6 +6,7 @@ import { generateStandardMetadata } from '@/lib/metadata-utils';
 import { buildGeoServiceJsonLd } from '@/lib/schema/zonas';
 import {
   cityGeoMeta,
+  entityDisplayName,
   getAllLandingCells,
   getGeoServicePageModel,
   getGeoStatus,
@@ -75,10 +76,18 @@ export default async function GeoServicePage({ params }: PageProps) {
     faq: content?.faq,
   });
 
+  const viewModel = {
+    ...model,
+    entities: model.entities.map((entity) => ({
+      ...entity,
+      name: entityDisplayName(entity),
+    })),
+  };
+
   return (
     <>
       <JsonLd data={geoSchema} />
-      <GeoServiceView model={model} />
+      <GeoServiceView model={viewModel} />
     </>
   );
 }

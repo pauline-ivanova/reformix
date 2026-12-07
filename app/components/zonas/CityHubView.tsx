@@ -29,6 +29,7 @@ import {
   LEAF_SERVICE_GROUP_LABELS,
   LEAF_SERVICE_GROUP_ORDER,
   MIN_PROYECTOS_SECTION,
+  entityDisplayName,
   groupHubServicesForDisplay,
 } from '@/lib/zonas';
 import { hubProjectsSubtitle, hubTrustFeatures } from '@/lib/zonas/geo-ui-copy';
@@ -100,7 +101,12 @@ type Props = {
  * Funnel: hero → trust → about → services → districts → proyectos → local cues → FAQ → CTA.
  */
 export default function CityHubView({ model }: Props) {
-  const { city, services, entities, districts, proyectos } = model;
+  const { city, services, districts, proyectos } = model;
+  // Prefer Spanish card titles in HTML + RSC payload (official Catalan stays in registry).
+  const entities = model.entities.map((entity) => ({
+    ...entity,
+    name: entityDisplayName(entity),
+  }));
   const contactHref = HUB_CONTACT_HREF;
   const copyCity = {
     slug: city.slug,
@@ -241,7 +247,11 @@ export default function CityHubView({ model }: Props) {
                 Condiciones de obra en {city.name}
               </h2>
               <p className="text-lg text-brand-text-body">
-                {hubLocalCuesSubtitle()}
+                {hubLocalCuesSubtitle({
+                  slug: city.slug,
+                  name: city.name,
+                  comarca: city.comarca,
+                })}
               </p>
             </div>
             <div

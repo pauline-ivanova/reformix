@@ -1,6 +1,6 @@
 import Hero from '@/app/components/blocks/Hero';
 import CTA from '@/app/components/blocks/CTA';
-import ProjectCard from '@/app/components/blocks/ProjectCard';
+import ProjectsIndexGrid from '@/app/components/blocks/ProjectsIndexGrid';
 import JsonLd from '@/app/components/common/JsonLd';
 import { Metadata } from 'next';
 import { generateStandardMetadata } from '@/lib/metadata-utils';
@@ -59,23 +59,11 @@ export default function ProyectosIndexPage() {
               Obras que explican cómo trabajamos
             </h2>
             <p className="text-brand-text-body text-base md:text-lg leading-relaxed">
-              Cada proyecto resume el problema de partida, la solución técnica y el acabado final.
-              Úsalos como referencia si estás valorando una{' '}
-              <a
-                href="/rehabilitacion-casas"
-                className="text-brand-primary font-medium underline underline-offset-2"
-              >
-                rehabilitación de casa
-              </a>{' '}
-              o una intervención de fachada en Barcelona, Vallès Occidental o el Baix Llobregat.
+              Cada obra muestra de dónde partimos, cómo lo resolvimos y cómo quedó.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-5 lg:gap-6">
-            {projects.map((project) => (
-              <ProjectCard key={project.slug} project={project} />
-            ))}
-          </div>
+          <ProjectsIndexGrid projects={projects} />
         </div>
       </section>
 

@@ -40,6 +40,11 @@ export function isPublishableEntity(entity: LocalEntity): boolean {
   );
 }
 
+/** Buyer-facing card title (Spanish gloss when official name stays Catalan). */
+export function entityDisplayName(entity: LocalEntity): string {
+  return entity.displayName?.trim() || entity.name;
+}
+
 /** D5: omit surfaces → geo only (keeps hubs free of retail catalogs). */
 export function entitySurfaces(entity: LocalEntity): LocalEntitySurface[] {
   return entity.surfaces?.length ? entity.surfaces : ['geo'];

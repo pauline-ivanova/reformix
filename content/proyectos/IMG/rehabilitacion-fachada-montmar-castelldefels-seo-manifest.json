@@ -1,0 +1,65 @@
+[
+  {
+    "src": "/images/proyectos/rehabilitacion-fachada-montmar-castelldefels/antes-01-patio-pintura-suelta.webp",
+    "file": "antes-01-patio-pintura-suelta.webp",
+    "phase": "antes",
+    "title": "antes 01 patio pintura suelta",
+    "source": "fachada casteldefels/IMG_20210209_095640.jpg"
+  },
+  {
+    "src": "/images/proyectos/rehabilitacion-fachada-montmar-castelldefels/antes-02-escalera-exterior.webp",
+    "file": "antes-02-escalera-exterior.webp",
+    "phase": "antes",
+    "title": "antes 02 escalera exterior",
+    "source": "fachada casteldefels/IMG_20210209_095658.jpg"
+  },
+  {
+    "src": "/images/proyectos/rehabilitacion-fachada-montmar-castelldefels/proceso-01-enfoscado-mortero.webp",
+    "file": "proceso-01-enfoscado-mortero.webp",
+    "phase": "proceso",
+    "title": "proceso 01 enfoscado mortero",
+    "source": "fachada casteldefels/IMG_20210216_145717.jpg"
+  },
+  {
+    "src": "/images/proyectos/rehabilitacion-fachada-montmar-castelldefels/proceso-02-saneado-pared.webp",
+    "file": "proceso-02-saneado-pared.webp",
+    "phase": "proceso",
+    "title": "proceso 02 saneado pared",
+    "source": "fachada casteldefels/IMG_20210226_164345.jpg"
+  },
+  {
+    "src": "/images/proyectos/rehabilitacion-fachada-montmar-castelldefels/proceso-03-escalera-blanca.webp",
+    "file": "proceso-03-escalera-blanca.webp",
+    "phase": "proceso",
+    "title": "proceso 03 escalera blanca",
+    "source": "fachada casteldefels/IMG_20210329_200648.jpg"
+  },
+  {
+    "src": "/images/proyectos/rehabilitacion-fachada-montmar-castelldefels/proceso-04-piedra-zocalo.webp",
+    "file": "proceso-04-piedra-zocalo.webp",
+    "phase": "proceso",
+    "title": "proceso 04 piedra zocalo",
+    "source": "fachada casteldefels/IMG_20210511_112519.jpg"
+  },
+  {
+    "src": "/images/proyectos/rehabilitacion-fachada-montmar-castelldefels/despues-01-fachada-piedra.webp",
+    "file": "despues-01-fachada-piedra.webp",
+    "phase": "despues",
+    "title": "despues 01 fachada piedra",
+    "source": "fachada casteldefels/IMG_20210515_134635.jpg"
+  },
+  {
+    "src": "/images/proyectos/rehabilitacion-fachada-montmar-castelldefels/despues-02-pasillo-acabado.webp",
+    "file": "despues-02-pasillo-acabado.webp",
+    "phase": "despues",
+    "title": "despues 02 pasillo acabado",
+    "source": "fachada casteldefels/IMG_20210515_134711.jpg"
+  },
+  {
+    "src": "/images/proyectos/rehabilitacion-fachada-montmar-castelldefels/despues-03-barandilla-patio.webp",
+    "file": "despues-03-barandilla-patio.webp",
+    "phase": "despues",
+    "title": "despues 03 barandilla patio",
+    "source": "fachada casteldefels/IMG_20210525_174325.jpg"
+  }
+]

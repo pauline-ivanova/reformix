@@ -9,6 +9,10 @@ export const CITY_GROUPS: CityGroup[] = [
     id: 'valles-occidental',
     title: 'Vallès Occidental',
   },
+  {
+    id: 'garraf',
+    title: 'Garraf',
+  },
 ];
 
 /**
@@ -210,13 +214,56 @@ export const CITIES: City[] = [
     groupId: 'valles-occidental',
     comarca: 'Vallès Occidental',
   },
+  // Garraf
+  {
+    slug: 'vilanova-i-la-geltru',
+    name: 'Vilanova i la Geltrú',
+    groupId: 'garraf',
+    comarca: 'Garraf',
+  },
+  {
+    slug: 'sitges',
+    name: 'Sitges',
+    groupId: 'garraf',
+    comarca: 'Garraf',
+  },
 ];
 
 const BY_SLUG = new Map(CITIES.map((c) => [c.slug, c]));
 const BY_NAME = new Map(CITIES.map((c) => [c.name, c]));
 
-/** Cities with full geo-service landings in phase 1. */
+/** Cities with full geo-service landings (every leaf → `landing`). */
 export const GEO_LANDING_CITY_SLUGS = ['barcelona', 'sabadell'] as const;
+
+/**
+ * Selective city×leaf landings (G5 Wave 1+).
+ * Not a full-city matrix — only these cells are `landing`; other leaves stay `covered`.
+ * Wave 1: docs/local-landings/wave1-g5-montcada-barbera.md
+ * Wave 2: docs/local-landings/wave2-g5-terrassa-badalona.md
+ * Wave 3: docs/local-landings/wave3-g5-cerdanyola-sant-cugat.md
+ */
+export const GEO_SELECTIVE_LANDINGS = [
+  { citySlug: 'montcada-i-reixac', serviceSlug: 'reformas-banos' },
+  { citySlug: 'montcada-i-reixac', serviceSlug: 'reformas-cocinas' },
+  { citySlug: 'montcada-i-reixac', serviceSlug: 'reformas-integrales-pisos' },
+  { citySlug: 'montcada-i-reixac', serviceSlug: 'locales-comerciales-retail' },
+  { citySlug: 'barbera-del-valles', serviceSlug: 'reformas-banos' },
+  { citySlug: 'barbera-del-valles', serviceSlug: 'locales-comerciales-retail' },
+  { citySlug: 'terrassa', serviceSlug: 'reformas-integrales-pisos' },
+  { citySlug: 'terrassa', serviceSlug: 'reformas-cocinas' },
+  { citySlug: 'terrassa', serviceSlug: 'reformas-banos' },
+  { citySlug: 'terrassa', serviceSlug: 'pladur' },
+  { citySlug: 'badalona', serviceSlug: 'reformas-integrales-pisos' },
+  { citySlug: 'badalona', serviceSlug: 'reformas-cocinas' },
+  { citySlug: 'badalona', serviceSlug: 'reformas-banos' },
+  { citySlug: 'badalona', serviceSlug: 'reformas-oficinas' },
+  { citySlug: 'cerdanyola-del-valles', serviceSlug: 'reformas-banos' },
+  { citySlug: 'cerdanyola-del-valles', serviceSlug: 'reformas-cocinas' },
+  { citySlug: 'cerdanyola-del-valles', serviceSlug: 'reformas-integrales-pisos' },
+  { citySlug: 'cerdanyola-del-valles', serviceSlug: 'reformas-oficinas' },
+  { citySlug: 'sant-cugat-del-valles', serviceSlug: 'reformas-integrales-pisos' },
+  { citySlug: 'sant-cugat-del-valles', serviceSlug: 'reformas-banos' },
+] as const;
 
 export function getCityBySlug(slug: string): City | undefined {
   return BY_SLUG.get(slug);

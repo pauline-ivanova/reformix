@@ -529,7 +529,7 @@ export const GEO_PAGE_CONTENT_SABADELL: GeoPageContent[] = [
   {
     citySlug: 'sabadell',
     serviceSlug: 'reformas-habitaciones',
-    metaTitle: 'Reformas de habitaciones en Sabadell | Reformix',
+    metaTitle: 'Reformas de habitaciones en Sabadell | Dormitorios',
     metaDescription:
       'Reforma de habitaciones y dormitorios en Sabadell: suelos, armarios, iluminación y pintura con presupuesto desglosado y alcance escrito antes de empezar.',
     intro: [

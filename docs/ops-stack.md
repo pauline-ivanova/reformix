@@ -141,7 +141,7 @@ Owner-чеклист консолей: [`phase-b-owner.md`](./phase-b-owner.md).
 
 ### Phase D — Lead signals без PostHog
 
-- [x] **GA4 events** (consent-gated): `cta_click` · `form_start` · `form_submit` · `form_error` · dim `service` / `page_path` (`lib/ga4.ts` + `CtaLink` + `ContactForm`)
+- [x] **GA4 events** (consent-gated): `cta_click` · `phone_click` · `whatsapp_click` · `form_start` · `form_submit` · `form_error` · dim `service` / `page_path` (`lib/ga4.ts` + `CtaLink` + `TrackedContactLink` + `ContactForm`)
 - [x] **SPA pageviews** при клиентской навигации (`GaPageViews`)
 - [x] Explorations в GA4 UI: **Lead funnel** — `page_view` → `cta_click` → `form_start` → `form_submit` (property `p553889600`)
 - [x] Key events в GA4 UI: **`form_submit`** отмечен как key event (property `p553889600`)

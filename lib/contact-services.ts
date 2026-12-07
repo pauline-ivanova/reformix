@@ -3,7 +3,7 @@
 import {
   ALCANCE_MONTAJE_URL,
   getLiveAlcanceEntry,
-} from './alcance-registry';
+} from './alcance-registry.ts';
 
 export { ALCANCE_MONTAJE_URL, getLiveAlcanceEntry };
 
@@ -195,15 +195,31 @@ export function withContactServiceDonor(
   return `${base}${sep}service=${encodeURIComponent(service)}${hash}`;
 }
 
-export function buildMontajeEmailReplyText(fullName: string): string {
+/** Suggested reply text with live alcance questionnaire link. */
+export function buildAlcanceEmailReplyText(
+  fullName: string,
+  service?: string | null,
+): string {
+  const entry = getLiveAlcanceEntry(normalizeContactService(service));
   const first = firstNameFromFullName(fullName) || 'hola';
+  if (!entry) {
+    return [
+      `Hola ${first},`,
+      '',
+      'Gracias por escribirnos. Te respondemos en breve.',
+      '',
+      'Un saludo,',
+      'Irina',
+      'Reformix Barcelona',
+    ].join('\n');
+  }
   return [
     `Hola ${first},`,
     '',
-    'Gracias por escribirnos. Para preparar un presupuesto cerrado de montaje de muebles y cocinas, necesitamos unos datos del proyecto.',
+    `Gracias por escribirnos. Para preparar un presupuesto cerrado de ${entry.label.toLowerCase()}, necesitamos unos datos del proyecto.`,
     '',
     'Puedes completar este breve cuestionario (unos minutos):',
-    ALCANCE_MONTAJE_URL,
+    entry.url,
     '',
     'Un saludo,',
     'Irina',
@@ -211,15 +227,23 @@ export function buildMontajeEmailReplyText(fullName: string): string {
   ].join('\n');
 }
 
-export function buildMontajeWhatsAppPrefill(fullName: string): string {
+export function buildAlcanceWhatsAppPrefill(
+  fullName: string,
+  service?: string | null,
+): string {
+  const entry = getLiveAlcanceEntry(normalizeContactService(service));
   const first = firstNameFromFullName(fullName) || 'hola';
-  return `Hola ${first}, soy Irina de Reformix. Para el presupuesto de montaje, ¿puedes completar este cuestionario? ${ALCANCE_MONTAJE_URL} ¡Gracias!`;
+  if (!entry) {
+    return `Hola ${first}, soy Irina de Reformix. Gracias por tu consulta — te respondemos en breve.`;
+  }
+  return `Hola ${first}, soy Irina de Reformix. Para el presupuesto de ${entry.label.toLowerCase()}, ¿puedes completar este cuestionario? ${entry.url} ¡Gracias!`;
 }
 
 /** wa.me to the lead's phone with prefilled questionnaire ask. */
-export function buildMontajeWhatsAppUrl(
+export function buildAlcanceWhatsAppUrl(
   phone: string,
   fullName: string,
+  service?: string | null,
 ): string | null {
   const cleaned = phone.trim().replace(/[\s\-().]/g, '');
   let digits = cleaned.startsWith('+') ? cleaned.slice(1) : cleaned;
@@ -228,8 +252,21 @@ export function buildMontajeWhatsAppUrl(
   if (!cleaned.startsWith('+') && digits.length === 9 && /^[679]/.test(digits)) {
     digits = `34${digits}`;
   }
-  const text = buildMontajeWhatsAppPrefill(fullName);
+  const text = buildAlcanceWhatsAppPrefill(fullName, service);
   return `https://wa.me/${digits}?text=${encodeURIComponent(text)}`;
+}
+
+/** @deprecated Prefer buildAlcanceEmailReplyText */
+export function buildMontajeEmailReplyText(fullName: string): string {
+  return buildAlcanceEmailReplyText(fullName, MONTAJE_SERVICE);
+}
+
+/** @deprecated Prefer buildAlcanceWhatsAppUrl */
+export function buildMontajeWhatsAppUrl(
+  phone: string,
+  fullName: string,
+): string | null {
+  return buildAlcanceWhatsAppUrl(phone, fullName, MONTAJE_SERVICE);
 }
 
 /** Client-friendly subject so Reply keeps a natural thread for the lead. */
@@ -249,12 +286,16 @@ function escapeHtml(value: string): string {
 }
 
 /** Client-safe HTML block for admin contact email (may be quoted on Reply). */
-export function buildMontajeContactEmailBlock(input: {
+export function buildAlcanceContactEmailBlock(input: {
   name: string;
   phone: string;
+  service?: string | null;
 }): string {
-  const replyText = buildMontajeEmailReplyText(input.name);
-  const waUrl = buildMontajeWhatsAppUrl(input.phone, input.name);
+  const entry = getLiveAlcanceEntry(normalizeContactService(input.service));
+  if (!entry) return '';
+
+  const replyText = buildAlcanceEmailReplyText(input.name, entry.slug);
+  const waUrl = buildAlcanceWhatsAppUrl(input.phone, input.name, entry.slug);
   const waButton = waUrl
     ? `<p style="margin:16px 0 8px;">
         <a href="${escapeHtml(waUrl)}"
@@ -267,12 +308,12 @@ export function buildMontajeContactEmailBlock(input: {
   return `
     <div style="margin-top:24px;border:1px solid #d1fae5;border-radius:8px;background:#ecfdf5;padding:16px;">
       <p style="margin:0 0 8px;font-weight:700;color:#065f46;">
-        Montaje de muebles y cocinas — siguiente paso
+        ${escapeHtml(entry.label)} — siguiente paso
       </p>
       <p style="margin:0 0 12px;font-size:13px;color:#047857;">
         Cuestionario:
-        <a href="${escapeHtml(ALCANCE_MONTAJE_URL)}" style="color:#047857;font-weight:600;">
-          ${escapeHtml(ALCANCE_MONTAJE_URL)}
+        <a href="${escapeHtml(entry.url)}" style="color:#047857;font-weight:600;">
+          ${escapeHtml(entry.url)}
         </a>
       </p>
       ${waButton}
@@ -284,16 +325,20 @@ export function buildMontajeContactEmailBlock(input: {
   `.trim();
 }
 
-/** Telegram HTML follow-up for montaje leads. */
-export function buildMontajeContactTelegramHtml(input: {
+/** Telegram HTML follow-up for leads with a live alcance questionnaire. */
+export function buildAlcanceContactTelegramHtml(input: {
   name: string;
   phone: string;
+  service?: string | null;
 }): string {
-  const replyText = escapeHtml(buildMontajeEmailReplyText(input.name));
-  const waUrl = buildMontajeWhatsAppUrl(input.phone, input.name);
+  const entry = getLiveAlcanceEntry(normalizeContactService(input.service));
+  if (!entry) return '';
+
+  const replyText = escapeHtml(buildAlcanceEmailReplyText(input.name, entry.slug));
+  const waUrl = buildAlcanceWhatsAppUrl(input.phone, input.name, entry.slug);
   const parts = [
-    '<b>Montaje de muebles y cocinas — siguiente paso</b>',
-    `Cuestionario: <a href="${escapeHtml(ALCANCE_MONTAJE_URL)}">abrir cuestionario</a>`,
+    `<b>${escapeHtml(entry.label)} — siguiente paso</b>`,
+    `Cuestionario: <a href="${escapeHtml(entry.url)}">abrir cuestionario</a>`,
   ];
   if (waUrl) {
     parts.push(
@@ -304,4 +349,28 @@ export function buildMontajeContactTelegramHtml(input: {
   parts.push('<b>Texto sugerido (email, mismo hilo)</b>');
   parts.push(replyText);
   return parts.join('\n');
+}
+
+/** @deprecated Prefer buildAlcanceContactEmailBlock */
+export function buildMontajeContactEmailBlock(input: {
+  name: string;
+  phone: string;
+  service?: string | null;
+}): string {
+  return buildAlcanceContactEmailBlock({
+    ...input,
+    service: input.service ?? MONTAJE_SERVICE,
+  });
+}
+
+/** @deprecated Prefer buildAlcanceContactTelegramHtml */
+export function buildMontajeContactTelegramHtml(input: {
+  name: string;
+  phone: string;
+  service?: string | null;
+}): string {
+  return buildAlcanceContactTelegramHtml({
+    ...input,
+    service: input.service ?? MONTAJE_SERVICE,
+  });
 }

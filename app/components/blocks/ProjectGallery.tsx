@@ -12,7 +12,7 @@ const phaseLabel: Record<ProjectImagePhase, string> = {
 };
 
 /** Bump when re-baking watermarks so next/image + browser drop stale files. */
-const GALLERY_IMG_V = 'wm-20261129e';
+const GALLERY_IMG_V = 'wm-20261206b';
 
 function gallerySrc(src: string) {
   const join = src.includes('?') ? '&' : '?';

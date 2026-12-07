@@ -1,6 +1,11 @@
 import type { LocalEntity } from './types';
 import { BCN_ENTITY_ANGLES } from './entities-angles-barcelona';
 import { SAB_ENTITY_ANGLES } from './entities-angles-sabadell';
+import { WAVE1_ENTITY_ANGLES } from './entities-angles-montcada-barbera';
+import { TER_ENTITY_ANGLES } from './entities-angles-terrassa';
+import { BAD_ENTITY_ANGLES } from './entities-angles-badalona';
+import { CER_ENTITY_ANGLES } from './entities-angles-cerdanyola';
+import { SCV_ENTITY_ANGLES } from './entities-angles-sant-cugat';
 import { D6_LIGHT_ENTITIES } from './entities-data-d6';
 
 /**
@@ -9,6 +14,10 @@ import { D6_LIGHT_ENTITIES } from './entities-data-d6';
  * D6 light hubs: entities-data-d6.ts
  * BCN geo leaf angles: entities-angles-barcelona.ts
  * SAB geo leaf angles: entities-angles-sabadell.ts
+ * Terrassa Wave 2: entities-angles-terrassa.ts
+ * Badalona Wave 2: entities-angles-badalona.ts
+ * Cerdanyola Wave 3: entities-angles-cerdanyola.ts
+ * Sant Cugat Wave 3: entities-angles-sant-cugat.ts
  */
 
 function withCityAngles(
@@ -751,18 +760,20 @@ const CORE_ENTITIES: LocalEntity[] = [
   {
     id: 'bad-assabentat-obres',
     name: 'Comunicació d’obres menors (assabentat) — Badalona',
+    displayName: 'Comunicación de obras menores — Badalona',
     type: 'municipal',
     citySlug: 'badalona',
     relatedServices: [
       'reformas-integrales-pisos',
       'reformas-banos',
       'reformas-cocinas',
+      'reformas-oficinas',
       'pintura-interior',
     ],
     relationship:
-      'Para reformas interiores sin cambio de distribución, estructura ni fachada, Badalona usa régimen de assabentat/comunicación. Encajamos el alcance al trámite municipal antes de calendarizar obra.',
+      'Para reformas interiores sin cambio de distribución, estructura ni fachada, Badalona usa el régimen de obras menores (comunicación). Encajamos el alcance al trámite municipal antes de calendarizar obra.',
     source: 'https://www.badalona.cat/ca/serveis-ajuntament/llicencies-dobres-i-activitats/llicencies-dobres',
-    verifiedAt: '2026-11-17',
+    verifiedAt: '2026-12-06',
     surfaces: ['hub', 'geo'],
     url: 'https://www.badalona.cat/ca/serveis-ajuntament/llicencies-dobres-i-activitats/llicencies-dobres',
   },
@@ -830,6 +841,7 @@ const CORE_ENTITIES: LocalEntity[] = [
       'reformas-integrales-pisos',
       'reformas-cocinas',
       'reformas-banos',
+      'reformas-oficinas',
       'rehabilitacion-casas',
       'fontaneria',
       'pintura-interior',
@@ -837,25 +849,28 @@ const CORE_ENTITIES: LocalEntity[] = [
     relationship:
       'Badalona mezcla pisos de trama consolidada con vivienda en pendiente hacia Collserola. Eso marca acceso de furgoneta, subida de material y si el encargo es redistribución de piso o rehabilitación de casa.',
     source: 'https://www.badalona.cat/',
-    verifiedAt: '2026-11-21',
+    verifiedAt: '2026-12-06',
     surfaces: ['hub', 'geo'],
-    notes: 'Housing tipología for hub Condiciones ≥2; IKEA stays geo-only.',
+    notes:
+      'Housing tipología for hub Condiciones ≥2; also offices in trama for Wave 2; IKEA stays geo-only.',
   },
   {
     id: 'ter-comunicacio-obres',
     name: "Comunicació prèvia d'obres (CMOB) — Terrassa",
+    displayName: 'Comunicación previa de obras — Terrassa',
     type: 'municipal',
     citySlug: 'terrassa',
     relatedServices: [
       'reformas-integrales-pisos',
       'reformas-banos',
       'reformas-cocinas',
+      'pladur',
       'pintura-interior',
     ],
     relationship:
-      'En Terrassa, muchas intervenciones en vivienda sin cambio de distribución pasan por comunicació prèvia (CMOB). Lo usamos para fijar documentación y plazos antes de la visita.',
+      'En Terrassa, muchas obras interiores sin cambio de distribución ni tabiques de pladur van por comunicación previa municipal. Lo usamos para fijar documentación y plazos antes de la visita — sin dar el régimen por hecho.',
     source: 'https://aoberta.terrassa.cat/tramits/fitxa.jsp?id=1501',
-    verifiedAt: '2026-11-17',
+    verifiedAt: '2026-12-06',
     surfaces: ['hub', 'geo'],
     url: 'https://aoberta.terrassa.cat/tramits/fitxa.jsp?id=1501',
   },
@@ -869,13 +884,14 @@ const CORE_ENTITIES: LocalEntity[] = [
       'rehabilitacion-casas',
       'reformas-cocinas',
       'reformas-banos',
+      'pladur',
       'reformas-salones',
       'aislamiento-termico-acustico',
     ],
     relationship:
       'Terrassa combina pisos de bloque consolidado con casas y adosados en el Vallès. Condiciona si el encargo es redistribución de piso o rehabilitación de casa, y cómo entran materiales y residuos.',
     source: 'https://www.terrassa.cat/',
-    verifiedAt: '2026-11-21',
+    verifiedAt: '2026-12-06',
     surfaces: ['hub', 'geo'],
     notes: 'Housing tipología for hub Condiciones ≥2 alongside CMOB municipal.',
   },
@@ -893,13 +909,102 @@ const CORE_ENTITIES: LocalEntity[] = [
     surfaces: ['hub', 'geo'],
     url: '/proyectos/rehabilitacion-fachada-castelldefels-casa-familiar',
   },
+  {
+    id: 'fp-alicatado-escaleras-montmar',
+    name: 'Alicatado exterior de escaleras — Montmar, Castelldefels',
+    type: 'first-party',
+    citySlug: 'castelldefels',
+    relatedServices: ['alicatado', 'albanileria'],
+    relationship:
+      'Obra Reformix en Montmar (Castelldefels): escaleras y plataformas exteriores con solera a pendiente y remates a piedra documentados.',
+    source:
+      'https://www.reformix.barcelona/proyectos/alicatado-exterior-escaleras-montmar-castelldefels',
+    verifiedAt: '2026-12-06',
+    surfaces: ['hub', 'geo'],
+    url: '/proyectos/alicatado-exterior-escaleras-montmar-castelldefels',
+  },
+  {
+    id: 'fp-alicatado-patron-montmar',
+    name: 'Alicatado exterior con patrón — Montmar, Castelldefels',
+    type: 'first-party',
+    citySlug: 'castelldefels',
+    relatedServices: ['alicatado', 'albanileria'],
+    relationship:
+      'Patio en Montmar con patrón cerámico de varios formatos en suelo y paredes, incluida la zona de barbacoa — alicatado exterior documentado.',
+    source:
+      'https://www.reformix.barcelona/proyectos/alicatado-exterior-patron-ceramico-montmar-castelldefels',
+    verifiedAt: '2026-12-06',
+    surfaces: ['hub', 'geo'],
+    url: '/proyectos/alicatado-exterior-patron-ceramico-montmar-castelldefels',
+  },
+  {
+    id: 'fp-fachada-montmar',
+    name: 'Rehabilitación de fachada de patio — Montmar, Castelldefels',
+    type: 'first-party',
+    citySlug: 'castelldefels',
+    relatedServices: ['rehabilitacion-casas', 'albanileria'],
+    relationship:
+      'Fachada de patio en Montmar: saneado, pintura rugosa y zócalo de piedra documentados — distinto de una fachada alta con andamio.',
+    source:
+      'https://www.reformix.barcelona/proyectos/rehabilitacion-fachada-montmar-castelldefels',
+    verifiedAt: '2026-12-06',
+    surfaces: ['hub', 'geo'],
+    url: '/proyectos/rehabilitacion-fachada-montmar-castelldefels',
+  },
+  {
+    id: 'fp-cocina-ikea-cornella',
+    name: 'Reforma de cocina IKEA — Cornellà de Llobregat',
+    type: 'first-party',
+    citySlug: 'cornella-de-llobregat',
+    relatedServices: [
+      'reformas-cocinas',
+      'montaje-muebles-cocinas',
+      'pladur',
+      'alicatado',
+    ],
+    relationship:
+      'Cocina IKEA en Cornellà con Pladur, alicatado de cocción y pasillo de lavadora: instalaciones y montaje documentados en el Baix Llobregat.',
+    source:
+      'https://www.reformix.barcelona/proyectos/reforma-cocina-ikea-cornella-de-llobregat',
+    verifiedAt: '2026-12-06',
+    surfaces: ['hub', 'geo'],
+    url: '/proyectos/reforma-cocina-ikea-cornella-de-llobregat',
+  },
+  {
+    id: 'fp-integral-vilanova',
+    name: 'Reforma integral de piso — Vilanova i la Geltrú',
+    type: 'first-party',
+    citySlug: 'vilanova-i-la-geltru',
+    relatedServices: [
+      'reformas-integrales-pisos',
+      'reformas-banos',
+      'reformas-cocinas',
+      'pintura-interior',
+    ],
+    relationship:
+      'Integral en un piso de Vilanova: cocina Obramat, baño e instalaciones con vecinos y portal reales del Garraf.',
+    source:
+      'https://www.reformix.barcelona/proyectos/reforma-integral-piso-vilanova-i-la-geltru',
+    verifiedAt: '2026-12-06',
+    surfaces: ['hub', 'geo'],
+    url: '/proyectos/reforma-integral-piso-vilanova-i-la-geltru',
+  },
 ];
 
 export const LOCAL_ENTITIES: LocalEntity[] = [
-  ...CORE_ENTITIES.map((e) =>
-    e.citySlug === 'sabadell'
-      ? withCityAngles(e, SAB_ENTITY_ANGLES)
-      : withCityAngles(e, BCN_ENTITY_ANGLES),
+  ...CORE_ENTITIES.map((e) => {
+    if (e.citySlug === 'sabadell') return withCityAngles(e, SAB_ENTITY_ANGLES);
+    if (e.citySlug === 'terrassa') return withCityAngles(e, TER_ENTITY_ANGLES);
+    if (e.citySlug === 'badalona') return withCityAngles(e, BAD_ENTITY_ANGLES);
+    return withCityAngles(e, BCN_ENTITY_ANGLES);
+  }),
+  ...D6_LIGHT_ENTITIES.map((e) =>
+    withCityAngles(e, {
+      ...WAVE1_ENTITY_ANGLES,
+      ...TER_ENTITY_ANGLES,
+      ...BAD_ENTITY_ANGLES,
+      ...CER_ENTITY_ANGLES,
+      ...SCV_ENTITY_ANGLES,
+    }),
   ),
-  ...D6_LIGHT_ENTITIES,
 ];

@@ -105,4 +105,14 @@ describe('montaje notify copy', () => {
     assert.match(html, /Hola Juliana,/);
     assert.match(html, /alcance-proyecto\/montaje-muebles-cocinas/);
   });
+
+  it('attaches live cuestionario CTA for non-montaje leaf services', () => {
+    const html = buildMontajeContactEmailBlock({
+      name: 'Raquel Pérez',
+      phone: '674610599',
+      service: 'reformas-cocinas',
+    });
+    assert.match(html, /Reformas de cocinas — siguiente paso/);
+    assert.match(html, /alcance-proyecto\/reformas-cocinas/);
+  });
 });

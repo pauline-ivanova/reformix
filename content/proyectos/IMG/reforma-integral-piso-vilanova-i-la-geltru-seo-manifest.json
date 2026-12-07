@@ -1,0 +1,65 @@
+[
+  {
+    "src": "/images/proyectos/reforma-integral-piso-vilanova-i-la-geltru/antes-01-demolicion-tabiques.webp",
+    "file": "antes-01-demolicion-tabiques.webp",
+    "phase": "antes",
+    "title": "antes 01 demolicion tabiques",
+    "source": "Vilanova y la geltru/IMG_20210820_132530.jpg"
+  },
+  {
+    "src": "/images/proyectos/reforma-integral-piso-vilanova-i-la-geltru/proceso-01-derribo-ladrillo.webp",
+    "file": "proceso-01-derribo-ladrillo.webp",
+    "phase": "proceso",
+    "title": "proceso 01 derribo ladrillo",
+    "source": "Vilanova y la geltru/IMG_20210904_112724.jpg"
+  },
+  {
+    "src": "/images/proyectos/reforma-integral-piso-vilanova-i-la-geltru/proceso-02-fontaneria-bano.webp",
+    "file": "proceso-02-fontaneria-bano.webp",
+    "phase": "proceso",
+    "title": "proceso 02 fontaneria bano",
+    "source": "Vilanova y la geltru/IMG_20211009_194715.jpg"
+  },
+  {
+    "src": "/images/proyectos/reforma-integral-piso-vilanova-i-la-geltru/proceso-03-ducha-alicatado.webp",
+    "file": "proceso-03-ducha-alicatado.webp",
+    "phase": "proceso",
+    "title": "proceso 03 ducha alicatado",
+    "source": "Vilanova y la geltru/IMG_20211028_171102.jpg"
+  },
+  {
+    "src": "/images/proyectos/reforma-integral-piso-vilanova-i-la-geltru/proceso-04-suelos-estancias.webp",
+    "file": "proceso-04-suelos-estancias.webp",
+    "phase": "proceso",
+    "title": "proceso 04 suelos estancias",
+    "source": "Vilanova y la geltru/IMG_20211103_172628.jpg"
+  },
+  {
+    "src": "/images/proyectos/reforma-integral-piso-vilanova-i-la-geltru/despues-01-salon.webp",
+    "file": "despues-01-salon.webp",
+    "phase": "despues",
+    "title": "despues 01 salon",
+    "source": "Vilanova y la geltru/IMG_20211116_232315.jpg"
+  },
+  {
+    "src": "/images/proyectos/reforma-integral-piso-vilanova-i-la-geltru/despues-02-cocina-obramat.webp",
+    "file": "despues-02-cocina-obramat.webp",
+    "phase": "despues",
+    "title": "despues 02 cocina obramat",
+    "source": "Vilanova y la geltru/IMG_20211116_232403.jpg"
+  },
+  {
+    "src": "/images/proyectos/reforma-integral-piso-vilanova-i-la-geltru/despues-03-cocina-detalle.webp",
+    "file": "despues-03-cocina-detalle.webp",
+    "phase": "despues",
+    "title": "despues 03 cocina detalle",
+    "source": "Vilanova y la geltru/IMG_20211116_234217.jpg"
+  },
+  {
+    "src": "/images/proyectos/reforma-integral-piso-vilanova-i-la-geltru/despues-04-estancia-final.webp",
+    "file": "despues-04-estancia-final.webp",
+    "phase": "despues",
+    "title": "despues 04 estancia final",
+    "source": "Vilanova y la geltru/IMG_20211116_234233.jpg"
+  }
+]

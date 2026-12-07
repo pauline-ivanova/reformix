@@ -1,0 +1,44 @@
+[
+  {
+    "src": "/images/proyectos/alicatado-exterior-escaleras-montmar-castelldefels/proceso-01-entrada-escalera.webp",
+    "file": "proceso-01-entrada-escalera.webp",
+    "phase": "proceso",
+    "title": "proceso 01 entrada escalera",
+    "source": "alicatado exterior/20200215_164213.jpg"
+  },
+  {
+    "src": "/images/proyectos/alicatado-exterior-escaleras-montmar-castelldefels/proceso-02-terraza-cesped.webp",
+    "file": "proceso-02-terraza-cesped.webp",
+    "phase": "proceso",
+    "title": "proceso 02 terraza cesped",
+    "source": "alicatado exterior/20200222_135425.jpg"
+  },
+  {
+    "src": "/images/proyectos/alicatado-exterior-escaleras-montmar-castelldefels/proceso-03-plataformas-piedra.webp",
+    "file": "proceso-03-plataformas-piedra.webp",
+    "phase": "proceso",
+    "title": "proceso 03 plataformas piedra",
+    "source": "alicatado exterior/20200228_175952.jpg"
+  },
+  {
+    "src": "/images/proyectos/alicatado-exterior-escaleras-montmar-castelldefels/proceso-04-pasillo-escaleras.webp",
+    "file": "proceso-04-pasillo-escaleras.webp",
+    "phase": "proceso",
+    "title": "proceso 04 pasillo escaleras",
+    "source": "alicatado exterior/20200228_180023.jpg"
+  },
+  {
+    "src": "/images/proyectos/alicatado-exterior-escaleras-montmar-castelldefels/despues-01-escaleras-avanzadas.webp",
+    "file": "despues-01-escaleras-avanzadas.webp",
+    "phase": "despues",
+    "title": "despues 01 escaleras avanzadas",
+    "source": "alicatado exterior/20200303_134552.jpg"
+  },
+  {
+    "src": "/images/proyectos/alicatado-exterior-escaleras-montmar-castelldefels/despues-02-peldanos-herramientas.webp",
+    "file": "despues-02-peldanos-herramientas.webp",
+    "phase": "despues",
+    "title": "despues 02 peldanos herramientas",
+    "source": "alicatado exterior/20200309_114347.jpg"
+  }
+]

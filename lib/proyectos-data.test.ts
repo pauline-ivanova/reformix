@@ -1,5 +1,14 @@
 import assert from 'node:assert/strict';
-import { getAllProyectos, getProyectoBySlug, getProyectoSlugs } from './proyectos/index.ts';
+import {
+  getAllProyectos,
+  getProyectoBySlug,
+  getProyectoSlugs,
+  PROJECTS_PAGE_SIZE,
+  filterProjectsByType,
+  getVisibleFilterGroups,
+  orderProjectsForIndex,
+  projectMatchesFilter,
+} from './proyectos/index.ts';
 
 const projects = getAllProyectos();
 assert.ok(projects.length >= 2, 'at least two proyectos');
@@ -124,56 +133,64 @@ assert.match(ikeaHorta.resultado, /IKEA|Barcelona/i);
 const newProjects: Array<{
   slug: string;
   municipioSlug: string;
-  barrio: string;
+  barrio?: string;
   serviceSlugs: string[];
   plazo?: string;
   galleryMin: number;
+  zonaIncludes: string;
 }> = [
   {
-    slug: 'reforma-bano-economica-vallcarca-barcelona',
-    municipioSlug: 'barcelona',
-    barrio: 'Vallcarca',
-    serviceSlugs: ['reformas-banos', 'alicatado', 'fontaneria', 'pladur', 'carpinteria'],
-    plazo: '3 semanas',
-    galleryMin: 6,
-  },
-  {
-    slug: 'reforma-bano-economica-creu-de-barbera-sabadell',
-    municipioSlug: 'sabadell',
-    barrio: 'Creu de Barberà',
-    serviceSlugs: ['reformas-banos', 'alicatado', 'electricidad', 'fontaneria', 'pintura-interior'],
-    galleryMin: 6,
-  },
-  {
-    slug: 'actualizacion-valla-montmar-castelldefels',
+    slug: 'alicatado-exterior-escaleras-montmar-castelldefels',
     municipioSlug: 'castelldefels',
     barrio: 'Montmar',
-    serviceSlugs: ['albanileria', 'rehabilitacion-casas'],
+    serviceSlugs: ['alicatado', 'albanileria'],
     galleryMin: 6,
+    zonaIncludes: 'Montmar',
   },
   {
-    slug: 'pavimentacion-aparcamiento-montmar-castelldefels',
+    slug: 'alicatado-exterior-patron-ceramico-montmar-castelldefels',
     municipioSlug: 'castelldefels',
     barrio: 'Montmar',
-    serviceSlugs: ['albanileria'],
-    galleryMin: 6,
+    serviceSlugs: ['alicatado', 'albanileria'],
+    galleryMin: 9,
+    zonaIncludes: 'Montmar',
   },
   {
-    slug: 'reforma-basica-piso-ca-n-aurell-terrassa',
-    municipioSlug: 'terrassa',
-    barrio: "Ca n'Aurell",
+    slug: 'reforma-cocina-ikea-cornella-de-llobregat',
+    municipioSlug: 'cornella-de-llobregat',
+    serviceSlugs: [
+      'reformas-cocinas',
+      'montaje-muebles-cocinas',
+      'alicatado',
+      'fontaneria',
+      'electricidad',
+      'pladur',
+    ],
+    galleryMin: 6,
+    zonaIncludes: 'Cornellà',
+  },
+  {
+    slug: 'rehabilitacion-fachada-montmar-castelldefels',
+    municipioSlug: 'castelldefels',
+    barrio: 'Montmar',
+    serviceSlugs: ['rehabilitacion-casas', 'albanileria'],
+    galleryMin: 9,
+    zonaIncludes: 'Montmar',
+  },
+  {
+    slug: 'reforma-integral-piso-vilanova-i-la-geltru',
+    municipioSlug: 'vilanova-i-la-geltru',
     serviceSlugs: [
       'reformas-integrales-pisos',
       'reformas-banos',
       'reformas-cocinas',
-      'pintura-interior',
       'electricidad',
       'fontaneria',
-      'carpinteria',
-      'ventanas',
-      'reformas-terrazas-balcones',
+      'alicatado',
+      'pintura-interior',
     ],
     galleryMin: 9,
+    zonaIncludes: 'Vilanova',
   },
 ];
 
@@ -200,7 +217,10 @@ for (const expected of newProjects) {
   assert.equal(p.ficha.plazo, expected.plazo, `${expected.slug} plazo`);
   assert.ok(p.gallery.length >= expected.galleryMin, `${expected.slug} gallery size`);
   assert.equal(p.gallery.length % 3, 0, `${expected.slug} gallery length divisible by 3`);
-  assert.ok(p.ficha.zona.includes(expected.barrio));
+  assert.ok(
+    p.ficha.zona.includes(expected.zonaIncludes),
+    `${expected.slug} zona includes ${expected.zonaIncludes}`,
+  );
   assert.match(p.heroPrimaryCta?.href ?? '', /\/contacto/);
   assert.match(p.heroSecondaryCta?.href ?? '', /wa\.me/);
   const copy = [
@@ -269,5 +289,23 @@ assert.match(
 );
 
 assert.equal(getProyectoBySlug('no-existe'), undefined);
+
+assert.equal(PROJECTS_PAGE_SIZE, 6);
+const newestFirst = orderProjectsForIndex(projects);
+assert.equal(newestFirst[0]?.slug, projects[projects.length - 1]?.slug);
+assert.equal(newestFirst.length, projects.length);
+
+assert.equal(filterProjectsByType(projects, 'all').length, projects.length);
+const banos = filterProjectsByType(projects, 'banos');
+assert.ok(banos.length >= 2, 'baños filter has cases');
+assert.ok(banos.every((p) => projectMatchesFilter(p.serviceSlugs, 'banos')));
+const cocinas = filterProjectsByType(projects, 'cocinas');
+assert.ok(cocinas.some((p) => p.slug.includes('cocina') || p.slug.includes('ikea')));
+const fachadas = filterProjectsByType(projects, 'fachadas');
+assert.ok(fachadas.some((p) => p.slug.includes('fachada') || p.slug.includes('valla') || p.slug.includes('alicatado')));
+const visibleChips = getVisibleFilterGroups(projects);
+assert.ok(visibleChips[0]?.id === 'all');
+assert.ok(visibleChips.some((c) => c.id === 'banos'));
+assert.ok(visibleChips.every((c) => c.id === 'all' || filterProjectsByType(projects, c.id).length > 0));
 
 console.log(`proyectos-data tests: ok (${projects.length} projects)`);
