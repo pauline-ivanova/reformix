@@ -7,7 +7,7 @@ import { defaultTestimonials } from "@/app/components/blocks/testimonials-data";
 import { Metadata } from 'next';
 import { generateStandardMetadata } from '@/lib/metadata-utils';
 import { getSiteUrl } from '@/lib/site-url';
-import { getAllProyectos } from '@/lib/proyectos-data';
+import { getAllProyectos, selectHomeFeaturedProjects } from '@/lib/proyectos-data';
 import { 
   reformasIntegralesPageData as reformasIntegralesData,
   reformasPorEstanciaPageData as reformasPorEstanciaData,
@@ -115,7 +115,7 @@ const ShieldIcon = () => (
 );
 
 export default async function HomePage() {
-  const featuredProjects = getAllProyectos();
+  const featuredProjects = selectHomeFeaturedProjects(getAllProyectos());
 
   const features = [
     {
@@ -254,7 +254,7 @@ export default async function HomePage() {
         projects={featuredProjects}
         title="Proyectos de reformas en Barcelona y Vallès Occidental"
         subtitle="Obras reales documentadas: rehabilitación, acabados y reformas por estancia."
-        ctaText="Ver todos los proyectos"
+        ctaText="Ver el resto de proyectos"
         ctaHref="/proyectos"
       />
       <TestimonialsCarousel testimonials={defaultTestimonials} />

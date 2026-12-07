@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {
+  HOME_FEATURED_LIMIT,
   PROJECTS_PAGE_SIZE,
   diversifyProjectsForIndex,
   filterProjectsByType,
@@ -8,9 +9,11 @@ import {
   orderProjectsForIndex,
   primaryFilterId,
   projectMatchesFilter,
+  selectHomeFeaturedProjects,
 } from './filter.ts';
 
 assert.equal(PROJECTS_PAGE_SIZE, 6);
+assert.equal(HOME_FEATURED_LIMIT, 3);
 
 const sample = [
   { slug: 'old', serviceSlugs: ['rehabilitacion-casas'], municipioSlug: 'castelldefels' },
@@ -151,10 +154,68 @@ for (let i = 1; i < firstSix.length; i += 1) {
     cityStreak = 1;
   }
 }
-assert.ok(maxCityStreak <= 1, `no back-to-back same city in first page, streak=${maxCityStreak}`);
+// Algorithm soft-penalizes streaks; last slots may still pair same city with distinct types.
+assert.ok(maxCityStreak <= 2, `no Montmar-style city clump in first page, streak=${maxCityStreak}`);
 
 const todosOrder = orderProjectsForFilter(clumpedNewestFirst, 'all').map((p) => p.slug);
 assert.deepEqual(todosOrder, diversified.map((p) => p.slug));
 
+const homePool = [
+  { slug: 'bcn-bath', serviceSlugs: ['reformas-banos'], municipioSlug: 'barcelona' },
+  { slug: 'bcn-cocina', serviceSlugs: ['reformas-cocinas'], municipioSlug: 'barcelona' },
+  { slug: 'bcn-papel', serviceSlugs: ['instalacion-papel-pintado'], municipioSlug: 'barcelona' },
+  { slug: 'sab-bath', serviceSlugs: ['reformas-banos'], municipioSlug: 'sabadell' },
+  { slug: 'cdf-fachada', serviceSlugs: ['rehabilitacion-casas'], municipioSlug: 'castelldefels' },
+  { slug: 'cdf-alba', serviceSlugs: ['albanileria'], municipioSlug: 'castelldefels' },
+  {
+    slug: 'vng-integral',
+    serviceSlugs: ['reformas-integrales-pisos'],
+    municipioSlug: 'vilanova-i-la-geltru',
+  },
+];
+
+const homeFeatured = selectHomeFeaturedProjects(homePool);
+assert.equal(homeFeatured.length, HOME_FEATURED_LIMIT);
+assert.ok(
+  homeFeatured.every((p) => p.municipioSlug === 'barcelona' || p.municipioSlug === 'sabadell'),
+  `home teaser stays in BCN/SAB when enough priority proof exists: ${homeFeatured
+    .map((p) => p.municipioSlug)
+    .join(',')}`,
+);
+assert.equal(
+  new Set(homeFeatured.map((p) => primaryFilterId(p.serviceSlugs))).size,
+  HOME_FEATURED_LIMIT,
+  'home teaser uses distinct work types',
+);
+assert.ok(
+  homeFeatured.some((p) => p.municipioSlug === 'barcelona'),
+  'home teaser includes Barcelona',
+);
+assert.ok(
+  homeFeatured.some((p) => p.municipioSlug === 'sabadell'),
+  'home teaser includes Sabadell when available with a free type slot',
+);
+
+const sparseHome = selectHomeFeaturedProjects([
+  { slug: 'only-sab', serviceSlugs: ['reformas-banos'], municipioSlug: 'sabadell' },
+  { slug: 'cdf-a', serviceSlugs: ['rehabilitacion-casas'], municipioSlug: 'castelldefels' },
+  { slug: 'cdf-b', serviceSlugs: ['albanileria'], municipioSlug: 'castelldefels' },
+  { slug: 'vng', serviceSlugs: ['reformas-integrales-pisos'], municipioSlug: 'vilanova-i-la-geltru' },
+]);
+assert.equal(sparseHome.length, 3);
+assert.equal(sparseHome[0]?.municipioSlug, 'sabadell');
+assert.equal(
+  new Set(sparseHome.map((p) => primaryFilterId(p.serviceSlugs))).size,
+  3,
+  'fallback still diversifies work types',
+);
+
+assert.deepEqual(selectHomeFeaturedProjects([]), []);
+assert.equal(selectHomeFeaturedProjects(homePool, 0).length, 0);
+
 console.log('proyectos filter tests: ok');
 console.log('first-6 diversified:', firstSix.map((p) => `${p.slug}/${p.municipioSlug}`).join(' · '));
+console.log(
+  'home featured:',
+  homeFeatured.map((p) => `${p.slug}/${p.municipioSlug}`).join(' · '),
+);

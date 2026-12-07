@@ -35,6 +35,8 @@ export type {
 } from './types';
 
 export {
+  HOME_FEATURED_LIMIT,
+  HOME_PRIORITY_MUNICIPIOS,
   PROJECTS_PAGE_SIZE,
   PROJECT_FILTER_GROUPS,
   diversifyProjectsForIndex,
@@ -45,6 +47,7 @@ export {
   orderProjectsForIndex,
   primaryFilterId,
   projectMatchesFilter,
+  selectHomeFeaturedProjects,
 } from './filter';
 
 export type { ProjectFilterGroup, ProjectFilterId } from './filter';

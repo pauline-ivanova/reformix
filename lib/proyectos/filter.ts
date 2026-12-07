@@ -5,6 +5,12 @@
 
 export const PROJECTS_PAGE_SIZE = 6;
 
+/** Homepage ProjectsTeaser — keep the first viewport light; full catalog lives on /proyectos. */
+export const HOME_FEATURED_LIMIT = 3;
+
+/** Core service area for homepage proof (brand + Vallès HQ). */
+export const HOME_PRIORITY_MUNICIPIOS = ['barcelona', 'sabadell'] as const;
+
 export type ProjectFilterId =
   | 'all'
   | 'cocinas'
@@ -195,6 +201,83 @@ function diversityScore(
     typeStreak += 1;
   }
   if (typeStreak > 0) score -= 8 * typeStreak;
+
+  return score;
+}
+
+function isHomePriorityMunicipio(municipioSlug: string): boolean {
+  return (HOME_PRIORITY_MUNICIPIOS as readonly string[]).includes(municipioSlug);
+}
+
+/**
+ * Homepage teaser pick: prefer Barcelona / Sabadell, force distinct work types,
+ * then fall back to other municipios only to fill empty slots.
+ * Input may be registry order; recency is applied inside.
+ */
+export function selectHomeFeaturedProjects<T extends DiversifyProject>(
+  projects: readonly T[],
+  limit: number = HOME_FEATURED_LIMIT,
+): T[] {
+  if (limit <= 0 || projects.length === 0) return [];
+  if (projects.length <= limit) {
+    return diversifyProjectsForIndex(orderProjectsForIndex(projects));
+  }
+
+  const newestFirst = orderProjectsForIndex(projects);
+  const remaining = [...newestFirst];
+  const picked: T[] = [];
+
+  while (picked.length < limit && remaining.length > 0) {
+    let bestIdx = 0;
+    let bestScore = Number.NEGATIVE_INFINITY;
+
+    for (let i = 0; i < remaining.length; i += 1) {
+      const score = homeFeaturedScore(remaining[i]!, picked, i);
+      if (score > bestScore) {
+        bestScore = score;
+        bestIdx = i;
+      }
+    }
+
+    picked.push(remaining.splice(bestIdx, 1)[0]!);
+  }
+
+  return picked;
+}
+
+function homeFeaturedScore(
+  candidate: DiversifyProject,
+  picked: readonly DiversifyProject[],
+  newestRank: number,
+): number {
+  const type = primaryFilterId(candidate.serviceSlugs);
+  const priorityCity = isHomePriorityMunicipio(candidate.municipioSlug);
+  // Soft recency bias among otherwise equal candidates.
+  let score = -newestRank * 0.25;
+
+  if (priorityCity) score += 40;
+  else score -= 20;
+
+  if (picked.length === 0) return score + 10;
+
+  const typeUsed = picked.some((p) => primaryFilterId(p.serviceSlugs) === type);
+  if (!typeUsed) score += 50;
+  else score -= 80;
+
+  const cityUsed = picked.some((p) => p.municipioSlug === candidate.municipioSlug);
+  if (priorityCity && !cityUsed) score += 12;
+  else if (cityUsed) score -= 8;
+
+  const priorityCitiesUsed = new Set(
+    picked.filter((p) => isHomePriorityMunicipio(p.municipioSlug)).map((p) => p.municipioSlug),
+  );
+  if (
+    priorityCity &&
+    !priorityCitiesUsed.has(candidate.municipioSlug) &&
+    priorityCitiesUsed.size < HOME_PRIORITY_MUNICIPIOS.length
+  ) {
+    score += 18;
+  }
 
   return score;
 }

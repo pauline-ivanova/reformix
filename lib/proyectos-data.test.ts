@@ -3,11 +3,14 @@ import {
   getAllProyectos,
   getProyectoBySlug,
   getProyectoSlugs,
+  HOME_FEATURED_LIMIT,
   PROJECTS_PAGE_SIZE,
   filterProjectsByType,
   getVisibleFilterGroups,
   orderProjectsForIndex,
+  primaryFilterId,
   projectMatchesFilter,
+  selectHomeFeaturedProjects,
 } from './proyectos/index.ts';
 
 const projects = getAllProyectos();
@@ -291,9 +294,22 @@ assert.match(
 assert.equal(getProyectoBySlug('no-existe'), undefined);
 
 assert.equal(PROJECTS_PAGE_SIZE, 6);
+assert.equal(HOME_FEATURED_LIMIT, 3);
 const newestFirst = orderProjectsForIndex(projects);
 assert.equal(newestFirst[0]?.slug, projects[projects.length - 1]?.slug);
 assert.equal(newestFirst.length, projects.length);
+
+const homeFeatured = selectHomeFeaturedProjects(projects);
+assert.equal(homeFeatured.length, HOME_FEATURED_LIMIT);
+assert.equal(
+  new Set(homeFeatured.map((p) => primaryFilterId(p.serviceSlugs))).size,
+  HOME_FEATURED_LIMIT,
+  'homepage teaser uses distinct work types',
+);
+assert.ok(
+  homeFeatured.every((p) => p.municipioSlug === 'barcelona' || p.municipioSlug === 'sabadell'),
+  'homepage teaser prefers Barcelona/Sabadell while enough priority proof exists',
+);
 
 assert.equal(filterProjectsByType(projects, 'all').length, projects.length);
 const banos = filterProjectsByType(projects, 'banos');

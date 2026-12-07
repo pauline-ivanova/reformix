@@ -7,6 +7,8 @@ export {
   getProyectoBySlug,
   getProyectoSlugs,
   proyectos,
+  HOME_FEATURED_LIMIT,
+  HOME_PRIORITY_MUNICIPIOS,
   PROJECTS_PAGE_SIZE,
   PROJECT_FILTER_GROUPS,
   diversifyProjectsForIndex,
@@ -17,6 +19,7 @@ export {
   orderProjectsForIndex,
   primaryFilterId,
   projectMatchesFilter,
+  selectHomeFeaturedProjects,
 } from './proyectos/index';
 
 export type {
